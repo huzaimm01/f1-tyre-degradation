@@ -151,6 +151,15 @@ def parse_predict_race_args(argv=None):
     p.add_argument("--verbose", action="store_true",
                    help="with --skeleton, show every driver on every lap "
                         "instead of only the drivers with a decision")
+    p.add_argument("--conditions-from-csv", action="store_true",
+                   help="detect safety-car / VSC periods and rain from the "
+                        "race CSV and let the prediction react to them")
+    p.add_argument("--sc", default="",
+                   help='safety-car / VSC periods, e.g. "20-22" or '
+                        '"20-22,45-47" or "20-22:VSC". Overrides detection.')
+    p.add_argument("--rain", default="",
+                   help='rain from a lap, e.g. "61:light" or "61:heavy". '
+                        'Light means intermediates, heavy means wets.')
     p.add_argument("--out", help="write the backtest JSON here")
     return p.parse_args(argv)
 
@@ -241,6 +250,115 @@ def _print_backtest(result):
         print(f"  Mean abs pit-lap error: {sum(errs) / len(errs):.1f} laps "
               f"over {len(errs)} stops")
     print(f"  Mean abs stop-count error: {sum(stop_errs) / len(stop_errs):.2f} stops")
+    cc = result.get("conditions_check") or {}
+    if cc.get("safety_car"):
+        for sc in cc["safety_car"]:
+            print(f"  Safety car laps {sc['laps'][0]}-{sc['laps'][1]} ({sc['kind']}): "
+                  f"predicted {sc['predicted_n']} drivers pitted "
+                  f"({', '.join(sc['predicted_pitted']) or 'none'}), actual "
+                  f"{sc['actual_n']} ({', '.join(sc['actual_pitted']) or 'none'})")
+    if cc.get("rain"):
+        r = cc["rain"]
+        err = (f"mean abs switch-lap error {r['mean_abs_switch_lap_error']:.1f} laps"
+               if r["mean_abs_switch_lap_error"] is not None else "no comparable switches")
+        print(f"  Rain from lap {r['rain_start_lap']} ({r['rain_level']}, "
+              f"{r['wet_compound']}): predicted {r['n_predicted_switched']} drivers "
+              f"switched, actual {r['n_actual_switched']}; {err}")
+
+
+def _parse_sc_periods(spec):
+    """Parse --sc "20-22" / "20-22,45-47" / "20-22:VSC" into [(start, end, kind)]."""
+    periods = []
+    for part in spec.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        kind = "SC"
+        if ":" in part:
+            part, kind = part.split(":", 1)
+            kind = kind.strip().upper()
+            if kind not in ("SC", "VSC"):
+                raise SystemExit(f"--sc kind must be SC or VSC, got {kind!r}")
+        try:
+            start, end = (int(x) for x in part.split("-", 1))
+        except ValueError:
+            raise SystemExit(f"--sc period must look like 20-22, got {part!r}")
+        if start > end:
+            raise SystemExit(f"--sc period start after end: {part!r}")
+        periods.append((start, end, kind))
+    return periods
+
+
+def _build_conditions(args, laps, params):
+    """RaceConditions from --conditions-from-csv and/or --sc / --rain.
+
+    Detection from the CSV is the default source. Manual --sc and
+    --rain override the detected periods (a scenario: what if the
+    safety car came out on lap 30, or rain started on lap 40). The
+    safety-car pit loss, pace delta, and wet pace are always measured
+    from the race CSV when possible, with the global medians as
+    labelled fallbacks.
+    """
+    from . import conditions as cond
+
+    if not args.conditions_from_csv and not args.sc and not args.rain:
+        return None, []
+    detected, notes = cond.conditions_from_laps(laps)
+    if args.sc:
+        detected.sc_periods = _parse_sc_periods(args.sc)
+        notes = [n for n in notes if "safety-car pit loss" not in n
+                 and "VSC pit loss" not in n and "safety-car laps run" not in n]
+        if detected.sc_periods:
+            sc_loss = cond.measure_sc_pit_loss(laps)
+            detected.sc_pit_loss_s = (
+                sc_loss["sc"]["median_s"] if sc_loss["sc"]["median_s"] is not None
+                else cond.FALLBACK_SC_PIT_LOSS_S
+            )
+            delta = cond.measure_sc_pace_delta(laps)
+            detected.sc_pace_delta_s = (
+                delta if delta is not None else cond.FALLBACK_SC_PACE_DELTA_S
+            )
+            notes.append(
+                f"safety-car periods from --sc: {detected.sc_periods}; "
+                f"pit loss {detected.sc_pit_loss_s:.2f} s"
+            )
+    if args.rain:
+        try:
+            lap_s, level = args.rain.split(":", 1)
+            rain_lap = int(lap_s)
+            level = level.strip().lower()
+            if level not in ("light", "heavy"):
+                raise ValueError
+        except ValueError:
+            raise SystemExit('--rain must look like "61:light" or "61:heavy"')
+        detected.rain_start_lap = rain_lap
+        detected.rain_level = level
+        detected.wet_compound = cond.wet_compound_for_level(level)
+        deltas = cond.measure_wet_pace_deltas(laps)
+        if detected.wet_compound in deltas:
+            detected.wet_delta_s = deltas[detected.wet_compound]["median_s"]
+            detected.wet_delta_source = (
+                f"this race ({deltas[detected.wet_compound]['n_laps']} laps on "
+                f"{detected.wet_compound})"
+            )
+        else:
+            detected.wet_delta_s = cond.FALLBACK_WET_DELTA_S[detected.wet_compound]
+            detected.wet_delta_source = "global median fallback"
+        slicks, n_slicks = cond.measure_slicks_penalty(laps)
+        detected.slicks_penalty_s = (
+            slicks if slicks is not None else cond.FALLBACK_SLICKS_PENALTY_S
+        )
+        detected.slicks_penalty_source = (
+            f"this race ({n_slicks} dry-tyre laps on wet laps)"
+            if slicks is not None else "global median fallback"
+        )
+        notes = [n for n in notes if not n.startswith("rain from lap")]
+        notes.append(
+            f"rain from lap {rain_lap} ({level}, --rain): "
+            f"{detected.wet_compound} at +{detected.wet_delta_s:.2f} s/lap "
+            f"({detected.wet_delta_source})"
+        )
+    return detected, notes
 
 
 def predict_race_cmd(args):
@@ -319,6 +437,29 @@ def predict_race_cmd(args):
     if wet["low_confidence"]:
         print("  WARNING: LOW-CONFIDENCE RACE - " + "; ".join(wet["reasons"]) +
               ". Do not present these predictions with dry-race confidence.")
+    conditions, cond_notes = _build_conditions(args, laps, params)
+    if conditions is not None:
+        params.conditions = conditions
+        print("  Race conditions:")
+        if conditions.sc_periods:
+            for start, end, kind in conditions.sc_periods:
+                label = "Safety car" if kind == "SC" else "VSC"
+                print(f"    {label} laps {start}-{end}: pit loss "
+                      f"{conditions.sc_pit_loss_s:.2f} s (green "
+                      f"{pit['median_s']:.2f} s), laps run "
+                      f"{conditions.sc_pace_delta_s:.2f} s slower")
+        if conditions.rain_start_lap is not None:
+            print(f"    Rain from lap {conditions.rain_start_lap} "
+                  f"({conditions.rain_level}): {conditions.wet_compound} at "
+                  f"+{conditions.wet_delta_s:.2f} s/lap "
+                  f"({conditions.wet_delta_source}); dry tyres in the rain "
+                  f"+{conditions.slicks_penalty_s:.2f} s/lap "
+                  f"({conditions.slicks_penalty_source})")
+        if not conditions.sc_periods and conditions.rain_start_lap is None:
+            print("    None detected: dry and green all race.")
+        for note in cond_notes:
+            if "VSC pit loss" in note:
+                print(f"    NOTE: {note}")
     print("  NOTE: IN-SAMPLE BACKTEST - the linear model was trained on this race, "
           "so this is a sanity check, not a clean out-of-sample prediction.")
     entries, skipped = _entries_for_race(laps, offsets, grid)
@@ -353,6 +494,10 @@ def predict_race_cmd(args):
     if args.leave_one_out:
         loo_params, loo_info = st.leave_one_out_params(
             race, data_dir=args.data_dir, model_path=str(model_path))
+        # Race conditions are facts about the race, not model
+        # parameters, so the leave-one-out prediction uses the same
+        # safety-car periods and rain as the in-sample one.
+        loo_params.conditions = params.conditions
         # Same-circuit pit loss from other years, not this race's own stops.
         import statistics
 

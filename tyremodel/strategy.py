@@ -61,6 +61,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .conditions import WET_COMPOUNDS, RaceConditions
 from .features import COMPOUNDS, FUEL_SECONDS_PER_LAP
 
 # A dry race must use at least two different compounds. The search only
@@ -91,9 +92,69 @@ class RaceParams:
     pit_loss_spread_s: float | None = None
     pit_loss_n: int = 0
     in_training: bool = True
+    conditions: RaceConditions | None = None
 
-    def corrected_lap_time(self, compound, tyre_age, driver_offset_s=0.0):
-        """Fuel-corrected lap time for one lap (linear-model formula)."""
+    def pit_loss_at(self, lap):
+        """Pit loss for a stop whose pit lap is `lap`.
+
+        Under a safety car or VSC the stop costs the safety-car pit
+        loss, not the green one. Every other lap costs the green pit
+        loss. No conditions means every lap costs the green pit loss.
+        """
+        if self.conditions is not None:
+            return self.conditions.pit_loss_at(lap, self.pit_loss_s or 0.0)
+        return self.pit_loss_s or 0.0
+
+    def sc_pace_delta_at(self, lap):
+        """Extra lap time for a lap run under a safety car or VSC.
+
+        Same for every driver, so it never changes which strategy wins;
+        it only keeps predicted total times comparable. 0 without
+        conditions or outside a safety-car period.
+        """
+        if self.conditions is not None and self.conditions.is_sc_lap(lap):
+            return self.conditions.sc_pace_delta_s
+        return 0.0
+
+    def corrected_lap_time(self, compound, tyre_age, driver_offset_s=0.0, lap_number=None):
+        """Fuel-corrected lap time for one lap (linear-model formula).
+
+        A wet compound (INTERMEDIATE/WET) is not in the dry regression:
+        its pace is the baseline plus the measured wet pace penalty
+        (from RaceConditions), with the same wear slope. A dry compound
+        on a wet lap (lap_number at or after the rain start) runs at
+        the measured slicks-in-the-rain penalty instead of its dry
+        offset: slicks in the rain are far slower than intermediates,
+        which is why the rain switch is forced. A wet compound without
+        conditions raises: the search must not build wet stints
+        without a wet pace number. Without a lap number, a dry
+        compound is priced as a dry lap (callers that know the lap
+        must pass it).
+        """
+        if compound in WET_COMPOUNDS:
+            if self.conditions is None or self.conditions.wet_delta_s is None:
+                raise ValueError(
+                    f"no wet pace for {compound}: set conditions with a "
+                    "measured wet delta first"
+                )
+            return (
+                self.baseline_corrected_s
+                + self.conditions.wet_delta_s
+                + tyre_age * self.wear_slope_used
+                + driver_offset_s
+            )
+        if (
+            lap_number is not None
+            and self.conditions is not None
+            and self.conditions.is_wet_lap(lap_number)
+            and self.conditions.slicks_penalty_s is not None
+        ):
+            return (
+                self.baseline_corrected_s
+                + self.conditions.slicks_penalty_s
+                + tyre_age * self.wear_slope_used
+                + driver_offset_s
+            )
         return (
             self.baseline_corrected_s
             + self.compound_offset_s[compound]
@@ -103,7 +164,7 @@ class RaceParams:
 
     def raw_lap_time(self, compound, tyre_age, lap_number, driver_offset_s=0.0):
         """Raw lap time: corrected prediction with the fuel correction inverted."""
-        corrected = self.corrected_lap_time(compound, tyre_age, driver_offset_s)
+        corrected = self.corrected_lap_time(compound, tyre_age, driver_offset_s, lap_number)
         return corrected + FUEL_SECONDS_PER_LAP * (self.total_laps - lap_number)
 
 
@@ -480,15 +541,40 @@ class SimulationResult:
     driver_offset_s: float
 
 
-def _stint_corrected_sum(params, compound, length, driver_offset_s):
+def _stint_corrected_sum(params, compound, length, driver_offset_s, start_lap=1):
     """Sum of fuel-corrected lap times for a stint (analytic).
 
-    Ages run 1..length, so sum(ages) = length*(length+1)/2.
+    Ages run 1..length, so sum(ages) = length*(length+1)/2. A wet
+    compound uses the measured wet pace penalty instead of a fitted
+    compound offset (see RaceParams.corrected_lap_time). A dry stint
+    that runs past the rain start splits: dry laps before the rain use
+    the dry offset, laps at or after the rain start use the measured
+    slicks-in-the-rain penalty. The rain-aware search never builds a
+    dry stint past the rain start, so the split is a safety net for
+    the plain dry search under rain conditions.
     """
-    return (
-        length * (params.baseline_corrected_s + params.compound_offset_s[compound] + driver_offset_s)
-        + params.wear_slope_used * length * (length + 1) / 2
-    )
+    cond = params.conditions
+    if compound in WET_COMPOUNDS:
+        if cond is None or cond.wet_delta_s is None:
+            raise ValueError(
+                f"no wet pace for {compound}: set conditions with a "
+                "measured wet delta first"
+            )
+        pace = params.baseline_corrected_s + cond.wet_delta_s + driver_offset_s
+        return length * pace + params.wear_slope_used * length * (length + 1) / 2
+    if cond is not None and cond.rain_start_lap is not None:
+        end_lap = start_lap + length - 1
+        if start_lap < cond.rain_start_lap <= end_lap:
+            dry_len = cond.rain_start_lap - start_lap
+            wet_len = length - dry_len
+            dry_pace = params.baseline_corrected_s + params.compound_offset_s[compound] + driver_offset_s
+            dry = dry_len * dry_pace + params.wear_slope_used * dry_len * (dry_len + 1) / 2
+            slicks_pace = params.baseline_corrected_s + cond.slicks_penalty_s + driver_offset_s
+            age_sum = (length * (length + 1) - dry_len * (dry_len + 1)) / 2
+            slicks = wet_len * slicks_pace + params.wear_slope_used * age_sum
+            return dry + slicks
+    pace = params.baseline_corrected_s + params.compound_offset_s[compound] + driver_offset_s
+    return length * pace + params.wear_slope_used * length * (length + 1) / 2
 
 
 def strategy_total_time_corrected(params, strategy, driver_offset_s):
@@ -496,13 +582,24 @@ def strategy_total_time_corrected(params, strategy, driver_offset_s):
 
     The fuel-inversion term summed over a whole race is a constant
     independent of strategy, so corrected totals rank strategies
-    exactly like raw totals. Pit losses are added once per stop.
+    exactly like raw totals. Pit losses are charged per stop at the
+    loss for that stop's lap (safety-car pit loss under a safety car,
+    green otherwise). Laps run under a safety car or VSC add the
+    safety-car pace delta; it is the same for every strategy, so it
+    never changes which strategy wins.
     """
     total = sum(
-        _stint_corrected_sum(params, s.compound, s.length, driver_offset_s)
+        _stint_corrected_sum(params, s.compound, s.length, driver_offset_s, s.start_lap)
         for s in strategy.stints
     )
-    return total + strategy.n_stops * (params.pit_loss_s or 0.0)
+    total += sum(params.pit_loss_at(s.start_lap) for s in strategy.stints[1:])
+    if params.conditions is not None:
+        n_sc_laps = sum(
+            1 for lap in range(1, params.total_laps + 1)
+            if params.conditions.is_sc_lap(lap)
+        )
+        total += params.conditions.sc_pace_delta_s * n_sc_laps
+    return total
 
 
 def simulate(params, driver, strategy, driver_offset_s=0.0):
@@ -528,8 +625,9 @@ def simulate(params, driver, strategy, driver_offset_s=0.0):
             age = lap - stint.start_lap + 1
             corrected = params.corrected_lap_time(stint.compound, age, driver_offset_s)
             raw = params.raw_lap_time(stint.compound, age, lap, driver_offset_s)
+            raw += params.sc_pace_delta_at(lap)
             is_pit = lap == stint.start_lap and stint is not strategy.stints[0]
-            loss = params.pit_loss_s if is_pit else 0.0
+            loss = params.pit_loss_at(lap) if is_pit else 0.0
             raw_with_loss = raw + loss
             total += raw_with_loss
             laps.append(LapSim(lap, stint.compound, age, round(corrected, 3),
@@ -540,11 +638,21 @@ def simulate(params, driver, strategy, driver_offset_s=0.0):
                 continue
             next_age = age + 1
             stay_out = params.raw_lap_time(stint.compound, next_age, lap + 1, driver_offset_s)
+            stay_out += params.sc_pace_delta_at(lap + 1)
+            # Pit options: the dry compounds, plus the wet compound
+            # when the next lap is wet (a rain switch, not a dry stop).
+            pit_compounds = list(COMPOUNDS)
+            if (params.conditions is not None
+                    and params.conditions.is_wet_lap(lap + 1)
+                    and params.conditions.wet_compound not in pit_compounds):
+                pit_compounds.append(params.conditions.wet_compound)
             pit_to = {
                 c: round(
-                    params.raw_lap_time(c, 1, lap + 1, driver_offset_s) + params.pit_loss_s, 3
+                    params.raw_lap_time(c, 1, lap + 1, driver_offset_s)
+                    + params.sc_pace_delta_at(lap + 1)
+                    + params.pit_loss_at(lap + 1), 3
                 )
-                for c in COMPOUNDS
+                for c in pit_compounds
             }
             best_c = min(pit_to, key=pit_to.get)
             decisions.append(LapDecision(
@@ -577,9 +685,9 @@ def pit_gain(params, stint, pit_lap, fresh_compound, horizon_end, driver_offset_
     for lap in range(pit_lap, horizon_end + 1):
         old_age = lap - stint.start_lap + 1
         fresh_age = lap - pit_lap + 1
-        old_sum += params.corrected_lap_time(stint.compound, old_age, driver_offset_s)
-        fresh_sum += params.corrected_lap_time(fresh_compound, fresh_age, driver_offset_s)
-    return old_sum - fresh_sum - (params.pit_loss_s or 0.0)
+        old_sum += params.corrected_lap_time(stint.compound, old_age, driver_offset_s, lap)
+        fresh_sum += params.corrected_lap_time(fresh_compound, fresh_age, driver_offset_s, lap)
+    return old_sum - fresh_sum - params.pit_loss_at(pit_lap)
 
 
 def best_pit_gain(params, stint, pit_lap, horizon_end, driver_offset_s):
@@ -625,6 +733,63 @@ class SearchResult:
     n_stops: int
 
 
+def search_strategy_with_rain(params, driver, start_compound, driver_offset_s=0.0,
+                              min_stint=MIN_STINT_LAPS):
+    """Search strategies for a race where rain starts at a known lap.
+
+    From the rain lap to the end of the race the track is wet (no
+    drying phase in this version), so the driver must be on the wet
+    compound from the rain lap on. The wet switch is a pit at the rain
+    lap (first lap on the wet compound); a pre-emptive stop before the
+    rain is not modelled. The dry part before the rain is searched
+    over 0 or 1 dry stops, and the wet part is a single stint to the
+    end (no further stops after the switch). The two-compound rule is
+    satisfied by the wet tyre: in the real rules, using a wet tyre
+    meets the compound requirement. A dry stint that runs past the
+    rain lap is never considered: staying out on slicks in the rain
+    costs the measured slicks penalty per lap, so it always loses.
+    """
+    cond = params.conditions
+    rain_lap = cond.rain_start_lap
+    wet = cond.wet_compound
+    total_laps = params.total_laps
+    candidates = []
+
+    def consider(strategy):
+        if any(s.length < min_stint for s in strategy.stints):
+            return
+        candidates.append((strategy_total_time_corrected(params, strategy, driver_offset_s), strategy))
+
+    # Dry part: 0 or 1 stop before the rain lap, then the wet switch.
+    # No dry stop: start compound laps 1..rain_lap-1, wet from rain_lap.
+    consider(strategy_from_stops(start_compound, [(rain_lap, wet)], total_laps))
+    # One dry stop at pit lap p, then wet from the rain lap.
+    for p in range(1 + min_stint, rain_lap - min_stint + 1):
+        for second in COMPOUNDS:
+            if second == start_compound:
+                continue
+            consider(strategy_from_stops(
+                start_compound, [(p, second), (rain_lap, wet)], total_laps))
+    if not candidates:
+        raise ValueError(f"no legal rain strategy for {driver} at {params.race}")
+    candidates.sort(key=lambda t: t[0])
+    n_evaluated = len(candidates)
+    best_total, best = candidates[0]
+    fuel_const = FUEL_SECONDS_PER_LAP * sum(total_laps - lap for lap in range(1, total_laps + 1))
+    best_sim = simulate(params, driver, best, driver_offset_s)
+    alternatives = [(s, round(t + fuel_const, 2)) for t, s in candidates]
+    return SearchResult(
+        driver=driver,
+        start_compound=start_compound,
+        best=best,
+        best_total_time_s=round(best_total + fuel_const, 2),
+        best_simulation=best_sim,
+        alternatives=alternatives,
+        n_evaluated=n_evaluated,
+        n_stops=best.n_stops,
+    )
+
+
 def search_strategy(params, driver, start_compound, driver_offset_s=0.0,
                     max_stops=2, min_stint=MIN_STINT_LAPS):
     """Grid search over 1-stop and 2-stop strategies, lowest total wins.
@@ -636,7 +801,13 @@ def search_strategy(params, driver, start_compound, driver_offset_s=0.0,
     strategy is then run through the full lap-by-lap simulator so the
     returned result carries the per-lap decision data. Every alternative
     considered is returned, so the choice can be checked.
+
+    When race conditions include rain, the rain-aware search is used
+    instead: the wet switch at the rain lap is mandatory and the dry
+    part before it is searched over 0 or 1 stops.
     """
+    if params.conditions is not None and params.conditions.rain_start_lap is not None:
+        return search_strategy_with_rain(params, driver, start_compound, driver_offset_s, min_stint)
     total_laps = params.total_laps
     if params.pit_loss_s is None:
         raise ValueError(f"pit loss not set for {params.race}")
@@ -757,6 +928,10 @@ def actual_race_results(laps, classification=None):
     and DNFs fewer still, so their totals are flagged, not compared.
     Lap 1 times are missing (NaN) for some drivers in the data; a
     missing lap time makes the total a lower bound and is flagged.
+    Laps over 300 s are red-flag suspensions (the clock stopped while
+    the race was suspended; the 2023 Dutch GP has a 2625 s lap), not
+    racing laps, so they are excluded from the total and counted
+    separately: the model predicts racing time, not suspension time.
     """
     df = laps.copy()
     df["lt"] = df["LapTime"].dt.total_seconds()
@@ -779,7 +954,10 @@ def actual_race_results(laps, classification=None):
         ran = int(g["LapNumber"].max())
         n_laps = len(g)
         missing_lt = int(g["lt"].isna().sum())
-        total = round(float(g["lt"].sum()), 2) if missing_lt == 0 else None
+        red_flag_laps = g[g["lt"] > 300.0]
+        red_flag_time = round(float(red_flag_laps["lt"].sum()), 2) if len(red_flag_laps) else 0.0
+        racing = g[(g["lt"].notna()) & (g["lt"] <= 300.0)]
+        total = round(float(racing["lt"].sum()), 2) if missing_lt == 0 else None
         cls = pos.get(driver, {})
         out[driver] = {
             "driver": driver,
@@ -792,6 +970,8 @@ def actual_race_results(laps, classification=None):
             "laps_run": ran,
             "full_distance": ran >= total_laps and n_laps >= total_laps,
             "missing_lap_times": missing_lt,
+            "red_flag_laps": int(len(red_flag_laps)),
+            "red_flag_time_s": red_flag_time,
             "total_time_s": total,
             "finish_position": cls.get("position"),
             "status": cls.get("status"),
@@ -850,6 +1030,7 @@ def backtest(params, entries, laps, classification=None, wet_check=None):
         actual_top3 = [c["driver"] for c in sorted(
             [c for c in classification if c["position"] is not None],
             key=lambda c: c["position"])[:3]]
+    conditions_check = _conditions_check(params, prediction, actuals)
     return {
         "race": params.race,
         "in_training": True,
@@ -875,8 +1056,80 @@ def backtest(params, entries, laps, classification=None, wet_check=None):
         "predicted_top3": pred_top3,
         "actual_top3": actual_top3,
         "top3_correct": sum(1 for d in pred_top3 if d in actual_top3),
+        "conditions_check": conditions_check,
         "rows": rows,
     }
+
+
+def _conditions_check(params, prediction, actuals):
+    """Did the prediction react to the race conditions?
+
+    For each safety-car/VSC period: how many drivers did the model
+    pit inside it, versus how many actually did. For rain: the
+    predicted wet-switch lap per driver versus the actual first lap
+    on the wet compound. Empty dict when the race had no conditions.
+    A safety-car pit is counted when the predicted pit lap (first lap
+    on the new compound) falls inside the period or on the lap right
+    after it (a stop taken as the safety car pulls in).
+    """
+    cond = params.conditions
+    if cond is None or (not cond.sc_periods and cond.rain_start_lap is None):
+        return {}
+    out = {}
+    if cond.sc_periods:
+        sc_checks = []
+        for start, end, kind in cond.sc_periods:
+            pred_pitted = []
+            act_pitted = []
+            for p in prediction.drivers:
+                if any(start <= pit <= end + 1 for pit in p.search.best.pit_laps):
+                    pred_pitted.append(p.driver)
+            for driver, a in actuals.items():
+                if any(start <= pit <= end + 1 for pit in a.get("actual_pit_laps_predicted_convention", [])):
+                    act_pitted.append(driver)
+            sc_checks.append({
+                "kind": kind,
+                "laps": [start, end],
+                "predicted_pitted": sorted(pred_pitted),
+                "actual_pitted": sorted(act_pitted),
+                "predicted_n": len(pred_pitted),
+                "actual_n": len(act_pitted),
+            })
+        out["safety_car"] = sc_checks
+    if cond.rain_start_lap is not None:
+        pred_switch = {}
+        act_switch = {}
+        for p in prediction.drivers:
+            for s in p.search.best.stints:
+                if s.compound == cond.wet_compound:
+                    pred_switch[p.driver] = s.start_lap
+                    break
+        # The actual switch that matters is the one at the
+        # strategy-relevant rain onset, not the first wet stint of the
+        # race: a race can have an early shower and a later one (2023
+        # Dutch rained on laps 2-10 and again from lap 61), and the
+        # model only models the onset that runs to the end. So the
+        # actual switch is the first wet stint starting at or after
+        # the rain start lap.
+        for driver, a in actuals.items():
+            for s in a.get("stints", []):
+                if s["compound"] == cond.wet_compound and s["start_lap"] >= cond.rain_start_lap:
+                    act_switch[driver] = s["start_lap"]
+                    break
+        errs = [pred_switch[d] - act_switch[d] for d in pred_switch if d in act_switch]
+        out["rain"] = {
+            "rain_start_lap": cond.rain_start_lap,
+            "rain_level": cond.rain_level,
+            "wet_compound": cond.wet_compound,
+            "predicted_switch_lap": pred_switch,
+            "actual_switch_lap": act_switch,
+            "n_predicted_switched": len(pred_switch),
+            "n_actual_switched": len(act_switch),
+            "mean_abs_switch_lap_error": (
+                round(sum(abs(e) for e in errs) / len(errs), 2) if errs else None
+            ),
+        }
+    return out
 
 
 # ---------------------------------------------------------------------------

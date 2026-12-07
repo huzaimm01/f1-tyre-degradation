@@ -85,6 +85,9 @@ class SkeletonLapDriver:
     fresh_gain_s: float | None
     net_gain_over_stint_s: float | None
     pit_loss_s: float
+    pit_loss_green_s: float
+    is_sc_pit: bool
+    is_rain_switch: bool
     is_pit_call: bool
     pit_compound: str | None
     decision: str
@@ -119,6 +122,7 @@ class Skeleton:
     strategies: list  # [(driver, strategy description, total_s, predicted position)]
     lap_blocks: list  # SkeletonLapBlock, one per lap (1..total_laps - 1)
     n_pit_calls: int
+    condition_notes: dict = field(default_factory=dict)  # lap -> condition note
 
 
 def _nearest_alternatives(search, chosen):
@@ -214,8 +218,16 @@ def _reason_pit_call(d):
     the reader can check the arithmetic. When the net gain over the
     new stint is negative, the pit does not pay for itself; it is made
     because the two-compound rule requires a stop, and this lap
-    minimizes the cost. That is stated, not hidden.
+    minimizes the cost. That is stated, not hidden. When the pit is
+    under a safety car, the reduced pit loss is named: it is the
+    reason the stop is cheap enough to make now.
     """
+    sc_text = ""
+    if d.is_sc_pit:
+        sc_text = (f" This pit is under a safety car, so the pit loss is "
+                   f"{d.pit_loss_s:.2f} s, not {d.pit_loss_green_s:.2f} s "
+                   f"under green: that is what makes the stop cheap "
+                   f"enough to make now.")
     alt_text = ""
     if d.strategy_alternatives:
         parts = [f"{label} costs {total:.1f} s (+{delta:.1f} s)"
@@ -253,7 +265,29 @@ def _reason_pit_call(d):
         f"{d.tyre_age + 1} costs {d.stay_out_next_s:.3f} s; pitting to "
         f"{d.pit_compound} (fresh) costs {d.best_pit_s:.3f} s including "
         f"{d.pit_loss_s:.2f} s pit loss, so the pit loses "
-        f"{abs(d.net_gain_next_lap_s):.3f} s on that lap. {payoff}{alt_text}"
+        f"{abs(d.net_gain_next_lap_s):.3f} s on that lap. {payoff}{sc_text}{alt_text}"
+    )
+
+
+def _reason_rain_switch(d, rain_start_lap, rain_level, wet_delta_s, slicks_penalty_s):
+    """Plain-words reason for a forced switch to wet tyres.
+
+    The rain, not the pit-loss arithmetic, is the reason: staying out
+    on dry tyres in the rain costs the measured slicks penalty per
+    lap, so the switch is forced. The wet pace number is named so the
+    reader can check it.
+    """
+    return (
+        f"Rain starts lap {rain_start_lap} ({rain_level}). Pit at lap "
+        f"{d.lap + 1} to {d.pit_compound}. Staying out on {d.compound} "
+        f"in the rain costs +{slicks_penalty_s:.2f} s/lap (measured "
+        f"slicks-in-the-rain penalty), while the fresh {d.pit_compound} "
+        f"costs +{wet_delta_s:.2f} s/lap versus dry pace, so the switch "
+        f"is forced, not a free choice. The pit loss is "
+        f"{d.pit_loss_s:.2f} s."
+        + (f" This pit is under a safety car, so the pit loss is "
+           f"{d.pit_loss_s:.2f} s, not {d.pit_loss_green_s:.2f} s under "
+           f"green." if d.is_sc_pit else "")
     )
 
 
@@ -291,6 +325,13 @@ def _driver_decision(prediction_driver, params, lap):
         net = gain
     lap_row = sim.laps[lap - 1] if lap - 1 < len(sim.laps) else None
     pred_lap_time = lap_row.raw_s if lap_row is not None else dec.stay_out_s
+    cond = params.conditions
+    is_sc_pit = bool(is_pit_call and cond is not None and cond.is_sc_lap(lap + 1))
+    is_rain_switch = bool(
+        is_pit_call and cond is not None
+        and cond.rain_start_lap is not None and lap + 1 == cond.rain_start_lap
+        and pit_compound == cond.wet_compound
+    )
     d = SkeletonLapDriver(
         driver=p.driver,
         lap=lap,
@@ -307,7 +348,10 @@ def _driver_decision(prediction_driver, params, lap):
         stint_end_lap=stint.end_lap,
         fresh_gain_s=round(float(gross), 2),
         net_gain_over_stint_s=round(float(net), 2),
-        pit_loss_s=params.pit_loss_s,
+        pit_loss_s=params.pit_loss_at(lap + 1),
+        pit_loss_green_s=params.pit_loss_s or 0.0,
+        is_sc_pit=is_sc_pit,
+        is_rain_switch=is_rain_switch,
         is_pit_call=is_pit_call,
         pit_compound=pit_compound,
         decision=(f"pit to {pit_compound}" if is_pit_call else "stay out"),
@@ -317,7 +361,12 @@ def _driver_decision(prediction_driver, params, lap):
     )
     if is_pit_call:
         d.strategy_alternatives = _nearest_alternatives(p.search, strategy)
-        d.reason = _reason_pit_call(d)
+        if is_rain_switch:
+            d.reason = _reason_rain_switch(
+                d, cond.rain_start_lap, cond.rain_level,
+                cond.wet_delta_s, cond.slicks_penalty_s)
+        else:
+            d.reason = _reason_pit_call(d)
     else:
         d.reason = _reason_stay_out(d)
     return d
@@ -384,6 +433,30 @@ def build_skeleton(prediction, params, offset_source, pit_loss_source,
     strategies = [(p.driver, p.search.best.describe(),
                    p.search.best_total_time_s, p.predicted_position)
                   for p in prediction.drivers]
+    # Condition notes: one line at the lap a safety car / VSC starts
+    # and at the rain lap, so the replay shows why the prediction
+    # changed there. A note is shown even when nobody pits on that
+    # lap: the condition itself is what changed.
+    condition_notes = {}
+    cond = params.conditions
+    if cond is not None:
+        for start, end, kind in cond.sc_periods:
+            label = "SAFETY CAR" if kind == "SC" else "VIRTUAL SAFETY CAR"
+            condition_notes[start] = (
+                f"{label} laps {start}-{end}: pit loss "
+                f"{cond.sc_pit_loss_s:.2f} s, not "
+                f"{params.pit_loss_s:.2f} s under green; laps run "
+                f"{cond.sc_pace_delta_s:.2f} s slower."
+            )
+        if cond.rain_start_lap is not None:
+            condition_notes[cond.rain_start_lap] = (
+                f"RAIN from lap {cond.rain_start_lap} "
+                f"({cond.rain_level}): switch to {cond.wet_compound}, "
+                f"wet pace +{cond.wet_delta_s:.2f} s/lap "
+                f"({cond.wet_delta_source}); dry tyres in the rain run "
+                f"+{cond.slicks_penalty_s:.2f} s/lap "
+                f"({cond.slicks_penalty_source})."
+            )
     lap_blocks = []
     n_pit_calls = 0
     for lap in range(1, total_laps):
@@ -418,6 +491,7 @@ def build_skeleton(prediction, params, offset_source, pit_loss_source,
         strategies=strategies,
         lap_blocks=lap_blocks,
         n_pit_calls=n_pit_calls,
+        condition_notes=condition_notes,
     )
 
 
@@ -470,6 +544,9 @@ def render_skeleton(skeleton):
     i = 0
     while i < len(blocks):
         block = blocks[i]
+        note = skeleton.condition_notes.get(block.lap)
+        if note:
+            lines.append(f"  [{note}]")
         if block.drivers:
             lines.append(f"Lap {block.lap}:")
             for d in block.drivers:
@@ -482,10 +559,12 @@ def render_skeleton(skeleton):
             i += 1
             continue
         # Compact-only lap: group consecutive laps whose summary text is
-        # identical, so a long quiet stretch reads as one line.
+        # identical, so a long quiet stretch reads as one line. A lap
+        # with a condition note breaks the group, so the note is shown.
         j = i
         while (j + 1 < len(blocks) and not blocks[j + 1].drivers
-               and blocks[j + 1].compact == block.compact):
+               and blocks[j + 1].compact == block.compact
+               and (j + 1) not in skeleton.condition_notes):
             j += 1
         if j == i:
             lines.append(f"  Lap {block.lap}: {block.compact}")
