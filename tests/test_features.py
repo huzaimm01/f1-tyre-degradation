@@ -42,7 +42,8 @@ def test_clean_laps_drops_pit_laps_and_non_green_laps():
 def test_clean_laps_adds_seconds_and_stint_id():
     cleaned = features.clean_laps(make_laps())
     assert cleaned.loc[0, "lap_time_s"] == pytest.approx(80.0)
-    assert cleaned.loc[0, "stint_id"] == "VER-1"
+    # No Race column in the input, so the race defaults to "Unknown".
+    assert cleaned.loc[0, "stint_id"] == "Unknown-VER-1"
 
 
 def test_fuel_correction_removes_the_trend_from_a_pure_fuel_effect():

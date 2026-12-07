@@ -4,6 +4,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from sklearn.metrics import mean_absolute_error
 
 COLOURS = {"SOFT": "#d6402b", "MEDIUM": "#c98a00", "HARD": "#14202b"}
@@ -23,6 +24,27 @@ def degradation_rates(df, column="corrected_s"):
     return rates
 
 
+def degradation_rates_by_race(df, column="corrected_s"):
+    """Per-compound degradation rates, separately for each race.
+
+    A pooled slope across races mixes tracks with different base lap times
+    and wear, so it is only meaningful within one race.
+    """
+    return {race: degradation_rates(group, column) for race, group in df.groupby("Race")}
+
+
+def mae_by_race(y_true, y_pred, races):
+    """MAE per race, from a Series of race labels aligned with y_true."""
+    scores = {}
+    races = pd.Series(list(races)).reset_index(drop=True)
+    y_true = pd.Series(list(y_true)).reset_index(drop=True)
+    y_pred = pd.Series(list(y_pred)).reset_index(drop=True)
+    for race, idx in races.groupby(races).groups.items():
+        idx = list(idx)
+        scores[race] = round(float(mean_absolute_error(y_true.iloc[idx], y_pred.iloc[idx])), 3)
+    return scores
+
+
 def plot_predicted_vs_actual(y_true, predictions, path):
     fig, axes = plt.subplots(1, len(predictions), figsize=(4 * len(predictions), 4), sharex=True, sharey=True)
     axes = np.atleast_1d(axes)
@@ -38,8 +60,7 @@ def plot_predicted_vs_actual(y_true, predictions, path):
     plt.close(fig)
 
 
-def plot_degradation(df, path, column="corrected_s"):
-    fig, ax = plt.subplots(figsize=(6, 4))
+def _plot_degradation_ax(ax, df, column="corrected_s"):
     for compound, group in df.groupby("Compound"):
         ax.scatter(group["TyreLife"], group[column], s=10, alpha=0.5,
                    color=COLOURS.get(compound), label=compound)
@@ -50,6 +71,19 @@ def plot_degradation(df, path, column="corrected_s"):
     ax.set_xlabel("Tyre age (laps)")
     ax.set_ylabel("Fuel-corrected lap time (s)")
     ax.legend()
+
+
+def plot_degradation(df, path, column="corrected_s"):
+    races = sorted(df["Race"].astype(str).unique())
+    if len(races) == 1:
+        fig, ax = plt.subplots(figsize=(6, 4))
+        _plot_degradation_ax(ax, df, column)
+    else:
+        # One panel per race: tracks differ too much to share an axis.
+        fig, axes = plt.subplots(1, len(races), figsize=(6 * len(races), 4), sharey=True)
+        for ax, race in zip(np.atleast_1d(axes), races):
+            _plot_degradation_ax(ax, df[df["Race"] == race], column)
+            ax.set_title(race)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
