@@ -17,6 +17,14 @@ python -m pytest
 
 Options: `--drivers VER NOR` to use specific drivers, `--target raw` to predict raw lap time instead of the fuel-corrected one, `--seed N`, `--out DIR`. The first run downloads the race data from the tif1 CDN (cached locally by tif1, no account needed).
 
+Predict a race (pit stops, compounds, finishing order) with the strategy layer:
+
+```bash
+python -m tyremodel predict-race --race "2025 Monza" --backtest --leave-one-out
+```
+
+See "Race predictions" below for what it does and how it scored.
+
 Results go to `results/`, which is committed so the plots show up on GitHub: `metrics.json`, `predicted_vs_actual.png`, and `degradation_by_compound.png`. Training also saves the fitted models there (`model_linear.pkl`, `model_nn.keras`, `model_mean.pkl`, `model_meta.json`) so they can be used for prediction.
 
 ## Train from CSVs
@@ -49,6 +57,198 @@ A CSV needs these columns:
 | Race | Optional; names the race. Without it the file name is used, so `2024-suzuka.csv` becomes the race `2024-suzuka` |
 
 A CSV exported from FastF1 or tif1 laps (`laps.to_csv("2024-monza.csv", index=False)`) already has all of these. Cleaning, fuel correction, and the stint split work exactly as they do for downloaded data. Fuel correction uses each race's own total lap count, and stints are kept separate per race.
+
+## Race predictions
+
+`tyremodel/strategy.py` turns the linear model into a race prediction: for
+each driver it searches 1-stop vs 2-stop strategies (pit laps and compounds),
+simulates the race lap by lap, and ranks drivers by simulated total time.
+Linear regression only. The neural network is never used here.
+
+```bash
+python -m tyremodel predict-race --race "2025 Monza"
+python -m tyremodel predict-race --race "2024 Monza" --backtest --leave-one-out
+python -m tyremodel predict-race --csv data/2025-monza.csv --backtest
+```
+
+`--race` takes a name from `results/strategy_model.json`; `--csv` takes a laps
+CSV instead. The command prints a wet-race warning when the race is wet or
+mixed, and an in-sample note whenever the model trained on that race.
+
+**Prediction formula.** The strategy model gives, per race, a baseline
+(fuel-corrected lap time for a MEDIUM tyre at age 0), a wear slope, and a
+compound offset per compound. I verified these reproduce the fitted linear
+model exactly (baseline = intercept + race coefficient, zero mismatches
+across all 69 races):
+
+```
+corrected_s = baseline + compound_offset[compound] + tyre_age * wear_slope + driver_offset
+raw_s       = corrected_s + 0.03 * (total_laps - lap_number)
+```
+
+Tyre age follows the `TyreLife` convention the model trained on: 1 on the
+first lap of a stint, +1 per lap. The fuel correction is inverted rather than
+retraining a raw model: the inversion is the exact inverse of the correction
+applied in training. The fuel term summed over a race is a constant
+independent of strategy, so it never changes which strategy wins.
+
+**Wear slope.** The simulator uses the race's shared wear slope, clipped at
+zero. The per-compound rates are fitted separately, noisier, sometimes
+missing, and would break the coherence of the single regression that produced
+the baseline and offsets, so they are diagnostics only. A negative slope is
+fit noise, not real behaviour. At 2025 Monza the slope is -0.0025 and clips
+to 0, which makes long stints look free. That is reported, not hidden.
+
+**Compound offsets are the weak point.** The fitted offsets say HARD is
+0.18 s/lap faster than MEDIUM when new, which is backwards. They come from a
+collinear regression, so only their differences are fitted, and those are
+confounded with stint position. The search uses them as fitted (no
+hand-tuning), and the backtest below shows what that costs.
+
+**Driver pace offsets.** From qualifying, via tif1, cached in
+`results/qualifying.json` (best lap of Q1/Q2/Q3 per driver, minus the field
+mean). Qualifying happens before the race, so this is not lookahead. Limits:
+quali pace is not race pace, the field spreads more in quali than in a race
+(2025 Monza: VER -0.67 to LAW +0.82, a 1.49 s/lap spread), traffic is ignored,
+and a bad quali misstates a driver. No shrinkage is applied; the offsets are
+used as measured. If qualifying is unavailable, the fallback is the race's own
+clean-lap pace, flagged as in-sample when used.
+
+**Pit loss.** Measured from the race CSVs: for each stop, (in-lap + out-lap)
+minus twice the driver's median clean lap within 8 laps of the stop. The
+median across stops is the race's pit loss. At Monza it is about 25 s every
+year: 2023 median 24.90 s (25 stops, range 23.14-35.22), 2024 median 25.47 s
+(30 stops, range 23.44-41.23), 2025 median 25.10 s (19 stops, range
+23.35-38.79). The cross-check (PitOutTime minus PitInTime) agrees within
+about 1 s. The spread is mostly slow stops, so the median, not the mean, is
+used. Stops whose in-lap or out-lap ran under safety car, VSC, or red flag
+are dropped (a red-flag stop can look like a 40-minute pit loss), as are
+losses outside 5-90 s. At wet 2023 Zandvoort that drops 38 of 101 stops and
+the median is still 29.54 s against a 20.23 s cross-check, so the pit loss
+is inflated there too: another reason wet races are flagged, not trusted.
+
+**Simulator and search.** `simulate()` runs a strategy lap by lap and
+returns per-lap times plus, for every lap, the decision data a replay mode
+needs: predicted lap time if staying out, predicted lap time if pitting to
+each compound, the net gain of pitting, and the crossover lap (first lap
+where the fresh tyre's gain over the rest of the stint first exceeds the pit
+loss). `search_strategy()` grids every legal 1-stop and 2-stop plan (every
+pit lap, every compound choice, minimum 5-lap stints, at least two different
+compounds per the dry-race rule) and picks the lowest simulated total time,
+returning the best strategy and every alternative considered. The winner is
+the lowest simulated total time. Grid position does not enter the time model:
+no traffic, overtaking, safety car, or weather is modelled.
+
+**Backtest (Monza 2023-2025).** This is IN-SAMPLE: the linear model trained
+on these races, so the baseline, wear slope, and offsets were fitted on the
+laps being predicted. It is a sanity check, not a clean prediction. The
+leave-one-out column refits the linear model without the race (baseline from
+the race's own clean laps, practice-style; wear slope from the median of the
+same circuit's other years; pit loss from other years at Monza). Only the
+leave-one-out rows are predictions from a model that had not seen the race,
+and even there only the wear slope, compound offsets, and pit loss are
+genuinely out-of-sample: the baseline still comes from the race's own clean
+laps. The plain rows are in-sample and must not be presented as clean
+predictions. Results are in `results/strategy_backtest_<race>.json`.
+
+| Race | Winner (pred / actual) | Top 3 | Mean abs total-time error | Mean abs pit-lap error | Mean abs stop-count error |
+|---|---|---|---|---|---|
+| 2023 Monza | SAI / VER | 2/3 | 23.3 s (16 drivers) | 6.1 laps | 0.40 |
+| 2023 Monza, leave-one-out | SAI / VER | 2/3 | 22.9 s | 5.4 laps | 0.40 |
+| 2024 Monza | NOR / LEC | 2/3 | 17.8 s (13 drivers) | 8.7 laps | 0.55 |
+| 2024 Monza, leave-one-out | NOR / LEC | 2/3 | 17.9 s | 9.2 laps | 0.55 |
+| 2025 Monza | VER / VER | 3/3 | 10.7 s (14 drivers) | 19.0 laps | 0.10 |
+| 2025 Monza, leave-one-out | VER / VER | 3/3 | 18.2 s | 11.2 laps | 0.10 |
+
+Total-time error is over full-distance drivers only (lapped finishers and
+DNFs run fewer laps, so their totals are not comparable). Pit-lap error uses
+the simulator's convention (first lap on the new compound = actual in-lap +
+1). What the backtest actually showed:
+
+- Winner 1 of 3. The predicted order is close to the qualifying order, and
+  the winner is decided by tenths in the quali offsets: 2023 SAI beat VER by
+  0.7 s in predicted total (offsets -1.16 vs -1.14) and lost the real race by
+  11.2 s. 2024 is the sharpest miss: LEC won on a one-stop long HARD stint
+  while the McLarens two-stopped, and the model ranks LEC 4th on pace alone.
+  Strategy, not pace, decided that race, and the model cannot see it.
+- Pit laps are late when wear is positive (2023: predicted lap 25 vs actual
+  20-22; 2024: predicted lap 23 vs actual 15-20) and degenerate when wear
+  clips to zero (2025: predicted lap 6 for MEDIUM starters, the earliest
+  legal lap, and lap 49 for HARD starters, the latest legal lap, because the
+  HARD-faster offset says spend as much of the race on HARD as the rule
+  allows; actual stops were mostly laps 19-47). The model has no undercut or
+  track-position term, so it cannot explain why teams pit when they do.
+- Predicted totals are systematically fast, by 10-25 s, worse further back:
+  no lap-1 start loss and no traffic. 2023 midfield errors reach -44 s (ALB)
+  and -66 s (PIA, who also two-stopped in reality).
+- Stop counts are mostly right: nearly everyone is predicted 1 stop, and
+  nearly everyone did 1 stop. The misses are the real 2-stoppers (nine
+  drivers in 2024: NOR, PIA, RUS, HAM, VER, PER, HUL, ALO, GAS) and the
+  late SOFT gambles (2025 NOR, PIA to SOFT on laps 46-47), which the model
+  never predicts.
+- Leave-one-out barely changes anything: same winners, same top-3 counts,
+  similar errors. The misses come from the pace offsets and the strategy
+  logic, not from overfitting the baseline.
+
+**Limits.** No safety car, VSC, traffic, overtaking, weather, or lap-1 start
+loss. Driver pace offsets are qualifying pace, not race pace. Compound
+offsets are not credible as pace differences (HARD fastest when new). Wet and
+mixed races are flagged low-confidence and should not be presented like dry
+races. The model is trained on 2022-regulation cars: 2027 predictions need a
+recalibration on 2026 season data first.
+
+**Skeleton mode: lap-by-lap replay.** A prediction can look good just
+because the model trained on the race and already knows how it played out.
+`--skeleton` replays the predicted race lap by lap and shows the model's
+thinking at each lap, so a reader can check it instead of trusting it.
+
+```bash
+python -m tyremodel predict-race --race "2023 Monza" --skeleton
+python -m tyremodel predict-race --race "2023 Monza" --skeleton --leave-one-out
+python -m tyremodel predict-race --race "2023 Monza" --skeleton --verbose
+```
+
+At each lap, for each driver with a decision, it shows the compound, tyre
+age, predicted lap time, the stay-out vs pit-to-each-compound times, the net
+gain, and the crossover, with the reason in plain words and specific numbers.
+A pit call names the fresh-tyre gain over the new stint, the pit loss, and
+the net gain, plus the next-best alternatives (different pit lap, different
+compound, different stop count) with their total times. A stay-out names the
+crossover that has not been reached yet. Laps with no decisions get one
+compact line (consecutive identical lines collapse into a range). `--verbose`
+shows every driver on every lap instead.
+
+No lookahead: the reasoning at lap N uses only the state at lap N (compound,
+tyre age, pace offset) and the race parameters (baseline, wear slope,
+compound offsets, pit loss, total laps). It never uses the actual lap times
+after lap N, the actual pit stops after lap N, or the actual finishing order.
+The decisions come from the strategy layer's own simulation, which is a pure
+function of the parameters, the chosen strategy, and the driver offset. The
+actual result is only used for comparison after the fact (the backtest). This
+is tested: `tests/test_skeleton.py` checks that the decision at lap N is
+identical for two strategies that agree up to lap N and differ only after it,
+and that the pit-call arithmetic matches a hand computation.
+
+Training overlap, labelled, not hidden: if the model trained on the race
+being replayed, the header says IN-SAMPLE and the parameters (baseline, wear
+slope, compound offsets) were fitted on the whole race, including laps after
+lap N. That is overlap in the parameters, not lookahead in the decision
+logic, but it means the parameters know the race. The clean version is
+`--leave-one-out`, which refits the linear model without the race: the header
+says LEAVE-ONE-OUT, the wear slope and compound offsets come from other
+races, the baseline comes from the race's own clean laps (practice-like), and
+pit loss comes from other years at the same circuit. Do not present an
+in-sample skeleton as a clean prediction. Only the leave-one-out rows in the
+backtest table above (Monza 2023, 2024, 2025) were predicted with a model
+that had not seen the race.
+
+What the skeleton showed at Monza: at 2025 Monza (wear clipped to zero) the
+pit at lap 6 does not pay for itself (fresh HARD gains 8.6 s over the new
+stint, pit loss 25.1 s, net -16.5 s) and is made only because the
+two-compound rule requires a stop, with lap 6 the cheapest legal lap to get
+onto the faster HARD. At 2023 Monza (wear 0.0615 s/lap) the pit at lap 25
+pays for itself (fresh HARD gains 44.7 s, pit loss 24.9 s, net +19.8 s).
+Same command, opposite reasons, both visible in the numbers.
 
 ## Predict
 
@@ -122,7 +322,11 @@ Per-race baselines and wear slopes in a form a strategy layer can use are in `re
 - Track evolution, weather, and traffic are not modelled.
 - The fuel correction is a fixed estimate (0.03 s/lap), not measured per car or per circuit.
 - Tyre age is the only wear signal. Driving style and car setup are ignored.
-- The model has no team or driver input: same compound and tyre age gives the same prediction for every driver. This is the key gap for predicting a winner.
+- The degradation model has no team or driver input: same compound and tyre
+  age gives the same prediction for every driver. The strategy layer adds
+  per-driver pace offsets from qualifying on top (see "Race predictions"),
+  but those are qualifying pace, not race pace, and the underlying model
+  still has no driver term.
 - The model predicts lap time, not tyre life. Tyre life (laps until a tyre is done) can only be derived from a degradation rate once you pick a threshold, e.g. laps until the car is 1 s/lap slower, and the rates show why that needs care.
 - The linear model has one tyre-age slope per race shared across compounds, while the per-compound degradation rates are fitted separately. The two can disagree.
 - The degradation plot is one panel per race (70 panels) and reads as a contact sheet at this scale.
@@ -132,20 +336,51 @@ Per-race baselines and wear slopes in a form a strategy layer can use are in `re
 
 The longer goal is a model good enough to predict a 2027 race before it happens: lap by lap, when each driver will pit, to what compound, and who will likely win, then compare against the actual result.
 
-What this model provides for that: per-race baseline lap times and wear slopes per compound, in `results/strategy_model.json` (and the full linear coefficients in `dashboard-model.json`).
+What the strategy layer now provides (see "Race predictions" above):
+`tyremodel/strategy.py` plus `python -m tyremodel predict-race`. Per-driver
+pace offsets from qualifying, pit loss per circuit measured from the data, a
+lap-by-lap stint simulator with per-lap decision data (stay-out vs pit-to
+each compound, crossover, net gain), a 1-stop vs 2-stop strategy search, a
+winner by lowest simulated total time, and a backtest against actual results
+with a leave-one-out refit. Backtested on Monza 2023-2025. `tyremodel/
+skeleton.py` plus `--skeleton` replays a predicted race lap by lap and shows
+the model's thinking at each lap, with no lookahead: the decisions use only
+the state at that lap, and the header says plainly whether the model trained
+on the race (in-sample) or not (leave-one-out).
 
-What the prediction layer still needs:
+What is still missing:
 
-- Per-driver pace offsets. This model has no driver term, so it cannot rank drivers. Derive offsets from qualifying times or recent race pace.
-- Pit loss time per circuit (time lost by pitting versus staying out). Measurable from pit in/out laps in the data.
-- Compound performance: pace offset between compounds when new, and the crossover where a fresh tyre beats an old one. The per-compound rates are noisy (see Limitations), so crossovers need care.
-- A stint simulator: lap-by-lap total time = sum of predicted lap times + pit losses, for a given strategy (pit laps + compounds).
-- A winner: the lowest simulated total time. Needs per-driver pace and a strategy for each driver.
-- A strategy search: try 1-stop vs 2-stop, different compounds and pit laps, and pick the fastest per driver.
+- Credible compound pace offsets. The fitted offsets say HARD is fastest
+  when new, which is backwards, and that alone can drive the search to a
+  degenerate strategy (2025 Monza: pit on lap 6). Fixing this needs a
+  cleaner identification of new-tyre pace per compound, not a hand-tuned
+  constant.
+- Race pace offsets, not qualifying pace. Qualifying overstates the gaps
+  between drivers and misses race-pace differences (2023 SAI vs VER).
+  Recent clean race pace per driver is the better input; it is not built yet.
+- Traffic, overtaking, the undercut, and lap-1 start loss. Predicted totals
+  run 10-25 s fast, worse further back, and predicted pit laps run late.
+  Without track position, the model cannot explain why teams pit when they
+  do, and it cannot call a race like 2024 Monza, where strategy beat pace.
+- Safety car / VSC and weather scenarios. Wet races are flagged, not modelled.
+- 2026 season data to recalibrate under the new regulations. Nothing here
+  is validated for 2027 until that recalibration happens.
 
-Data needed beyond the lap-time CSVs: pit stop durations, starting grid and starting compounds, per-driver pace (qualifying), 2026 season data to recalibrate under the new regulations, and safety car / VSC history for scenario modelling.
+Data still needed beyond the lap-time CSVs: 2026 season data, safety car /
+VSC history for scenario modelling, and per-driver recent race pace.
 
-Honest assessment: a 0.885 s MAE is fine for degradation (it tells you how much slower tyres get) but it is too coarse on its own to call a pit window or a winner. A pit window is decided by differences of a few tenths of a second per lap over a stint, and the degradation slopes are noisy (a third are negative). The winner is decided by per-driver pace, which this model does not have. So the degradation model is a necessary component of the prediction layer, not a sufficient one. A realistic first version: given each driver's starting compound and a chosen strategy, predict total race time and rank the drivers. Choosing the optimal strategy, predicting the winner before knowing strategies, and handling safety cars, traffic, and weather all need more work.
+Honest assessment, updated: the first version exists and runs end to end,
+and the backtest is blunt about where it stands. Winner 1 of 3 at Monza,
+top 3 mostly right, stop counts mostly right, but pit laps off by 5-19 laps
+and total times systematically fast. A 0.885 s MAE is fine for degradation
+(it tells you how much slower tyres get) but it is too coarse on its own to
+call a pit window or a winner. A pit window is decided by differences of a
+few tenths of a second per lap over a stint, and the degradation slopes are
+noisy (a third are negative). The winner is decided by per-driver pace and by
+strategy calls, and this model has qualifying pace only and no track
+position. So the degradation model plus this strategy layer is a working
+first version, not a sufficient one. The next work is compound offsets,
+race-pace offsets, and traffic, in that order.
 
 ## Tests
 
@@ -160,7 +395,14 @@ tyremodel/
   models.py     baseline, linear regression, neural network
   evaluate.py   MAE, degradation rates, plots
   persist.py    save/load trained models for prediction
-  cli.py        training and prediction commands
+  strategy.py   race predictions: pace offsets, pit loss, stint simulator,
+                strategy search, backtest, leave-one-out refit
+  skeleton.py   lap-by-lap replay of a race prediction: the model's
+                thinking at each lap, with the numbers, and no lookahead
+  cli.py        training, prediction, predict-race, and skeleton commands
 data/           race CSVs: every Grand Prix 2023–2025 (70 files)
-tests/          pytest tests for the data code
+results/        metrics.json, strategy_model.json, qualifying.json (cached
+                tif1 qualifying times, grid, and classification for the
+                backtested races), strategy_backtest_<race>.json
+tests/          pytest tests for the data code and the strategy layer
 ```
