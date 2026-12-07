@@ -648,5 +648,9 @@ def main(argv=None):
         predict(parse_predict_args(argv[1:]))
     elif argv and argv[0] == "predict-race":
         predict_race_cmd(parse_predict_race_args(argv[1:]))
+    elif argv and argv[0] == "recalibrate":
+        from .recalibrate import main as recalibrate_main
+
+        recalibrate_main(argv[1:])
     else:
         train(parse_train_args(argv))

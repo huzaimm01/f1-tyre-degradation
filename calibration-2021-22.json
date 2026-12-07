@@ -1,0 +1,77 @@
+{
+  "method": "Calibrate how much a regulation change scrambles driver pace.",
+  "pairs": {
+    "VER-PER": {
+      "team": "Red Bull",
+      "n_races_2021": 22,
+      "median_gap_2021": -0.385,
+      "mean_gap_2021": 0.1248,
+      "n_races_2022": 22,
+      "median_gap_2022": -0.35,
+      "mean_gap_2022": -0.8045,
+      "change_2022_minus_2021": 0.035
+    },
+    "LEC-SAI": {
+      "team": "Ferrari",
+      "n_races_2021": 22,
+      "median_gap_2021": -0.105,
+      "mean_gap_2021": 0.0956,
+      "n_races_2022": 22,
+      "median_gap_2022": -0.1,
+      "mean_gap_2022": 1.0448,
+      "change_2022_minus_2021": 0.005
+    },
+    "NOR-RIC": {
+      "team": "McLaren",
+      "n_races_2021": 22,
+      "median_gap_2021": -0.304,
+      "mean_gap_2021": -0.475,
+      "n_races_2022": 22,
+      "median_gap_2022": -0.4235,
+      "mean_gap_2022": -0.263,
+      "change_2022_minus_2021": -0.1195
+    },
+    "ALO-OCO": {
+      "team": "Alpine",
+      "n_races_2021": 22,
+      "median_gap_2021": -0.055,
+      "mean_gap_2021": -0.1089,
+      "n_races_2022": 21,
+      "median_gap_2022": -0.161,
+      "mean_gap_2022": -0.613,
+      "change_2022_minus_2021": -0.106
+    },
+    "VET-STR": {
+      "team": "Aston Martin",
+      "n_races_2021": 21,
+      "median_gap_2021": -0.143,
+      "mean_gap_2021": -2.1187,
+      "n_races_2022": 20,
+      "median_gap_2022": -0.274,
+      "mean_gap_2022": -1.5606,
+      "change_2022_minus_2021": -0.131
+    },
+    "GAS-TSU": {
+      "team": "AlphaTauri",
+      "n_races_2021": 20,
+      "median_gap_2021": -0.5735,
+      "mean_gap_2021": -0.8501,
+      "n_races_2022": 21,
+      "median_gap_2022": -0.198,
+      "mean_gap_2022": -0.3506,
+      "change_2022_minus_2021": 0.3755
+    }
+  },
+  "rounds_2021": 22,
+  "rounds_2022": 22,
+  "summary": {
+    "n_pairs": 6,
+    "mean_change": 0.0098,
+    "median_change": -0.0505,
+    "sd_change": 0.192,
+    "iqr_change": 0.1436,
+    "range_change": 0.5065,
+    "min_change": -0.131,
+    "max_change": 0.3755
+  }
+}
