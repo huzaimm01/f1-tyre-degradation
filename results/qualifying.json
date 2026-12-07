@@ -1,0 +1,575 @@
+{
+  "2023 Monza": {
+    "best_quali_s": {
+      "SAI": 80.294,
+      "VER": 80.307,
+      "LEC": 80.361,
+      "RUS": 80.671,
+      "PER": 80.688,
+      "ALB": 80.76,
+      "PIA": 80.785,
+      "HAM": 80.82,
+      "NOR": 80.979,
+      "ALO": 81.417,
+      "TSU": 81.594,
+      "LAW": 81.758,
+      "HUL": 81.776,
+      "BOT": 81.94,
+      "SAR": 81.93,
+      "ZHO": 82.39,
+      "GAS": 82.545,
+      "OCO": 82.548,
+      "MAG": 82.592,
+      "STR": 82.86
+    },
+    "mean_quali_s": 81.451,
+    "offset_s": {
+      "SAI": -1.157,
+      "VER": -1.144,
+      "LEC": -1.09,
+      "RUS": -0.78,
+      "PER": -0.763,
+      "ALB": -0.691,
+      "PIA": -0.666,
+      "HAM": -0.631,
+      "NOR": -0.472,
+      "ALO": -0.034,
+      "TSU": 0.143,
+      "LAW": 0.307,
+      "HUL": 0.325,
+      "BOT": 0.489,
+      "SAR": 0.479,
+      "ZHO": 0.939,
+      "GAS": 1.094,
+      "OCO": 1.097,
+      "MAG": 1.141,
+      "STR": 1.409
+    },
+    "grid": {
+      "VER": 2,
+      "PER": 5,
+      "SAI": 1,
+      "LEC": 3,
+      "RUS": 4,
+      "HAM": 8,
+      "ALB": 6,
+      "NOR": 9,
+      "ALO": 10,
+      "BOT": 14,
+      "LAW": 12,
+      "PIA": 7,
+      "SAR": 15,
+      "ZHO": 16,
+      "GAS": 17,
+      "STR": 20,
+      "HUL": 13,
+      "MAG": 19,
+      "OCO": 18,
+      "TSU": 11
+    },
+    "classification": [
+      {
+        "driver": "VER",
+        "position": 1,
+        "status": "Finished",
+        "grid": 2
+      },
+      {
+        "driver": "PER",
+        "position": 2,
+        "status": "Finished",
+        "grid": 5
+      },
+      {
+        "driver": "SAI",
+        "position": 3,
+        "status": "Finished",
+        "grid": 1
+      },
+      {
+        "driver": "LEC",
+        "position": 4,
+        "status": "Finished",
+        "grid": 3
+      },
+      {
+        "driver": "RUS",
+        "position": 5,
+        "status": "Finished",
+        "grid": 4
+      },
+      {
+        "driver": "HAM",
+        "position": 6,
+        "status": "Finished",
+        "grid": 8
+      },
+      {
+        "driver": "ALB",
+        "position": 7,
+        "status": "Finished",
+        "grid": 6
+      },
+      {
+        "driver": "NOR",
+        "position": 8,
+        "status": "Finished",
+        "grid": 9
+      },
+      {
+        "driver": "ALO",
+        "position": 9,
+        "status": "Finished",
+        "grid": 10
+      },
+      {
+        "driver": "BOT",
+        "position": 10,
+        "status": "Finished",
+        "grid": 14
+      },
+      {
+        "driver": "LAW",
+        "position": 11,
+        "status": "Finished",
+        "grid": 12
+      },
+      {
+        "driver": "PIA",
+        "position": 12,
+        "status": "Finished",
+        "grid": 7
+      },
+      {
+        "driver": "SAR",
+        "position": 13,
+        "status": "Finished",
+        "grid": 15
+      },
+      {
+        "driver": "ZHO",
+        "position": 14,
+        "status": "Finished",
+        "grid": 16
+      },
+      {
+        "driver": "GAS",
+        "position": 15,
+        "status": "Finished",
+        "grid": 17
+      },
+      {
+        "driver": "STR",
+        "position": 16,
+        "status": "Finished",
+        "grid": 20
+      },
+      {
+        "driver": "HUL",
+        "position": 17,
+        "status": "Lapped",
+        "grid": 13
+      },
+      {
+        "driver": "MAG",
+        "position": 18,
+        "status": "Lapped",
+        "grid": 19
+      },
+      {
+        "driver": "OCO",
+        "position": 19,
+        "status": "Retired",
+        "grid": 18
+      },
+      {
+        "driver": "TSU",
+        "position": 20,
+        "status": "Did not start",
+        "grid": 11
+      }
+    ]
+  },
+  "2024 Monza": {
+    "best_quali_s": {
+      "NOR": 79.327,
+      "PIA": 79.436,
+      "RUS": 79.44,
+      "LEC": 79.461,
+      "SAI": 79.467,
+      "HAM": 79.513,
+      "VER": 79.662,
+      "PER": 80.062,
+      "ALB": 80.299,
+      "HUL": 80.339,
+      "ALO": 80.421,
+      "RIC": 80.479,
+      "MAG": 80.698,
+      "GAS": 80.738,
+      "OCO": 80.764,
+      "TSU": 80.945,
+      "STR": 81.013,
+      "COL": 81.061,
+      "BOT": 81.101,
+      "ZHO": 81.445
+    },
+    "mean_quali_s": 80.284,
+    "offset_s": {
+      "NOR": -0.957,
+      "PIA": -0.848,
+      "RUS": -0.844,
+      "LEC": -0.823,
+      "SAI": -0.817,
+      "HAM": -0.771,
+      "VER": -0.622,
+      "PER": -0.222,
+      "ALB": 0.015,
+      "HUL": 0.055,
+      "ALO": 0.137,
+      "RIC": 0.195,
+      "MAG": 0.414,
+      "GAS": 0.454,
+      "OCO": 0.48,
+      "TSU": 0.661,
+      "STR": 0.729,
+      "COL": 0.777,
+      "BOT": 0.817,
+      "ZHO": 1.161
+    },
+    "grid": {
+      "LEC": 4,
+      "PIA": 2,
+      "NOR": 1,
+      "SAI": 5,
+      "HAM": 6,
+      "VER": 7,
+      "RUS": 3,
+      "PER": 8,
+      "ALB": 9,
+      "MAG": 13,
+      "ALO": 11,
+      "COL": 18,
+      "RIC": 12,
+      "OCO": 15,
+      "GAS": 14,
+      "BOT": 19,
+      "HUL": 10,
+      "ZHO": 20,
+      "STR": 17,
+      "TSU": 16
+    },
+    "classification": [
+      {
+        "driver": "LEC",
+        "position": 1,
+        "status": "Finished",
+        "grid": 4
+      },
+      {
+        "driver": "PIA",
+        "position": 2,
+        "status": "Finished",
+        "grid": 2
+      },
+      {
+        "driver": "NOR",
+        "position": 3,
+        "status": "Finished",
+        "grid": 1
+      },
+      {
+        "driver": "SAI",
+        "position": 4,
+        "status": "Finished",
+        "grid": 5
+      },
+      {
+        "driver": "HAM",
+        "position": 5,
+        "status": "Finished",
+        "grid": 6
+      },
+      {
+        "driver": "VER",
+        "position": 6,
+        "status": "Finished",
+        "grid": 7
+      },
+      {
+        "driver": "RUS",
+        "position": 7,
+        "status": "Finished",
+        "grid": 3
+      },
+      {
+        "driver": "PER",
+        "position": 8,
+        "status": "Finished",
+        "grid": 8
+      },
+      {
+        "driver": "ALB",
+        "position": 9,
+        "status": "Finished",
+        "grid": 9
+      },
+      {
+        "driver": "MAG",
+        "position": 10,
+        "status": "Finished",
+        "grid": 13
+      },
+      {
+        "driver": "ALO",
+        "position": 11,
+        "status": "Finished",
+        "grid": 11
+      },
+      {
+        "driver": "COL",
+        "position": 12,
+        "status": "Finished",
+        "grid": 18
+      },
+      {
+        "driver": "RIC",
+        "position": 13,
+        "status": "Finished",
+        "grid": 12
+      },
+      {
+        "driver": "OCO",
+        "position": 14,
+        "status": "Lapped",
+        "grid": 15
+      },
+      {
+        "driver": "GAS",
+        "position": 15,
+        "status": "Lapped",
+        "grid": 14
+      },
+      {
+        "driver": "BOT",
+        "position": 16,
+        "status": "Lapped",
+        "grid": 19
+      },
+      {
+        "driver": "HUL",
+        "position": 17,
+        "status": "Lapped",
+        "grid": 10
+      },
+      {
+        "driver": "ZHO",
+        "position": 18,
+        "status": "Lapped",
+        "grid": 20
+      },
+      {
+        "driver": "STR",
+        "position": 19,
+        "status": "Lapped",
+        "grid": 17
+      },
+      {
+        "driver": "TSU",
+        "position": 20,
+        "status": "Retired",
+        "grid": 16
+      }
+    ]
+  },
+  "2025 Monza": {
+    "best_quali_s": {
+      "VER": 78.792,
+      "NOR": 78.869,
+      "PIA": 78.982,
+      "LEC": 79.007,
+      "HAM": 79.124,
+      "RUS": 79.157,
+      "ANT": 79.2,
+      "BOR": 79.323,
+      "ALO": 79.362,
+      "TSU": 79.433,
+      "BEA": 79.446,
+      "HUL": 79.498,
+      "SAI": 79.528,
+      "ALB": 79.583,
+      "OCO": 79.707,
+      "HAD": 79.917,
+      "STR": 79.948,
+      "COL": 79.992,
+      "GAS": 80.103,
+      "LAW": 80.279
+    },
+    "mean_quali_s": 79.463,
+    "offset_s": {
+      "VER": -0.671,
+      "NOR": -0.594,
+      "PIA": -0.481,
+      "LEC": -0.456,
+      "HAM": -0.339,
+      "RUS": -0.306,
+      "ANT": -0.263,
+      "BOR": -0.14,
+      "ALO": -0.101,
+      "TSU": -0.029,
+      "BEA": -0.017,
+      "HUL": 0.035,
+      "SAI": 0.066,
+      "ALB": 0.12,
+      "OCO": 0.244,
+      "HAD": 0.454,
+      "STR": 0.485,
+      "COL": 0.529,
+      "GAS": 0.64,
+      "LAW": 0.816
+    },
+    "grid": {
+      "VER": 1,
+      "NOR": 2,
+      "PIA": 3,
+      "LEC": 4,
+      "RUS": 5,
+      "HAM": 10,
+      "ALB": 14,
+      "BOR": 7,
+      "ANT": 6,
+      "HAD": 19,
+      "SAI": 13,
+      "BEA": 11,
+      "TSU": 9,
+      "LAW": 18,
+      "OCO": 15,
+      "GAS": 20,
+      "COL": 17,
+      "STR": 16,
+      "ALO": 8,
+      "HUL": 12
+    },
+    "classification": [
+      {
+        "driver": "VER",
+        "position": 1,
+        "status": "Finished",
+        "grid": 1
+      },
+      {
+        "driver": "NOR",
+        "position": 2,
+        "status": "Finished",
+        "grid": 2
+      },
+      {
+        "driver": "PIA",
+        "position": 3,
+        "status": "Finished",
+        "grid": 3
+      },
+      {
+        "driver": "LEC",
+        "position": 4,
+        "status": "Finished",
+        "grid": 4
+      },
+      {
+        "driver": "RUS",
+        "position": 5,
+        "status": "Finished",
+        "grid": 5
+      },
+      {
+        "driver": "HAM",
+        "position": 6,
+        "status": "Finished",
+        "grid": 10
+      },
+      {
+        "driver": "ALB",
+        "position": 7,
+        "status": "Finished",
+        "grid": 14
+      },
+      {
+        "driver": "BOR",
+        "position": 8,
+        "status": "Finished",
+        "grid": 7
+      },
+      {
+        "driver": "ANT",
+        "position": 9,
+        "status": "Finished",
+        "grid": 6
+      },
+      {
+        "driver": "HAD",
+        "position": 10,
+        "status": "Finished",
+        "grid": 19
+      },
+      {
+        "driver": "SAI",
+        "position": 11,
+        "status": "Finished",
+        "grid": 13
+      },
+      {
+        "driver": "BEA",
+        "position": 12,
+        "status": "Finished",
+        "grid": 11
+      },
+      {
+        "driver": "TSU",
+        "position": 13,
+        "status": "Finished",
+        "grid": 9
+      },
+      {
+        "driver": "LAW",
+        "position": 14,
+        "status": "Finished",
+        "grid": 18
+      },
+      {
+        "driver": "OCO",
+        "position": 15,
+        "status": "Lapped",
+        "grid": 15
+      },
+      {
+        "driver": "GAS",
+        "position": 16,
+        "status": "Lapped",
+        "grid": 20
+      },
+      {
+        "driver": "COL",
+        "position": 17,
+        "status": "Lapped",
+        "grid": 17
+      },
+      {
+        "driver": "STR",
+        "position": 18,
+        "status": "Lapped",
+        "grid": 16
+      },
+      {
+        "driver": "ALO",
+        "position": 19,
+        "status": "Retired",
+        "grid": 8
+      },
+      {
+        "driver": "HUL",
+        "position": 20,
+        "status": "Did not start",
+        "grid": 12
+      }
+    ]
+  }
+}
