@@ -1,0 +1,984 @@
+"""Race strategy layer: predict pit stops, compounds and a winner.
+
+This sits on top of the linear tyre-degradation model in
+``results/strategy_model.json`` (NOT the neural network: the NN is
+unreliable on multi-year data and must never be used for predictions).
+
+Prediction formula (verified exactly against ``dashboard-model.json``:
+baseline = intercept + the race's coefficient, wear slope = the race's
+``tyre_life_<race>`` coefficient, zero mismatches across all 69 races)::
+
+    corrected_s = baseline_corrected_s
+                + compound_offset_s[compound]
+                + tyre_age * wear_slope_s_per_lap
+                + driver_offset_s
+
+where ``tyre_age`` follows the ``TyreLife`` convention the model was
+trained on: 1 on the first lap of a stint, +1 each lap. ``driver_offset_s``
+is a per-driver pace offset (qualifying, see below); the degradation model
+itself has no driver term, so without an offset every driver is identical.
+
+Fuel: the model predicts FUEL-CORRECTED lap times
+(``corrected_s = lap_time_s - 0.03 * (total_laps - lap_number)``).
+A race simulation needs raw lap times, so the correction is inverted::
+
+    raw_s = corrected_s + 0.03 * (total_laps - lap_number)
+
+No raw model is retrained: the inversion is the exact inverse of the
+correction applied in training, so it is consistent by construction.
+Note the fuel term summed over a whole race is a constant independent of
+strategy, so it never changes which strategy wins; it only matters for
+comparing predicted total race times against actual ones.
+
+Degradation rate: the simulator uses the race's shared ``wear_slope``,
+clipped at a floor of 0. The per-compound rates in
+``degradation_by_compound_s_per_lap`` are fitted separately (a straight
+polyfit per compound), are noisier (SOFT especially, few laps), are
+missing for compounds a race never ran, and would break the coherence of
+the single regression that produced the baseline and the compound
+offsets. They are reported as diagnostics only. A negative wear slope is
+fit noise (tyres appearing to get faster with age), not real behaviour:
+clipping it to 0 means the model says "no measurable wear", which makes
+long stints look free and pushes the search towards the minimum legal
+number of stops. That is reported, not hidden: see ``clipped`` on
+``RaceParams`` and the backtest output.
+
+Compound offsets are also a weak point, stated plainly: the fitted
+offsets say HARD is ~0.18 s/lap FASTER than MEDIUM when new, which is
+backwards from real tyre behaviour. The offsets come from a collinear
+regression (compound dummies + intercept + race dummies), so their
+absolute level is not identified; only their differences are fitted, and
+those are confounded with stint position and driver. The search uses
+them as fitted (no hand-tuning), and the backtest shows the consequences.
+
+Pit loss: measured from the race CSVs (see ``measure_pit_loss``).
+Driver pace offsets: from qualifying (see ``qualifying_offsets``).
+"""
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .features import COMPOUNDS, FUEL_SECONDS_PER_LAP
+
+# A dry race must use at least two different compounds. The search only
+# considers rule-legal strategies.
+MIN_STINT_LAPS = 5
+# Wear is never allowed to be negative in the simulator: a negative slope
+# is fit noise, and using it would reward infinitely long stints.
+WEAR_FLOOR_S_PER_LAP = 0.0
+# Races whose linear MAE is this bad are flagged low-confidence even if the
+# lap data looks dry (drying-track races keep a bad fit on their dry laps).
+LOW_CONFIDENCE_MAE_S = 1.5
+
+
+@dataclass
+class RaceParams:
+    """Everything the simulator needs for one race."""
+
+    race: str
+    baseline_corrected_s: float
+    wear_slope_raw: float
+    wear_slope_used: float
+    clipped: bool
+    compound_offset_s: dict
+    degradation_by_compound: dict
+    linear_mae_s: float
+    total_laps: int
+    pit_loss_s: float | None = None
+    pit_loss_spread_s: float | None = None
+    pit_loss_n: int = 0
+    in_training: bool = True
+
+    def corrected_lap_time(self, compound, tyre_age, driver_offset_s=0.0):
+        """Fuel-corrected lap time for one lap (linear-model formula)."""
+        return (
+            self.baseline_corrected_s
+            + self.compound_offset_s[compound]
+            + tyre_age * self.wear_slope_used
+            + driver_offset_s
+        )
+
+    def raw_lap_time(self, compound, tyre_age, lap_number, driver_offset_s=0.0):
+        """Raw lap time: corrected prediction with the fuel correction inverted."""
+        corrected = self.corrected_lap_time(compound, tyre_age, driver_offset_s)
+        return corrected + FUEL_SECONDS_PER_LAP * (self.total_laps - lap_number)
+
+
+def load_strategy_model(path="results/strategy_model.json"):
+    """Load strategy_model.json into {race name: RaceParams}.
+
+    ``total_laps`` and ``pit_loss_s`` are not in the file; they are filled
+    in by the caller (from the race CSV) or left unset.
+    """
+    data = json.loads(Path(path).read_text())
+    out = {}
+    for race, v in data["races"].items():
+        raw_slope = float(v["wear_slope_s_per_lap"])
+        used = max(raw_slope, WEAR_FLOOR_S_PER_LAP)
+        out[race] = RaceParams(
+            race=race,
+            baseline_corrected_s=float(v["baseline_corrected_s"]),
+            wear_slope_raw=raw_slope,
+            wear_slope_used=used,
+            clipped=used != raw_slope,
+            compound_offset_s={c: float(x) for c, x in data["compound_offset_s"].items()},
+            degradation_by_compound={c: float(x) for c, x in v.get("degradation_by_compound_s_per_lap", {}).items()},
+            linear_mae_s=float(v["linear_mae_s"]),
+            total_laps=0,
+        )
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Pit loss
+# ---------------------------------------------------------------------------
+
+def measure_pit_loss(laps):
+    """Pit loss for one race, measured from its laps table.
+
+    Method: for each pit stop, pit loss = (in-lap time + out-lap time) -
+    2 * the driver's median clean lap time within 8 laps of the stop
+    (falling back to their whole-race median clean lap). The in-lap is
+    slow from pit entry, the out-lap from pit exit plus the stationary
+    stop, so in+out versus two normal laps is the time lost by pitting
+    instead of staying out. The median across stops is the race's pit
+    loss: it is robust to the occasional slow stop or safety-car stop,
+    whose losses show up in the spread.
+
+    Cross-check: PitOutTime - PitInTime (pit entry to pit exit) is also
+    reported. It measures the same thing a different way and should agree
+    within ~1 s; if it does not, the in+out number is suspect.
+
+    Stops are only counted when both the in-lap and the out-lap ran under
+    green track status. A stop under a safety car, VSC, or red flag has a
+    meaningless in/out lap time (a red-flag stop can look like a 40-minute
+    pit loss), so those stops are dropped and counted in
+    ``n_dropped_non_green``. Losses outside 5-90 s are also dropped as
+    implausible (a real pit loss is ~15-40 s at any circuit) and counted
+    in ``n_dropped_implausible``.
+    """
+    df = laps.copy()
+    df["lt"] = df["LapTime"].dt.total_seconds()
+    losses, inouts, per_stop = [], [], []
+    n_dropped_non_green = 0
+    n_dropped_implausible = 0
+    for driver, g in df.groupby("Driver"):
+        g = g.sort_values("LapNumber")
+        clean = g[
+            g["PitInTime"].isna()
+            & g["PitOutTime"].isna()
+            & (g["TrackStatus"].astype(str) == "1")
+            & (g["IsAccurate"].fillna(False).astype(bool))
+            & g["lt"].notna()
+        ]
+        if len(clean) == 0:
+            continue
+        for _, row in g[g["PitInTime"].notna()].iterrows():
+            if pd.isna(row["lt"]):
+                continue
+            out_rows = g[g["LapNumber"] == row["LapNumber"] + 1]
+            if len(out_rows) == 0 or pd.isna(out_rows.iloc[0]["lt"]):
+                continue
+            out_row = out_rows.iloc[0]
+            if str(row["TrackStatus"]) != "1" or str(out_row["TrackStatus"]) != "1":
+                n_dropped_non_green += 1
+                continue
+            near = clean[
+                (clean["LapNumber"] >= row["LapNumber"] - 8)
+                & (clean["LapNumber"] <= row["LapNumber"] + 8)
+            ]
+            ref = near["lt"].median() if len(near) >= 3 else clean["lt"].median()
+            loss = float(row["lt"] + out_row["lt"] - 2 * ref)
+            if not 5.0 <= loss <= 90.0:
+                n_dropped_implausible += 1
+                continue
+            losses.append(loss)
+            per_stop.append({"driver": driver, "in_lap": int(row["LapNumber"]), "pit_loss_s": round(loss, 2)})
+            if pd.notna(row["PitInTime"]) and pd.notna(out_row["PitOutTime"]):
+                inouts.append(float((out_row["PitOutTime"] - row["PitInTime"]).total_seconds()))
+    if not losses:
+        return {"n_stops": 0, "median_s": None, "mean_s": None,
+                "min_s": None, "max_s": None, "std_s": None,
+                "pit_in_out_median_s": None, "per_stop": [],
+                "n_dropped_non_green": n_dropped_non_green,
+                "n_dropped_implausible": n_dropped_implausible}
+    arr = np.array(losses)
+    return {
+        "n_stops": len(losses),
+        "median_s": round(float(np.median(arr)), 2),
+        "mean_s": round(float(np.mean(arr)), 2),
+        "min_s": round(float(np.min(arr)), 2),
+        "max_s": round(float(np.max(arr)), 2),
+        "std_s": round(float(np.std(arr)), 2),
+        "pit_in_out_median_s": round(float(np.median(inouts)), 2) if inouts else None,
+        "per_stop": per_stop,
+        "n_dropped_non_green": n_dropped_non_green,
+        "n_dropped_implausible": n_dropped_implausible,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Wet-race flag
+# ---------------------------------------------------------------------------
+
+def wet_race_check(laps, params=None):
+    """Flag a wet/mixed race from its laps (and, if given, its linear MAE).
+
+    A race is wet if more than 5% of its laps ran on intermediate/wet
+    tyres or under non-green track status. A race is low-confidence if
+    its linear MAE is above LOW_CONFIDENCE_MAE_S even when the laps look
+    dry (drying-track races: the dry laps that remain come from a track
+    whose grip is changing, so one wear slope does not hold).
+    """
+    total = len(laps)
+    wet_tyres = int((~laps["Compound"].isin(COMPOUNDS)).sum()) if total else 0
+    non_green = int((laps["TrackStatus"].astype(str) != "1").sum()) if total else 0
+    wet_share = max(wet_tyres, non_green) / total if total else 0.0
+    mae = params.linear_mae_s if params is not None else None
+    is_wet = wet_share > 0.05
+    low_confidence = is_wet or (mae is not None and mae > LOW_CONFIDENCE_MAE_S)
+    reasons = []
+    if wet_tyres:
+        reasons.append(f"{wet_tyres} laps on wet/intermediate tyres")
+    if non_green:
+        reasons.append(f"{non_green} laps under non-green track status")
+    if mae is not None and mae > LOW_CONFIDENCE_MAE_S:
+        reasons.append(f"linear MAE {mae:.3f} s > {LOW_CONFIDENCE_MAE_S} s")
+    return {
+        "is_wet": is_wet,
+        "low_confidence": low_confidence,
+        "wet_share": round(wet_share, 3),
+        "linear_mae_s": mae,
+        "reasons": reasons,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Driver pace offsets
+# ---------------------------------------------------------------------------
+
+def qualifying_offsets_from_times(best_quali_s):
+    """Pace offset per driver from best qualifying times.
+
+    offset = driver's best quali lap - mean best quali lap of the field.
+    The race baseline is the average pace across all drivers, so the
+    offset is measured against the field mean, not against pole: a
+    midfield driver gets an offset near 0, pole gets a negative one
+    (faster than average). Best lap is the fastest of Q1/Q2/Q3 the
+    driver set, so a driver eliminated in Q1 is still measured on the
+    lap they actually set.
+
+    Limits, stated plainly: qualifying pace is not race pace. A quali
+    lap is a single flying lap on low fuel with fresh tyres; race pace
+    compresses the field (fuel, tyre management, traffic), so raw quali
+    offsets overstate the gaps between drivers. A driver in traffic is
+    slower than their offset, a rookie's quali may not reflect their
+    race pace, and a driver who had a bad quali (crash, traffic, deleted
+    lap) gets an offset that flatters or punishes them wrongly. No
+    shrinkage is applied: the offsets are used as measured and the
+    backtest shows what that costs.
+    """
+    mean_q = float(np.mean(list(best_quali_s.values())))
+    return {d: round(t - mean_q, 3) for d, t in best_quali_s.items()}, round(mean_q, 3)
+
+
+def race_pace_offsets(laps):
+    """Fallback offsets from a race's own clean laps.
+
+    Median fuel-corrected clean lap per driver minus the race median.
+    Only used when qualifying is unavailable (e.g. no network for tif1).
+    This uses the race itself, so it is NOT usable for a genuine
+    pre-race prediction of that race; for a future race, use the
+    previous race's clean pace instead.
+    """
+    from .features import clean_laps, fuel_correct_per_race
+
+    clean = fuel_correct_per_race(clean_laps(laps))
+    med = clean.groupby("Driver")["corrected_s"].median()
+    race_med = float(med.median())
+    return {d: round(float(v) - race_med, 3) for d, v in med.items()}, race_med
+
+
+def load_qualifying_cache(path="results/qualifying.json"):
+    """Cached tif1 qualifying data: {race: {best_quali_s, offset_s, ...}}."""
+    p = Path(path)
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text())
+
+
+def fetch_qualifying(year, event):
+    """Best qualifying time and grid position per driver, via tif1.
+
+    Qualifying happens before the race, so using the race's own
+    qualifying is not lookahead. Returns (best_quali_s, grid).
+    Grid positions come from the race session's results: the qualifying
+    session's GridPosition column is empty in tif1. Raises on
+    network/tif1 failure; callers fall back to the cache or to
+    previous-race pace.
+    """
+    import tif1
+
+    session = tif1.get_session(year, event, "Q")
+    session.load()
+    res = session.results
+    best = {}
+    for _, row in res.iterrows():
+        times = [row[c] for c in ("Q1", "Q2", "Q3") if pd.notna(row[c])]
+        if times:
+            best[row["Abbreviation"]] = min(t.total_seconds() for t in times)
+    grid = {}
+    try:
+        race = tif1.get_session(year, event, "R")
+        race.load()
+        for _, row in race.results.iterrows():
+            if pd.notna(row["GridPosition"]):
+                grid[row["Abbreviation"]] = int(row["GridPosition"])
+    except Exception:  # noqa: BLE001 - grid is display-only; quali times are the payload
+        pass
+    return best, grid
+
+
+def fetch_classification(year, event):
+    """Official finishing order and status per driver, via tif1."""
+    import tif1
+
+    session = tif1.get_session(year, event, "R")
+    session.load()
+    out = []
+    for _, row in session.results.iterrows():
+        out.append({
+            "driver": row["Abbreviation"],
+            "position": int(row["Position"]) if pd.notna(row["Position"]) else None,
+            "status": str(row["Status"]),
+            "grid": int(row["GridPosition"]) if pd.notna(row["GridPosition"]) else None,
+        })
+    return sorted(out, key=lambda c: (c["position"] is None, c["position"]))
+
+
+# ---------------------------------------------------------------------------
+# Stints, strategies, simulation
+# ---------------------------------------------------------------------------
+
+@dataclass
+class StintPlan:
+    compound: str
+    start_lap: int  # first lap on this compound (the pit lap: fresh tyres + pit loss)
+    end_lap: int    # last lap on this compound (inclusive)
+
+    @property
+    def length(self):
+        return self.end_lap - self.start_lap + 1
+
+
+@dataclass
+class Strategy:
+    """A pit plan: stints in order. The first stint starts on lap 1.
+
+    Convention: a pit lap is the first lap on the new compound, and the
+    whole measured pit loss is charged on that lap. The lap before it
+    (the in-lap) is a normal lap on the old tyre. The total race time is
+    identical to charging the loss on the in-lap instead; this choice
+    only fixes which lap carries the loss, and it makes the per-lap
+    decision data well-defined: on a pit lap, staying out means one more
+    lap on the old tyre, pitting means a fresh tyre plus the pit loss.
+    When comparing against actual pit laps, note the actual data marks
+    the IN-lap (PitInTime): an actual stop on lap 20 is a predicted pit
+    lap of 21 under this convention. ``actual_pit_lap_to_predicted`` (in
+    the backtest) converts, so the comparison is like-for-like.
+    """
+
+    stints: list
+
+    @property
+    def pit_laps(self):
+        return [s.start_lap for s in self.stints[1:]]
+
+    @property
+    def compounds(self):
+        return [s.compound for s in self.stints]
+
+    @property
+    def n_stops(self):
+        return len(self.stints) - 1
+
+    @property
+    def is_rule_legal(self):
+        return len(set(self.compounds)) >= 2
+
+    def describe(self):
+        parts = [f"{s.compound} laps {s.start_lap}-{s.end_lap}" for s in self.stints]
+        return " -> ".join(parts)
+
+
+def strategy_from_stops(start_compound, stops, total_laps):
+    """Build a Strategy from (pit_lap, compound) pairs, pit lap = first
+    lap on the new compound."""
+    stints = []
+    start = 1
+    compound = start_compound
+    for pit_lap, next_compound in stops:
+        stints.append(StintPlan(compound, start, pit_lap - 1))
+        compound, start = next_compound, pit_lap
+    stints.append(StintPlan(compound, start, total_laps))
+    return Strategy(stints)
+
+
+@dataclass
+class LapSim:
+    lap: int
+    compound: str
+    tyre_age: int
+    corrected_s: float
+    raw_s: float
+    is_pit_lap: bool
+    pit_loss_s: float
+
+
+@dataclass
+class LapDecision:
+    """Per-lap decision data, so a replay mode can read it directly.
+
+    stay_out_s: predicted raw lap time next lap if the driver stays out
+        (old tyre, one lap older).
+    pit_to_s: predicted raw lap time next lap if pitting to each
+        compound (fresh tyre, age 1, plus the full pit loss).
+    net_gain_s: stay_out_s - best pit option. Positive means pitting
+        next lap is faster on that lap alone; it is almost always
+        negative, because one lap of fresh-tyre gain cannot cover ~25 s
+        of pit loss. The decision that matters is the crossover.
+    crossover_lap: first lap of this stint where pitting beats staying
+        out until the end of the stint (or the race, for the last
+        stint), i.e. the cumulative fresh-tyre gain over the remaining
+        laps of the stint first exceeds the pit loss. None if staying
+        out wins to the end of the stint.
+    crossover_gain_s: the net gain of pitting at the crossover lap.
+    """
+
+    lap: int
+    compound: str
+    tyre_age: int
+    stay_out_s: float
+    pit_to_s: dict
+    best_pit_compound: str
+    best_pit_s: float
+    net_gain_s: float
+    crossover_lap: int | None
+    crossover_gain_s: float | None
+
+
+@dataclass
+class SimulationResult:
+    driver: str
+    strategy: Strategy
+    total_time_s: float
+    laps: list
+    decisions: list
+    driver_offset_s: float
+
+
+def _stint_corrected_sum(params, compound, length, driver_offset_s):
+    """Sum of fuel-corrected lap times for a stint (analytic).
+
+    Ages run 1..length, so sum(ages) = length*(length+1)/2.
+    """
+    return (
+        length * (params.baseline_corrected_s + params.compound_offset_s[compound] + driver_offset_s)
+        + params.wear_slope_used * length * (length + 1) / 2
+    )
+
+
+def strategy_total_time_corrected(params, strategy, driver_offset_s):
+    """Total fuel-corrected time + pit losses for a strategy (analytic).
+
+    The fuel-inversion term summed over a whole race is a constant
+    independent of strategy, so corrected totals rank strategies
+    exactly like raw totals. Pit losses are added once per stop.
+    """
+    total = sum(
+        _stint_corrected_sum(params, s.compound, s.length, driver_offset_s)
+        for s in strategy.stints
+    )
+    return total + strategy.n_stops * (params.pit_loss_s or 0.0)
+
+
+def simulate(params, driver, strategy, driver_offset_s=0.0):
+    """Lap-by-lap simulation of one driver on one strategy.
+
+    Returns a SimulationResult with per-lap times and, for every lap,
+    the stay-out vs pit-to-each-compound decision data plus the stint's
+    crossover lap. Total time is raw (fuel inversion applied per lap).
+    """
+    if params.pit_loss_s is None:
+        raise ValueError(f"pit loss not set for {params.race}; measure it first")
+    if params.total_laps <= 0:
+        raise ValueError(f"total laps not set for {params.race}")
+    laps, decisions = [], []
+    total = 0.0
+    for stint in strategy.stints:
+        # Crossover for this stint: horizon is the stint's planned end.
+        horizon_end = stint.end_lap
+        crossover_lap, crossover_gain = _crossover_for_stint(
+            params, stint, horizon_end, driver_offset_s
+        )
+        for lap in range(stint.start_lap, stint.end_lap + 1):
+            age = lap - stint.start_lap + 1
+            corrected = params.corrected_lap_time(stint.compound, age, driver_offset_s)
+            raw = params.raw_lap_time(stint.compound, age, lap, driver_offset_s)
+            is_pit = lap == stint.start_lap and stint is not strategy.stints[0]
+            loss = params.pit_loss_s if is_pit else 0.0
+            raw_with_loss = raw + loss
+            total += raw_with_loss
+            laps.append(LapSim(lap, stint.compound, age, round(corrected, 3),
+                               round(raw_with_loss, 3), is_pit, round(loss, 2)))
+            # Decision data for the NEXT lap, from the state at this lap.
+            # The last lap has no next lap, so it gets no decision row.
+            if lap >= params.total_laps:
+                continue
+            next_age = age + 1
+            stay_out = params.raw_lap_time(stint.compound, next_age, lap + 1, driver_offset_s)
+            pit_to = {
+                c: round(
+                    params.raw_lap_time(c, 1, lap + 1, driver_offset_s) + params.pit_loss_s, 3
+                )
+                for c in COMPOUNDS
+            }
+            best_c = min(pit_to, key=pit_to.get)
+            decisions.append(LapDecision(
+                lap=lap,
+                compound=stint.compound,
+                tyre_age=age,
+                stay_out_s=round(stay_out, 3),
+                pit_to_s=pit_to,
+                best_pit_compound=best_c,
+                best_pit_s=pit_to[best_c],
+                net_gain_s=round(stay_out - pit_to[best_c], 3),
+                crossover_lap=crossover_lap,
+                crossover_gain_s=(round(crossover_gain, 2) if crossover_gain is not None else None),
+            ))
+    return SimulationResult(driver, strategy, round(total, 2), laps, decisions, driver_offset_s)
+
+
+def pit_gain(params, stint, pit_lap, fresh_compound, horizon_end, driver_offset_s):
+    """Net gain of pitting at pit_lap to fresh_compound, over laps pit_lap..horizon_end.
+
+    Gain = (time on the ageing tyre over those laps) - (time on the fresh
+    tyre over those laps) - pit loss. Positive means pitting wins over
+    that horizon. Fuel cancels: it is the same laps either way, so
+    corrected times are used. This is the arithmetic the crossover uses
+    and the one the skeleton (replay) mode reports, so a reader can
+    check it: gross fresh-tyre gain = net gain + pit loss.
+    """
+    old_sum = 0.0
+    fresh_sum = 0.0
+    for lap in range(pit_lap, horizon_end + 1):
+        old_age = lap - stint.start_lap + 1
+        fresh_age = lap - pit_lap + 1
+        old_sum += params.corrected_lap_time(stint.compound, old_age, driver_offset_s)
+        fresh_sum += params.corrected_lap_time(fresh_compound, fresh_age, driver_offset_s)
+    return old_sum - fresh_sum - (params.pit_loss_s or 0.0)
+
+
+def best_pit_gain(params, stint, pit_lap, horizon_end, driver_offset_s):
+    """Best (compound, net gain) of pitting at pit_lap, over laps pit_lap..horizon_end."""
+    best = None
+    for fresh in COMPOUNDS:
+        gain = pit_gain(params, stint, pit_lap, fresh, horizon_end, driver_offset_s)
+        if best is None or gain > best[1]:
+            best = (fresh, gain)
+    return best
+
+
+def _crossover_for_stint(params, stint, horizon_end, driver_offset_s):
+    """First lap in this stint where pitting beats staying out to the horizon.
+
+    For a candidate pit lap p (first lap on fresh tyres), the gain is the
+    corrected time saved over laps p..horizon_end by running fresh tyres
+    instead of the ageing ones, minus the pit loss. Fuel cancels: it is
+    the same laps either way. Returns (pit lap, gain) or (None, None).
+    The best fresh compound is tried for each candidate lap.
+    """
+    for pit_lap in range(stint.start_lap + 1, horizon_end + 1):
+        best_compound, best_gain = best_pit_gain(
+            params, stint, pit_lap, horizon_end, driver_offset_s)
+        if best_gain is not None and best_gain > 0:
+            return pit_lap, best_gain
+    return None, None
+
+
+# ---------------------------------------------------------------------------
+# Strategy search
+# ---------------------------------------------------------------------------
+
+@dataclass
+class SearchResult:
+    driver: str
+    start_compound: str
+    best: Strategy
+    best_total_time_s: float
+    best_simulation: SimulationResult
+    alternatives: list  # [(strategy, total_time_s)] sorted fastest first
+    n_evaluated: int
+    n_stops: int
+
+
+def search_strategy(params, driver, start_compound, driver_offset_s=0.0,
+                    max_stops=2, min_stint=MIN_STINT_LAPS):
+    """Grid search over 1-stop and 2-stop strategies, lowest total wins.
+
+    The grid is every legal pit lap (step 1) and every compound choice,
+    subject to the two-compound rule and a minimum stint length. Totals
+    use the analytic corrected-time formula, which ranks strategies
+    exactly like the lap-by-lap simulator (checked by test). The best
+    strategy is then run through the full lap-by-lap simulator so the
+    returned result carries the per-lap decision data. Every alternative
+    considered is returned, so the choice can be checked.
+    """
+    total_laps = params.total_laps
+    if params.pit_loss_s is None:
+        raise ValueError(f"pit loss not set for {params.race}")
+    candidates = []
+
+    def consider(strategy):
+        if not strategy.is_rule_legal:
+            return
+        if any(s.length < min_stint for s in strategy.stints):
+            return
+        candidates.append((strategy_total_time_corrected(params, strategy, driver_offset_s), strategy))
+
+    # 1-stop: one pit lap, second compound different from the start.
+    for pit_lap in range(1 + min_stint, total_laps - min_stint + 2):
+        for second in COMPOUNDS:
+            if second == start_compound:
+                continue
+            consider(strategy_from_stops(start_compound, [(pit_lap, second)], total_laps))
+    # 2-stop: two pit laps, at least two distinct compounds overall.
+    if max_stops >= 2:
+        for p1 in range(1 + min_stint, total_laps - 2 * min_stint + 2):
+            for p2 in range(p1 + min_stint, total_laps - min_stint + 2):
+                for c1 in COMPOUNDS:
+                    for c2 in COMPOUNDS:
+                        if len({start_compound, c1, c2}) < 2:
+                            continue
+                        consider(strategy_from_stops(
+                            start_compound, [(p1, c1), (p2, c2)], total_laps))
+    if not candidates:
+        raise ValueError(f"no legal strategy for {driver} at {params.race}")
+    candidates.sort(key=lambda t: t[0])
+    n_evaluated = len(candidates)
+    best_total, best = candidates[0]
+    # Raw total for reporting: corrected total + fuel constant + pit losses
+    # are already in the corrected total; convert by adding the fuel sum.
+    fuel_const = FUEL_SECONDS_PER_LAP * sum(total_laps - lap for lap in range(1, total_laps + 1))
+    best_sim = simulate(params, driver, best, driver_offset_s)
+    alternatives = [(s, round(t + fuel_const, 2)) for t, s in candidates]
+    return SearchResult(
+        driver=driver,
+        start_compound=start_compound,
+        best=best,
+        best_total_time_s=round(best_total + fuel_const, 2),
+        best_simulation=best_sim,
+        alternatives=alternatives,
+        n_evaluated=n_evaluated,
+        n_stops=best.n_stops,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Race prediction
+# ---------------------------------------------------------------------------
+
+@dataclass
+class DriverEntry:
+    driver: str
+    grid_position: int | None
+    start_compound: str
+    offset_s: float
+
+
+@dataclass
+class DriverPrediction:
+    driver: str
+    grid_position: int | None
+    start_compound: str
+    offset_s: float
+    search: SearchResult
+    predicted_position: int | None = None
+
+    @property
+    def predicted_total_s(self):
+        return self.search.best_total_time_s
+
+
+@dataclass
+class RacePrediction:
+    race: str
+    params: RaceParams
+    drivers: list  # DriverPrediction, in predicted finishing order
+    wet_check: dict
+    in_training: bool
+
+
+def predict_race(params, entries, wet_check=None):
+    """Predict every driver's optimal strategy and rank by total time.
+
+    Winner = lowest simulated total race time. Grid position does not
+    enter the time model (no traffic or overtaking modelled); it is
+    carried for display only.
+    """
+    preds = []
+    for e in entries:
+        search = search_strategy(params, e.driver, e.start_compound, e.offset_s)
+        preds.append(DriverPrediction(e.driver, e.grid_position, e.start_compound, e.offset_s, search))
+    preds.sort(key=lambda p: p.predicted_total_s)
+    for i, p in enumerate(preds):
+        p.predicted_position = i + 1
+    return RacePrediction(params.race, params, preds, wet_check or {}, params.in_training)
+
+
+# ---------------------------------------------------------------------------
+# Actuals and backtest
+# ---------------------------------------------------------------------------
+
+def actual_pit_lap_to_predicted(in_lap):
+    """Actual data marks the in-lap; the simulator's pit lap is the first
+    lap on the new compound, i.e. in-lap + 1."""
+    return in_lap + 1
+
+
+def actual_race_results(laps, classification=None):
+    """Actual strategies and total times from a race's laps table.
+
+    Total time is the sum of lap times and is only comparable for
+    drivers who ran the full distance; lapped finishers ran fewer laps
+    and DNFs fewer still, so their totals are flagged, not compared.
+    Lap 1 times are missing (NaN) for some drivers in the data; a
+    missing lap time makes the total a lower bound and is flagged.
+    """
+    df = laps.copy()
+    df["lt"] = df["LapTime"].dt.total_seconds()
+    total_laps = int(df["LapNumber"].max())
+    pos = {}
+    if classification:
+        for c in classification:
+            pos[c["driver"]] = c
+    out = {}
+    for driver, g in df.groupby("Driver"):
+        g = g.sort_values("LapNumber")
+        stints = []
+        for _, s in g.groupby("Stint"):
+            stints.append({
+                "compound": str(s["Compound"].iloc[0]),
+                "start_lap": int(s["LapNumber"].min()),
+                "end_lap": int(s["LapNumber"].max()),
+            })
+        in_laps = [int(x) for x in g[g["PitInTime"].notna()]["LapNumber"]]
+        ran = int(g["LapNumber"].max())
+        n_laps = len(g)
+        missing_lt = int(g["lt"].isna().sum())
+        total = round(float(g["lt"].sum()), 2) if missing_lt == 0 else None
+        cls = pos.get(driver, {})
+        out[driver] = {
+            "driver": driver,
+            "stints": stints,
+            "start_compound": stints[0]["compound"] if stints else None,
+            "actual_pit_laps_in": in_laps,
+            "actual_pit_laps_predicted_convention": [actual_pit_lap_to_predicted(x) for x in in_laps],
+            "actual_compounds": [s["compound"] for s in stints],
+            "n_stops": len(in_laps),
+            "laps_run": ran,
+            "full_distance": ran >= total_laps and n_laps >= total_laps,
+            "missing_lap_times": missing_lt,
+            "total_time_s": total,
+            "finish_position": cls.get("position"),
+            "status": cls.get("status"),
+        }
+    return out, total_laps
+
+
+def backtest(params, entries, laps, classification=None, wet_check=None):
+    """Predict a race and compare against what actually happened.
+
+    The model was trained on these races, so this is NOT a clean
+    out-of-sample prediction: the baseline, wear slope and compound
+    offsets were fitted on the very laps being predicted. It is a sanity
+    check that the strategy layer reproduces plausible strategies, and
+    the training overlap is labelled everywhere the results appear.
+    """
+    prediction = predict_race(params, entries, wet_check)
+    actuals, _ = actual_race_results(laps, classification)
+    rows = []
+    for p in prediction.drivers:
+        a = actuals.get(p.driver, {})
+        pred_stops = p.search.best.pit_laps
+        act_stops = a.get("actual_pit_laps_predicted_convention", [])
+        rows.append({
+            "driver": p.driver,
+            "grid": p.grid_position,
+            "offset_s": p.offset_s,
+            "predicted_position": p.predicted_position,
+            "actual_position": a.get("finish_position"),
+            "predicted_total_s": p.predicted_total_s,
+            "actual_total_s": a.get("total_time_s"),
+            "total_time_error_s": (
+                round(p.predicted_total_s - a["total_time_s"], 2)
+                if a.get("total_time_s") is not None and a.get("full_distance")
+                and a.get("missing_lap_times", 0) == 0 else None
+            ),
+            "predicted_pit_laps": pred_stops,
+            "actual_pit_laps": act_stops,
+            "pit_lap_errors": [pp - aa for pp, aa in zip(pred_stops, act_stops)],
+            "predicted_compounds": p.search.best.compounds,
+            "actual_compounds": a.get("actual_compounds"),
+            "predicted_stops": p.search.best.n_stops,
+            "actual_stops": a.get("n_stops"),
+            "start_compound": p.start_compound,
+            "full_distance": a.get("full_distance"),
+            "status": a.get("status"),
+        })
+    pred_winner = prediction.drivers[0].driver if prediction.drivers else None
+    actual_winner = None
+    if classification:
+        winners = [c["driver"] for c in classification if c["position"] == 1]
+        actual_winner = winners[0] if winners else None
+    pred_top3 = [p.driver for p in prediction.drivers[:3]]
+    actual_top3 = []
+    if classification:
+        actual_top3 = [c["driver"] for c in sorted(
+            [c for c in classification if c["position"] is not None],
+            key=lambda c: c["position"])[:3]]
+    return {
+        "race": params.race,
+        "in_training": True,
+        "training_overlap_note": (
+            "IN-SAMPLE BACKTEST: the linear model was trained on this race. "
+            "The baseline, wear slope and compound offsets were fitted on "
+            "these laps, so this is a sanity check, not a clean prediction."
+        ),
+        "wet_check": wet_check or {},
+        "params": {
+            "baseline_corrected_s": params.baseline_corrected_s,
+            "wear_slope_raw": params.wear_slope_raw,
+            "wear_slope_used": params.wear_slope_used,
+            "wear_clipped": params.clipped,
+            "compound_offset_s": params.compound_offset_s,
+            "linear_mae_s": params.linear_mae_s,
+            "pit_loss_s": params.pit_loss_s,
+            "total_laps": params.total_laps,
+        },
+        "predicted_winner": pred_winner,
+        "actual_winner": actual_winner,
+        "winner_correct": pred_winner == actual_winner,
+        "predicted_top3": pred_top3,
+        "actual_top3": actual_top3,
+        "top3_correct": sum(1 for d in pred_top3 if d in actual_top3),
+        "rows": rows,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Leave-one-race-out refit
+# ---------------------------------------------------------------------------
+
+def race_slug(race):
+    """Race name to CSV file stem: '2025 Abu Dhabi Grand Prix' -> '2025-abu-dhabi-grand-prix'."""
+    return race.lower().replace(" ", "-")
+
+
+def circuit_of(race):
+    """Circuit part of a race name: '2025 Monza' -> 'Monza'."""
+    return race.split(" ", 1)[1] if " " in race else race
+
+
+def leave_one_out_params(race, data_dir="data", model_path="results/strategy_model.json"):
+    """Refit the LINEAR model without `race` and build RaceParams for it.
+
+    This is a leave-one-out check, not a fully clean prediction, and the
+    limits are stated, not hidden:
+
+    - The held-out race has no fitted baseline: the linear model gives a
+      race its baseline through its race coefficient, and a race left out
+      of training has none. So the baseline is estimated from the race's
+      own clean laps (median corrected lap, compound offset and wear
+      removed), the way a future race's baseline would come from Friday
+      practice pace. That part is in-sample by construction.
+    - The wear slope is the median of the same circuit's fitted slopes
+      in the other years (same-circuit history), or the global median
+      slope if the circuit has no other year. The compound offsets come
+      from the refit, so they are genuinely out-of-sample.
+    - Pit loss is NOT estimated here. Callers should use the same-circuit
+      pit loss measured in other years, not the held-out race's own stops.
+
+    Returns (RaceParams with in_training=False, info dict).
+    """
+    from . import features, models
+    from .data import load_laps_csv, load_laps_csvs
+
+    data_dir = Path(data_dir)
+    model = json.loads(Path(model_path).read_text())
+    held_out_file = data_dir / (race_slug(race) + ".csv")
+    if not held_out_file.exists():
+        raise FileNotFoundError(f"no CSV for {race!r} at {held_out_file}")
+    other_files = sorted(p for p in data_dir.glob("*.csv") if p != held_out_file)
+    raw = load_laps_csvs([str(p) for p in other_files])
+    laps = features.clean_laps(raw)
+    laps = features.fuel_correct_per_race(laps)
+    races = sorted(laps["Race"].astype(str).unique())
+    X, y = features.make_xy(laps, "corrected", races=races)
+    fitted = models.fit_linear(X, y)
+    coef = dict(zip(X.columns, fitted.coef_))
+    intercept = float(fitted.intercept_)
+
+    offsets = {
+        c: round(float(coef[c.lower()]), 4) for c in COMPOUNDS
+    }
+    circuit = circuit_of(race)
+    same_circuit_slopes = [
+        float(v) for name, v in coef.items()
+        if name.startswith("tyre_life_") and circuit_of(name[len("tyre_life_"):].replace("_", " ")) == circuit
+    ]
+    all_slopes = [float(v) for name, v in coef.items() if name.startswith("tyre_life_")]
+    if same_circuit_slopes:
+        slope = float(np.median(same_circuit_slopes))
+        slope_source = f"median of same-circuit slopes in other years ({len(same_circuit_slopes)} races)"
+    else:
+        slope = float(np.median(all_slopes))
+        slope_source = "global median slope (no other year at this circuit)"
+    slope_used = max(slope, WEAR_FLOOR_S_PER_LAP)
+
+    # Baseline from the held-out race's own clean laps.
+    held = load_laps_csv(held_out_file)
+    held_clean = features.fuel_correct_per_race(features.clean_laps(held))
+    resid = (
+        held_clean["corrected_s"]
+        - held_clean["Compound"].map(offsets)
+        - slope_used * held_clean["TyreLife"]
+    )
+    baseline = round(float(resid.median()), 3)
+    total_laps = int(held["LapNumber"].max())
+    params = RaceParams(
+        race=race,
+        baseline_corrected_s=baseline,
+        wear_slope_raw=round(slope, 4),
+        wear_slope_used=round(slope_used, 4),
+        clipped=slope_used != slope,
+        compound_offset_s=offsets,
+        degradation_by_compound={},
+        linear_mae_s=float(model["races"][race]["linear_mae_s"]) if race in model["races"] else float("nan"),
+        total_laps=total_laps,
+        in_training=False,
+    )
+    info = {
+        "baseline_source": "median of held-out race's own clean laps (in-sample for baseline only)",
+        "baseline_corrected_s": baseline,
+        "wear_slope_source": slope_source,
+        "wear_slope_raw": round(slope, 4),
+        "wear_slope_used": round(slope_used, 4),
+        "compound_offsets_source": "refit linear model without this race",
+        "compound_offset_s": offsets,
+        "races_in_refit": len(races),
+    }
+    return params, info

@@ -1,15 +1,30 @@
-"""Command-line entry point: python -m tyremodel --year 2024 --event Monza"""
+"""Command-line entry point.
+
+Train from tif1 (one race):
+    python -m tyremodel --year 2024 --event Monza
+
+Train from CSV files (one race per file, or a Race column with several races):
+    python -m tyremodel --csv 2024-monza.csv --csv 2024-suzuka.csv
+
+Predict with a trained model:
+    python -m tyremodel predict --model-dir results --model "Linear regression" \\
+        --race "2024 Monza" --compound MEDIUM --tyre-life 0 5 10 15 20
+"""
 import argparse
 import json
 from pathlib import Path
 
-from . import evaluate, features, models
+import pandas as pd
+
+from . import evaluate, features, models, persist
 
 
-def parse_args(argv=None):
-    p = argparse.ArgumentParser(description="Train lap-time models on one F1 race.")
+def parse_train_args(argv=None):
+    p = argparse.ArgumentParser(description="Train lap-time models on F1 races.")
     p.add_argument("--year", type=int, default=2024)
     p.add_argument("--event", default="Monza")
+    p.add_argument("--csv", dest="csv_files", action="append", default=[],
+                   help="CSV file of race laps; repeat for more races")
     p.add_argument("--drivers", nargs="*", help="three-letter codes; default is every driver")
     p.add_argument("--target", choices=["corrected", "raw"], default="corrected")
     p.add_argument("--out", default="results")
@@ -17,23 +32,40 @@ def parse_args(argv=None):
     return p.parse_args(argv)
 
 
-def main(argv=None):
-    args = parse_args(argv)
-    from .data import load_laps
+def parse_predict_args(argv=None):
+    p = argparse.ArgumentParser(description="Predict lap times with a trained model.")
+    p.add_argument("--model-dir", default="results")
+    p.add_argument("--model", default="Linear regression",
+                   choices=["Mean baseline", "Linear regression", "Neural network"])
+    p.add_argument("--race", required=True,
+                   help="race exactly as it appeared in training (see model_meta.json)")
+    p.add_argument("--compound", required=True, choices=["SOFT", "MEDIUM", "HARD"])
+    p.add_argument("--tyre-life", type=int, nargs="+", required=True,
+                   help="tyre ages in laps, e.g. 0 5 10 15 20")
+    return p.parse_args(argv)
 
-    raw = load_laps(args.year, args.event)
-    total_laps = int(raw["LapNumber"].max())
+
+def train(args):
+    from .data import load_laps, load_laps_csvs
+
+    if args.csv_files:
+        raw = load_laps_csvs(args.csv_files)
+        race_label = " + ".join(sorted(raw["Race"].astype(str).unique()))
+    else:
+        raw = load_laps(args.year, args.event)
+        race_label = f"{args.year} {args.event}"
     laps = features.clean_laps(raw)
     if args.drivers:
         laps = laps[laps["Driver"].isin(args.drivers)].reset_index(drop=True)
-    laps = features.fuel_correct(laps, total_laps)
+    laps = features.fuel_correct_per_race(laps)
 
     if laps["stint_id"].nunique() < 4:
         raise SystemExit("Fewer than four stints after cleaning; use more drivers or another race.")
 
+    races = sorted(laps["Race"].astype(str).unique())
     train, test = features.split_by_stint(laps, seed=args.seed)
-    X_train, y_train = features.make_xy(train, args.target)
-    X_test, y_test = features.make_xy(test, args.target)
+    X_train, y_train = features.make_xy(train, args.target, races=races)
+    X_test, y_test = features.make_xy(test, args.target, races=races)
 
     fitted = {
         "Mean baseline": models.fit_mean(X_train, y_train),
@@ -42,21 +74,30 @@ def main(argv=None):
     }
     predictions = {name: m.predict(X_test) for name, m in fitted.items()}
     scores = {name: round(evaluate.mae(y_test, pred), 3) for name, pred in predictions.items()}
+    scores_by_race = {
+        name: evaluate.mae_by_race(y_test, pred, test["Race"])
+        for name, pred in predictions.items()
+    }
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     evaluate.plot_predicted_vs_actual(y_test, predictions, out / "predicted_vs_actual.png")
     evaluate.plot_degradation(laps, out / "degradation_by_compound.png")
+    meta = persist.save_models(out, fitted, X_train.columns, races, args.target)
 
     metrics = {
-        "race": f"{args.year} {args.event}",
+        "race": race_label,
+        "races": races,
         "target": args.target,
         "laps_train": len(train),
         "laps_test": len(test),
         "stints_train": int(train["stint_id"].nunique()),
         "stints_test": int(test["stint_id"].nunique()),
         "mae_seconds": scores,
+        "mae_seconds_by_race": scores_by_race,
         "degradation_seconds_per_lap": evaluate.degradation_rates(laps),
+        "degradation_seconds_per_lap_by_race": evaluate.degradation_rates_by_race(laps),
+        "model_files": meta["model_files"],
     }
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
 
@@ -64,3 +105,322 @@ def main(argv=None):
     for name, score in scores.items():
         print(f"  {name:<18} MAE {score:.3f} s")
     print("  degradation (s/lap):", metrics["degradation_seconds_per_lap"])
+    print(f"  models saved to {out}/ (see model_meta.json)")
+
+
+def predict(args):
+    predictors, meta = persist.load_models(args.model_dir)
+    if args.race not in meta["races"]:
+        raise SystemExit(
+            f"Race {args.race!r} was not in training (trained on: "
+            f"{', '.join(meta['races'])}). A race the model never saw has no "
+            "baseline lap time, so it cannot predict it. Train on a CSV of "
+            "that race first."
+        )
+    rows = pd.DataFrame({
+        "TyreLife": args.tyre_life,
+        "Compound": args.compound,
+        "Race": args.race,
+        "LapNumber": 1,
+        # Dummy targets: make_xy builds a target column it never uses here.
+        "lap_time_s": 0.0,
+        "corrected_s": 0.0,
+    })
+    X, _ = features.make_xy(rows, meta["target"], races=meta["races"])
+    X = X[meta["feature_columns"]]
+    preds = predictors[args.model].predict(X)
+    print(f"{args.model} - {args.race}, {args.compound}")
+    for age, pred in zip(args.tyre_life, preds):
+        print(f"  tyre age {age:>2} laps: {pred:.3f} s")
+
+
+def parse_predict_race_args(argv=None):
+    p = argparse.ArgumentParser(
+        description="Predict a race: optimal pit stops and compounds per driver, and the finishing order.")
+    p.add_argument("--race", help='race name as in strategy_model.json, e.g. "2025 Monza"')
+    p.add_argument("--csv", help="CSV file of race laps; race name taken from its Race column")
+    p.add_argument("--model-dir", default="results")
+    p.add_argument("--data-dir", default="data")
+    p.add_argument("--backtest", action="store_true",
+                   help="compare the prediction against the actual result")
+    p.add_argument("--leave-one-out", action="store_true",
+                   help="also predict with a linear model refit without this race")
+    p.add_argument("--skeleton", action="store_true",
+                   help="lap-by-lap replay showing the model's thinking at "
+                        "each lap and why it makes each prediction")
+    p.add_argument("--verbose", action="store_true",
+                   help="with --skeleton, show every driver on every lap "
+                        "instead of only the drivers with a decision")
+    p.add_argument("--out", help="write the backtest JSON here")
+    return p.parse_args(argv)
+
+
+def _resolve_race_laps(args):
+    """Return (race name, laps DataFrame) from --race or --csv."""
+    from .data import load_laps_csv
+    from .strategy import race_slug
+
+    if args.csv:
+        laps = load_laps_csv(args.csv)
+        race = str(laps["Race"].iloc[0])
+        return race, laps
+    if not args.race:
+        raise SystemExit("predict-race needs --race or --csv")
+    path = Path(args.data_dir) / (race_slug(args.race) + ".csv")
+    if not path.exists():
+        raise SystemExit(f"no laps CSV for {args.race!r} at {path}")
+    return args.race, load_laps_csv(path)
+
+
+def _entries_for_race(laps, offsets, grid):
+    """DriverEntry per driver, starting compound from each driver's first stint.
+
+    The starting compound is known before the race (published with the
+    grid), so using the actual first stint is not lookahead. Drivers who
+    started on wet/intermediate tyres are skipped: the model only knows
+    SOFT, MEDIUM and HARD.
+    """
+    from .strategy import DriverEntry, actual_race_results
+
+    actuals, _ = actual_race_results(laps)
+    entries, skipped = [], []
+    for driver in sorted(actuals):
+        a = actuals[driver]
+        if a["start_compound"] not in ("SOFT", "MEDIUM", "HARD"):
+            skipped.append((driver, a["start_compound"]))
+            continue
+        entries.append(DriverEntry(
+            driver=driver,
+            grid_position=grid.get(driver) if grid else None,
+            start_compound=a["start_compound"],
+            offset_s=offsets.get(driver, 0.0),
+        ))
+    return entries, skipped
+
+
+def _print_prediction(prediction, params):
+    print(f"Predicted finishing order ({prediction.race}):")
+    print(f"  {'Pos':>3}  {'Drv':<4} {'Grid':>4}  {'Offset':>6}  {'Stops':>5}  Strategy")
+    for p in prediction.drivers:
+        s = p.search.best
+        print(f"  {p.predicted_position:>3}  {p.driver:<4} "
+              f"{str(p.grid_position or '-'):>4}  {p.offset_s:>+6.2f}  {s.n_stops:>5}  "
+              f"{s.describe()}  ({p.predicted_total_s:.1f} s)")
+    print(f"  Predicted winner: {prediction.drivers[0].driver} "
+          f"({prediction.drivers[0].predicted_total_s:.1f} s)")
+
+
+def _print_backtest(result):
+    print("Backtest vs actual:")
+    print(f"  {result['training_overlap_note']}")
+    print(f"  Winner: predicted {result['predicted_winner']}, "
+          f"actual {result['actual_winner']} - "
+          f"{'correct' if result['winner_correct'] else 'WRONG'}")
+    print(f"  Top 3: predicted {', '.join(result['predicted_top3'])}, "
+          f"actual {', '.join(result['actual_top3'])} - "
+          f"{result['top3_correct']}/3 correct")
+    errs, time_errs, stop_errs = [], [], []
+    print(f"  {'Drv':<4} {'PPos':>4} {'APos':>4}  {'Pred stops':<22} {'Act stops':<22} {'Time err':>8}")
+    for r in result["rows"]:
+        pred_stops = ",".join(f"{c}{l}" for c, l in zip(
+            r["predicted_compounds"][1:], r["predicted_pit_laps"])) or "-"
+        act_stops = ",".join(f"{c}{l}" for c, l in zip(
+            r["actual_compounds"][1:], r["actual_pit_laps"])) or "-"
+        terr = f"{r['total_time_error_s']:+.1f}" if r["total_time_error_s"] is not None else "-"
+        print(f"  {r['driver']:<4} {r['predicted_position']:>4} "
+              f"{str(r['actual_position'] or '-'):>4}  {pred_stops:<22} {act_stops:<22} {terr:>8}")
+        if r["total_time_error_s"] is not None:
+            time_errs.append(abs(r["total_time_error_s"]))
+        if r["pit_lap_errors"]:
+            errs.extend(abs(e) for e in r["pit_lap_errors"])
+        stop_errs.append(abs(r["predicted_stops"] - r["actual_stops"]))
+    if time_errs:
+        print(f"  Mean abs total-time error (full-distance drivers): "
+              f"{sum(time_errs) / len(time_errs):.1f} s over {len(time_errs)} drivers")
+    if errs:
+        print(f"  Mean abs pit-lap error: {sum(errs) / len(errs):.1f} laps "
+              f"over {len(errs)} stops")
+    print(f"  Mean abs stop-count error: {sum(stop_errs) / len(stop_errs):.2f} stops")
+
+
+def predict_race_cmd(args):
+    from . import strategy as st
+
+    race, laps = _resolve_race_laps(args)
+    model_path = Path(args.model_dir) / "strategy_model.json"
+    if not model_path.exists():
+        raise SystemExit(f"no strategy model at {model_path}; train first")
+    models = st.load_strategy_model(model_path)
+    if race not in models:
+        raise SystemExit(
+            f"Race {race!r} was not in training (trained on "
+            f"{len(models)} races). A race the model never saw has no "
+            "baseline lap time, so it cannot predict it. Train on a CSV "
+            "of that race first."
+        )
+    params = models[race]
+    params.total_laps = int(laps["LapNumber"].max())
+    pit = st.measure_pit_loss(laps)
+    if pit["median_s"] is None:
+        raise SystemExit(f"no pit stops measured in {race}; cannot set a pit loss")
+    params.pit_loss_s = pit["median_s"]
+    params.pit_loss_spread_s = pit["std_s"]
+    params.pit_loss_n = pit["n_stops"]
+    wet = st.wet_race_check(laps, params)
+
+    # Driver pace offsets: cached qualifying first, then tif1, then the
+    # race's own clean laps (in-sample fallback, flagged when used).
+    cache = st.load_qualifying_cache(Path(args.model_dir) / "qualifying.json")
+    offsets, grid, offset_source = None, {}, None
+    if race in cache:
+        offsets = cache[race]["offset_s"]
+        grid = cache[race].get("grid", {})
+        offset_source = "cached qualifying (results/qualifying.json)"
+    else:
+        try:
+            year = int(race.split(" ", 1)[0])
+            event = race.split(" ", 1)[1]
+            best, grid = st.fetch_qualifying(year, event)
+            offsets, _ = st.qualifying_offsets_from_times(best)
+            offset_source = "tif1 qualifying (this race, before the race: not lookahead)"
+        except Exception as exc:  # noqa: BLE001 - network/tif1 failure is a fallback, not fatal
+            print(f"  WARNING: qualifying unavailable ({exc}); falling back to "
+                  "this race's own clean laps for pace offsets (in-sample)")
+            offsets, _ = st.race_pace_offsets(laps)
+            offset_source = "FALLBACK: this race's own clean laps (in-sample)"
+    classification = None
+    if args.backtest:
+        if race in cache and cache[race].get("classification"):
+            classification = cache[race]["classification"]
+        else:
+            try:
+                year = int(race.split(" ", 1)[0])
+                event = race.split(" ", 1)[1]
+                classification = st.fetch_classification(year, event)
+            except Exception as exc:  # noqa: BLE001
+                print(f"  WARNING: classification unavailable ({exc}); "
+                      "finishing positions will be missing from the backtest")
+
+    print(f"{race}: {params.total_laps} laps, baseline {params.baseline_corrected_s:.3f} s "
+          f"(fuel-corrected, MEDIUM age 0)")
+    print(f"  Wear slope: raw {params.wear_slope_raw:+.4f} s/lap, "
+          f"used {params.wear_slope_used:+.4f} s/lap"
+          + (" (CLIPPED from negative: no measurable wear, long stints look free)" if params.clipped else ""))
+    print(f"  Compound offsets: {params.compound_offset_s} "
+          "(HARD fastest when new is a fit artefact, see README)")
+    print(f"  Pit loss: {pit['median_s']:.2f} s median over {pit['n_stops']} stops "
+          f"(mean {pit['mean_s']:.2f}, range {pit['min_s']:.2f}-{pit['max_s']:.2f}, "
+          f"std {pit['std_s']:.2f}; PitOut-PitIn median {pit['pit_in_out_median_s']:.2f} s)"
+          + (f" [dropped {pit['n_dropped_non_green']} non-green stops, "
+             f"{pit['n_dropped_implausible']} implausible]"
+             if pit['n_dropped_non_green'] or pit['n_dropped_implausible'] else ""))
+    print(f"  Linear MAE for this race: {params.linear_mae_s:.3f} s")
+    print(f"  Driver pace offsets from: {offset_source}")
+    if wet["low_confidence"]:
+        print("  WARNING: LOW-CONFIDENCE RACE - " + "; ".join(wet["reasons"]) +
+              ". Do not present these predictions with dry-race confidence.")
+    print("  NOTE: IN-SAMPLE BACKTEST - the linear model was trained on this race, "
+          "so this is a sanity check, not a clean out-of-sample prediction.")
+    entries, skipped = _entries_for_race(laps, offsets, grid)
+    if skipped:
+        print(f"  Skipped (started on wet tyres, model has no wet compound): "
+              + ", ".join(f"{d} ({c})" for d, c in skipped))
+    prediction = st.predict_race(params, entries, wet)
+    _print_prediction(prediction, params)
+
+    if args.skeleton:
+        from . import skeleton as sk
+
+        wet_note = "; ".join(wet["reasons"]) if wet["low_confidence"] else ""
+        skel = sk.build_skeleton(
+            prediction, params, offset_source,
+            "this race's own pit stops (in-sample)", wet_note)
+        if args.verbose:
+            all_dec = sk.build_skeleton_verbose(prediction, params)
+            print(sk.render_skeleton_verbose(skel, all_dec))
+        else:
+            print(sk.render_skeleton(skel))
+
+    saved = None
+    if args.backtest:
+        result = st.backtest(params, entries, laps, classification, wet)
+        _print_backtest(result)
+        out = Path(args.out) if args.out else (
+            Path(args.model_dir) / f"strategy_backtest_{st.race_slug(race)}.json")
+        out.write_text(json.dumps(result, indent=2))
+        saved = out
+        print(f"  Backtest saved to {out}")
+    if args.leave_one_out:
+        loo_params, loo_info = st.leave_one_out_params(
+            race, data_dir=args.data_dir, model_path=str(model_path))
+        # Same-circuit pit loss from other years, not this race's own stops.
+        import statistics
+
+        from .data import load_laps_csv
+
+        circuit_slug = st.circuit_of(race).lower().replace(" ", "-")
+        other_losses = []
+        for path in sorted(Path(args.data_dir).glob("*.csv")):
+            stem = path.stem
+            if stem == st.race_slug(race):
+                continue
+            year, _, circ = stem.partition("-")
+            if circ != circuit_slug or not year.isdigit():
+                continue
+            other = st.measure_pit_loss(load_laps_csv(path))
+            if other["median_s"] is not None:
+                other_losses.append(other["median_s"])
+        if other_losses:
+            loo_params.pit_loss_s = round(statistics.median(other_losses), 2)
+        else:
+            loo_params.pit_loss_s = params.pit_loss_s
+        print("Leave-one-out (linear model refit WITHOUT this race):")
+        print(f"  Baseline {loo_params.baseline_corrected_s:.3f} s "
+              f"({loo_info['baseline_source']})")
+        print(f"  Wear slope used {loo_params.wear_slope_used:+.4f} s/lap "
+              f"({loo_info['wear_slope_source']})")
+        print(f"  Compound offsets {loo_params.compound_offset_s} "
+              f"({loo_info['compound_offsets_source']})")
+        print(f"  Pit loss {loo_params.pit_loss_s:.2f} s "
+              "(same-circuit median from other years)")
+        loo_result = st.backtest(loo_params, entries, laps, classification, wet)
+        loo_result["in_training"] = False
+        loo_result["training_overlap_note"] = (
+            "LEAVE-ONE-OUT: baseline from this race's own clean laps "
+            "(practice-like, in-sample for the baseline only); wear slope "
+            "and compound offsets refit without this race; pit loss from "
+            "other years at this circuit."
+        )
+        _print_backtest(loo_result)
+        loo_out = Path(args.out).with_name(
+            Path(args.out).stem + "_loo.json") if args.out else (
+            Path(args.model_dir) / f"strategy_backtest_{st.race_slug(race)}_loo.json")
+        loo_out.write_text(json.dumps(loo_result, indent=2))
+        print(f"  Leave-one-out backtest saved to {loo_out}")
+        if args.skeleton:
+            from . import skeleton as sk
+
+            loo_prediction = st.predict_race(loo_params, entries, wet)
+            wet_note = "; ".join(wet["reasons"]) if wet["low_confidence"] else ""
+            loo_skel = sk.build_skeleton(
+                loo_prediction, loo_params, offset_source,
+                "same-circuit median pit loss from other years", wet_note)
+            if args.verbose:
+                all_dec = sk.build_skeleton_verbose(loo_prediction, loo_params)
+                print(sk.render_skeleton_verbose(loo_skel, all_dec))
+            else:
+                print(sk.render_skeleton(loo_skel))
+
+
+def main(argv=None):
+    argv = list(argv) if argv is not None else None
+    import sys
+
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == "predict":
+        predict(parse_predict_args(argv[1:]))
+    elif argv and argv[0] == "predict-race":
+        predict_race_cmd(parse_predict_race_args(argv[1:]))
+    else:
+        train(parse_train_args(argv))
