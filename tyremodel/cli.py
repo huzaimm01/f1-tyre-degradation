@@ -160,6 +160,11 @@ def parse_predict_race_args(argv=None):
     p.add_argument("--rain", default="",
                    help='rain from a lap, e.g. "61:light" or "61:heavy". '
                         'Light means intermediates, heavy means wets.')
+    p.add_argument("--pace", choices=["blend", "race", "qualifying"],
+                   default="blend",
+                   help="driver pace offsets: blend (default, 50%% qualifying "
+                        "+ 50%% previous-race pace), race (previous-race pace "
+                        "only), or qualifying (qualifying only)")
     p.add_argument("--out", help="write the backtest JSON here")
     return p.parse_args(argv)
 
@@ -209,11 +214,13 @@ def _entries_for_race(laps, offsets, grid):
 
 def _print_prediction(prediction, params):
     print(f"Predicted finishing order ({prediction.race}):")
-    print(f"  {'Pos':>3}  {'Drv':<4} {'Grid':>4}  {'Offset':>6}  {'Stops':>5}  Strategy")
+    print(f"  {'Pos':>3}  {'Drv':<4} {'Grid':>4}  {'Offset':>6}  {'Stops':>5}  "
+          f"{'Lap1':>4}  {'Traffic':>7}  Strategy")
     for p in prediction.drivers:
         s = p.search.best
         print(f"  {p.predicted_position:>3}  {p.driver:<4} "
               f"{str(p.grid_position or '-'):>4}  {p.offset_s:>+6.2f}  {s.n_stops:>5}  "
+              f"{p.lap1_loss_s:>4.1f}  {p.traffic_cost_total_s:>7.1f}  "
               f"{s.describe()}  ({p.predicted_total_s:.1f} s)")
     print(f"  Predicted winner: {prediction.drivers[0].driver} "
           f"({prediction.drivers[0].predicted_total_s:.1f} s)")
@@ -386,26 +393,68 @@ def predict_race_cmd(args):
     params.pit_loss_n = pit["n_stops"]
     wet = st.wet_race_check(laps, params)
 
-    # Driver pace offsets: cached qualifying first, then tif1, then the
-    # race's own clean laps (in-sample fallback, flagged when used).
+    # Driver pace offsets. Default is the blend: 50% this race's
+    # qualifying (before the race, so not lookahead) and 50% the most
+    # recent dry previous race's clean-lap pace (also before the race).
+    # --pace race uses previous-race pace only, --pace qualifying the
+    # old qualifying-only path. A season opener has no previous race
+    # and falls back to qualifying; when neither source exists the old
+    # in-sample fallback (this race's own clean laps) is used, flagged.
     cache = st.load_qualifying_cache(Path(args.model_dir) / "qualifying.json")
-    offsets, grid, offset_source = None, {}, None
+    quali_offsets, grid, quali_source = None, {}, None
     if race in cache:
-        offsets = cache[race]["offset_s"]
+        quali_offsets = cache[race]["offset_s"]
         grid = cache[race].get("grid", {})
-        offset_source = "cached qualifying (results/qualifying.json)"
+        quali_source = "cached qualifying (results/qualifying.json)"
     else:
         try:
             year = int(race.split(" ", 1)[0])
             event = race.split(" ", 1)[1]
             best, grid = st.fetch_qualifying(year, event)
-            offsets, _ = st.qualifying_offsets_from_times(best)
-            offset_source = "tif1 qualifying (this race, before the race: not lookahead)"
+            quali_offsets, _ = st.qualifying_offsets_from_times(best)
+            quali_source = "tif1 qualifying (this race, before the race: not lookahead)"
         except Exception as exc:  # noqa: BLE001 - network/tif1 failure is a fallback, not fatal
-            print(f"  WARNING: qualifying unavailable ({exc}); falling back to "
-                  "this race's own clean laps for pace offsets (in-sample)")
-            offsets, _ = st.race_pace_offsets(laps)
-            offset_source = "FALLBACK: this race's own clean laps (in-sample)"
+            print(f"  WARNING: qualifying unavailable ({exc})")
+    race_offsets, prev_race, race_info = st.previous_race_pace_offsets(
+        race, data_dir=args.data_dir,
+        calendar_path=str(Path(args.model_dir) / "race_calendar.json"),
+        offsets_path=str(Path(args.model_dir) / "driver_pace_offsets.json"))
+    if race_offsets is not None:
+        print(f"  Previous-race pace from {prev_race} "
+              f"({race_info['offsets_from']}, {race_info['n_drivers']} drivers"
+              + (f"; skipped wet: {', '.join(race_info['skipped_wet'])}"
+                 if race_info.get("skipped_wet") else "")
+              + (f"; dropped for too few clean laps: "
+                 f"{', '.join(race_info['dropped_few_clean_laps'])}"
+                 if race_info["dropped_few_clean_laps"] else "") + ")")
+    offsets, offset_source = None, None
+    if args.pace == "qualifying":
+        offsets = quali_offsets
+        offset_source = quali_source or "qualifying (unavailable)"
+    elif args.pace == "race":
+        if race_offsets is not None:
+            offsets = race_offsets
+            offset_source = f"previous-race pace ({prev_race})"
+        elif quali_offsets is not None:
+            # Season opener: no previous race, so qualifying instead.
+            offsets = quali_offsets
+            offset_source = (f"{race_info.get('reason', 'no previous race')}; "
+                             f"qualifying instead ({quali_source})")
+        else:
+            offsets = None
+            offset_source = "previous-race pace (unavailable)"
+    else:
+        offsets, _, blend_note = st.blend_pace_offsets(quali_offsets, race_offsets)
+        offset_source = f"blend ({blend_note})"
+        if race_offsets is not None:
+            offset_source += f"; race pace from {prev_race}"
+        if quali_offsets is not None:
+            offset_source += f"; qualifying from {quali_source}"
+    if not offsets:
+        print("  WARNING: no qualifying and no previous-race pace; falling back to "
+              "this race's own clean laps for pace offsets (in-sample)")
+        offsets, _ = st.race_pace_offsets(laps)
+        offset_source = "FALLBACK: this race's own clean laps (in-sample)"
     classification = None
     if args.backtest:
         if race in cache and cache[race].get("classification"):
@@ -425,13 +474,18 @@ def predict_race_cmd(args):
           f"used {params.wear_slope_used:+.4f} s/lap"
           + (" (CLIPPED from negative: no measurable wear, long stints look free)" if params.clipped else ""))
     print(f"  Compound offsets: {params.compound_offset_s} "
-          "(HARD fastest when new is a fit artefact, see README)")
+          "(measured from fresh-tyre laps, see README)")
     print(f"  Pit loss: {pit['median_s']:.2f} s median over {pit['n_stops']} stops "
           f"(mean {pit['mean_s']:.2f}, range {pit['min_s']:.2f}-{pit['max_s']:.2f}, "
           f"std {pit['std_s']:.2f}; PitOut-PitIn median {pit['pit_in_out_median_s']:.2f} s)"
           + (f" [dropped {pit['n_dropped_non_green']} non-green stops, "
              f"{pit['n_dropped_implausible']} implausible]"
              if pit['n_dropped_non_green'] or pit['n_dropped_implausible'] else ""))
+    print(f"  Lap-1 start loss: 2.65 + 0.40 s per grid slot (P1 3.1 s, "
+          f"P10 6.7 s, P20 10.7 s; measured from the race CSVs, see README)")
+    print(f"  Traffic: 0.5 s/lap when following within 1.0 s of a slower car "
+          f"(measured, see README); a pass follows after 3 laps when "
+          f"0.2 s/lap faster (estimate, not measured)")
     print(f"  Linear MAE for this race: {params.linear_mae_s:.3f} s")
     print(f"  Driver pace offsets from: {offset_source}")
     if wet["low_confidence"]:
@@ -533,8 +587,11 @@ def predict_race_cmd(args):
         loo_result["training_overlap_note"] = (
             "LEAVE-ONE-OUT: baseline from this race's own clean laps "
             "(practice-like, in-sample for the baseline only); wear slope "
-            "and compound offsets refit without this race; pit loss from "
-            "other years at this circuit."
+            "refit without this race; compound offsets are the measured "
+            "global ones (measured on all races, including this one); "
+            "pit loss from other years at this circuit. Driver pace "
+            "offsets are pre-race (qualifying and/or the previous race), "
+            "so they are not fitted on the held-out race."
         )
         _print_backtest(loo_result)
         loo_out = Path(args.out).with_name(

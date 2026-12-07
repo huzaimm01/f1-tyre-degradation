@@ -43,16 +43,26 @@ long stints look free and pushes the search towards the minimum legal
 number of stops. That is reported, not hidden: see ``clipped`` on
 ``RaceParams`` and the backtest output.
 
-Compound offsets are also a weak point, stated plainly: the fitted
-offsets say HARD is ~0.18 s/lap FASTER than MEDIUM when new, which is
-backwards from real tyre behaviour. The offsets come from a collinear
-regression (compound dummies + intercept + race dummies), so their
-absolute level is not identified; only their differences are fitted, and
-those are confounded with stint position and driver. The search uses
-them as fitted (no hand-tuning), and the backtest shows the consequences.
+Compound offsets are measured from fresh-tyre laps, not taken from
+the training regression (see ``measure_compound_offsets``). The
+regression's fitted offsets say HARD is ~0.18 s/lap FASTER than
+MEDIUM when new, which is backwards: they come from a collinear
+regression, and the gap is a race-phase artefact (fresh HARD laps
+run later in the race, on an evolved track). The measured gaps put
+SOFT fastest when new (-0.26 s vs MEDIUM) and HARD equal to MEDIUM:
+the two measurement designs give HARD +0.13 and -0.19, whose mean
+is -0.03, indistinguishable from zero given the design spread, so
+HARD is set equal to MEDIUM rather than faster. The leave-one-out
+refit uses the same measured offsets: they come from all 69 races,
+so they are not out-of-sample for the held-out race, and the
+backtest says so.
 
 Pit loss: measured from the race CSVs (see ``measure_pit_loss``).
-Driver pace offsets: from qualifying (see ``qualifying_offsets``).
+Driver pace offsets: a 50/50 blend of qualifying and the most recent
+dry previous race's clean-lap pace (see ``blend_pace_offsets`` and
+``previous_race_pace_offsets``), with qualifying dropped when its
+spread shows a wet/mixed session. The blend is labelled wherever it
+is used, so the skeleton mode can say where the pace number came from.
 """
 import json
 from dataclasses import dataclass, field
@@ -282,6 +292,150 @@ def measure_pit_loss(laps):
 
 
 # ---------------------------------------------------------------------------
+# Compound pace offsets, measured from fresh-tyre laps
+# ---------------------------------------------------------------------------
+
+# A stint's fresh pace is measured over these tyre ages. Age 1 is
+# the out-lap, which cleaning already drops, so a stint's first clean
+# lap is usually age 2. Ages 2-11 give enough laps per stint for a
+# stable low quantile.
+COMPOUND_MEASURE_AGE_MIN = 2
+COMPOUND_MEASURE_AGE_MAX = 11
+
+
+def _fit_compound_gaps(stints):
+    """Regress stint fresh pace on compound dummies (MEDIUM reference)
+    with driver-within-race fixed effects and deciles of the absolute
+    stint start lap as a race-phase control. Only (Race, Driver)
+    groups that ran more than one compound contribute. Returns
+    (offsets, standard errors, contributing stints) with MEDIUM 0.0."""
+    d = stints[stints.groupby("grp")["Compound"].transform("nunique") > 1]
+    n_groups = int(d["grp"].nunique())
+    X = pd.DataFrame({
+        "soft": (d["Compound"] == "SOFT").astype(float).values,
+        "hard": (d["Compound"] == "HARD").astype(float).values,
+    })
+    phase = pd.get_dummies(
+        pd.qcut(d["start_lap"], 10, labels=False, duplicates="drop"),
+        prefix="ph", drop_first=True, dtype=float,
+    )
+    for c in phase.columns:
+        X[c] = phase[c].values
+    Xd = X - X.groupby(d["grp"].values).transform("mean")
+    yd = pd.Series(d["pace_s"].values).groupby(
+        d["grp"].values).transform(lambda s: s - s.mean()).values
+    Xv = Xd.values
+    beta, *_ = np.linalg.lstsq(Xv, yd, rcond=None)
+    resid = yd - Xv @ beta
+    dof = len(yd) - n_groups - Xv.shape[1]
+    s2 = float(resid @ resid) / max(dof, 1)
+    cov = s2 * np.linalg.pinv(Xv.T @ Xv)
+    se = np.sqrt(np.diag(cov))
+    cols = list(X.columns)
+    return (
+        {"SOFT": round(float(beta[cols.index("soft")]), 4),
+         "MEDIUM": 0.0,
+         "HARD": round(float(beta[cols.index("hard")]), 4)},
+        {"SOFT": round(float(se[cols.index("soft")]), 4),
+         "HARD": round(float(se[cols.index("hard")]), 4)},
+        int(len(d)),
+    )
+
+
+def measure_compound_offsets(laps):
+    """New-tyre pace gaps per compound, measured from fresh-tyre laps.
+
+    For each stint, fresh pace is the 25th percentile of its
+    fuel-corrected clean laps at tyre age 2-11: a low quantile, not
+    the mean or the single best lap. The mean prices the traffic SOFT
+    stints run in, not the tyre; the single best lap is a noisy
+    extreme. The 25th percentile is the typical clean-air lap of the
+    stint.
+
+    The gaps are fitted twice, and the adopted values are the mean of
+    the two fits, because the two designs bracket the race-start
+    selection effect in opposite directions. The all-stints fit
+    includes race-start stints (pack racing on cold tyres, where
+    SOFT and HARD starters are disproportionately midfield and
+    backmarker cars in traffic), which makes both look slower. The
+    post-pit-only fit excludes the race start, which makes both look
+    faster (post-pit stints run on a spread field). Neither design is
+    unbiased alone; their mean is the central estimate. On 2023-2025
+    the two fits give SOFT -0.14 / -0.37 and HARD +0.13 / -0.19,
+    so the adopted gaps are SOFT -0.26 and HARD -0.03. The HARD mean
+    is far inside the design spread (about 0.15 s), so it is
+    indistinguishable from zero and is reported as 0.00 in
+    strategy_model.json: the data does not support a HARD gap either
+    way, and a zero gap is what removes the old artefact of a fresh
+    MEDIUM pricing slower than an old HARD.
+
+    Each fit regresses stint fresh pace on compound dummies (MEDIUM
+    as reference) with driver-within-race fixed effects, plus deciles
+    of the absolute stint start lap as a race-phase control (fuel
+    load and track evolution depend on laps run). Only (Race, Driver)
+    groups that ran more than one compound contribute: a group with
+    one compound has no within-group contrast.
+
+    Why this is needed: the unadjusted comparison says HARD is
+    fastest when new, which is a race-phase artefact. Fresh HARD
+    laps run at mean lap fraction 0.47 against 0.32 for MEDIUM, and
+    best-lap pace improves about 1.7 s over a race as the track
+    rubbers in, so the later-starting HARD looks faster.
+
+    Returns {"offset_s": {SOFT, MEDIUM, HARD} adopted gaps in seconds
+    vs MEDIUM, "se_s": {SOFT, HARD} standard errors of the post-pit
+    fit, "designs": {"all_stints": {...}, "post_pit_only": {...}}
+    the two fits, "n_stints": int, "n_by_compound": {compound:
+    stints}}. MEDIUM is 0.0 by construction: only the gaps are
+    identified. Raises ValueError when too few stints of a compound
+    are available to identify a gap. Per-race offsets are not
+    attempted: most races have under 10 fresh SOFT laps, so a
+    per-race gap is noise.
+    """
+    from .features import clean_laps, fuel_correct_per_race
+
+    clean = fuel_correct_per_race(clean_laps(laps))
+    win = clean[
+        clean["TyreLife"].between(COMPOUND_MEASURE_AGE_MIN, COMPOUND_MEASURE_AGE_MAX)
+    ].copy()
+    rows = []
+    for (race, driver, stint), g in win.groupby(["Race", "Driver", "Stint"]):
+        start_lap = int(g["LapNumber"].min()) - (int(g["TyreLife"].min()) - 1)
+        rows.append({
+            "Race": race,
+            "Driver": driver,
+            "Stint": int(stint),
+            "Compound": str(g["Compound"].iloc[0]),
+            "pace_s": float(g["corrected_s"].quantile(0.25)),
+            "start_lap": start_lap,
+        })
+    stints = pd.DataFrame(rows)
+    counts = stints["Compound"].value_counts().to_dict()
+    if counts.get("SOFT", 0) < 5 or counts.get("HARD", 0) < 5:
+        raise ValueError(
+            "too few stints to measure compound offsets: "
+            f"{counts} (need at least 5 SOFT and 5 HARD)"
+        )
+    stints["grp"] = stints["Race"].astype(str) + "|" + stints["Driver"].astype(str)
+    all_fit, _, n_all = _fit_compound_gaps(stints)
+    post_fit, post_se, n_post = _fit_compound_gaps(stints[stints["Stint"] > 1])
+    adopted = {
+        c: round((all_fit[c] + post_fit[c]) / 2, 4) for c in COMPOUNDS
+    }
+    adopted["MEDIUM"] = 0.0
+    return {
+        "offset_s": adopted,
+        "se_s": post_se,
+        "designs": {
+            "all_stints": {"offset_s": all_fit, "n_stints": n_all},
+            "post_pit_only": {"offset_s": post_fit, "n_stints": n_post},
+        },
+        "n_stints": int(len(stints)),
+        "n_by_compound": {c: int(counts.get(c, 0)) for c in COMPOUNDS},
+    }
+
+
+# ---------------------------------------------------------------------------
 # Wet-race flag
 # ---------------------------------------------------------------------------
 
@@ -361,6 +515,195 @@ def race_pace_offsets(laps):
     med = clean.groupby("Driver")["corrected_s"].median()
     race_med = float(med.median())
     return {d: round(float(v) - race_med, 3) for d, v in med.items()}, race_med
+
+
+# ---------------------------------------------------------------------------
+# Race-pace offsets: the previous race's clean pace
+# ---------------------------------------------------------------------------
+
+# A previous race counts as dry for pace purposes when at most this
+# share of its laps ran on intermediate/wet tyres. Yellow-flag laps do
+# not count: a few yellows do not corrupt the clean-lap median, while
+# a wet race does (2023 Dutch: SAR +12.58 s from a handful of slow
+# laps before crashing out). The wet_race_check threshold is the same
+# 5%, but it also counts non-green laps; pace uses wet tyres only.
+PACE_WET_TYRE_SHARE_MAX = 0.05
+# A driver needs at least this many clean laps in the previous race
+# for a usable median. Below it the median is one or two laps (a DNF
+# driver's slow laps before retiring) and the driver falls back to
+# qualifying instead.
+PACE_MIN_CLEAN_LAPS = 10
+# Qualifying is a 50/50 blend with race pace by default (see
+# blend_pace_offsets). A dry qualifying spread is 1.5-2.6 s on record;
+# a spread above this means the best-of-Q1/Q2/Q3 laps mix wet and dry
+# sessions (2023 Dutch: 12.85 s, Q1 wet and Q3 dry), so qualifying is
+# dropped and race pace is used alone.
+QUALI_SPREAD_GUARD_S = 3.0
+BLEND_QUALI_WEIGHT = 0.5
+
+
+def load_race_calendar(path="results/race_calendar.json"):
+    """Chronological race order from race_calendar.json, or [] if missing.
+
+    The file is generated from the fastf1 event schedules and committed
+    like qualifying.json, so finding the previous race needs no network.
+    A race not in the file (e.g. a future season) has no previous race.
+    """
+    p = Path(path)
+    if not p.exists():
+        return []
+    return list(json.loads(p.read_text()).get("order", []))
+
+
+def previous_race(race, calendar):
+    """The previous race in the same season, or None.
+
+    None for a season opener (no previous race that season) and for a
+    race not in the calendar. The previous season's last race is never
+    used: winter team moves make it stale, and the first race of a
+    season falls back to qualifying instead.
+    """
+    if race not in calendar:
+        return None
+    i = calendar.index(race)
+    if i == 0:
+        return None
+    prev = calendar[i - 1]
+    if prev[:4] != race[:4]:
+        return None
+    return prev
+
+
+def wet_tyres_share(laps):
+    """Share of laps run on intermediate/wet tyres (0.0-1.0)."""
+    total = len(laps)
+    if not total:
+        return 0.0
+    return float((~laps["Compound"].isin(COMPOUNDS)).sum()) / total
+
+
+def previous_race_pace_offsets(race, data_dir="data", calendar=None,
+                               calendar_path="results/race_calendar.json",
+                               offsets_path="results/driver_pace_offsets.json",
+                               min_clean_laps=PACE_MIN_CLEAN_LAPS):
+    """Per-driver pace offsets from the most recent dry previous race.
+
+    Walks back through the season from `race` and takes the first race
+    whose wet-tyre share is at most PACE_WET_TYRE_SHARE_MAX: a wet
+    previous race gives noisy pace (see the guard above), so it is
+    skipped, not used. Offsets are median fuel-corrected clean lap per
+    driver minus the race median, the same construction as
+    race_pace_offsets, via results/driver_pace_offsets.json when it
+    exists (written by the recalibration pipeline) and computed from
+    the race CSV otherwise. Drivers with fewer than `min_clean_laps`
+    clean laps in that race are dropped: their median is one or two
+    laps and does not measure their pace.
+
+    Returns (offsets, source_race, info). offsets is None when no
+    usable previous race exists (season opener, calendar missing, or
+    no dry previous race in the season); info says why. This never
+    uses the race being predicted, so it is not lookahead: the
+    previous race already happened before this race's qualifying.
+    """
+    from .data import load_laps_csv
+    from .features import clean_laps
+
+    if calendar is None:
+        calendar = load_race_calendar(calendar_path)
+    info = {"race": race}
+    candidate = previous_race(race, calendar)
+    while candidate is not None:
+        path = Path(data_dir) / (race_slug(candidate) + ".csv")
+        if not path.exists():
+            info["reason"] = f"no laps CSV for previous race {candidate}"
+            return None, None, info
+        laps = load_laps_csv(path)
+        if wet_tyres_share(laps) > PACE_WET_TYRE_SHARE_MAX:
+            info.setdefault("skipped_wet", []).append(candidate)
+            candidate = previous_race(candidate, calendar)
+            continue
+        clean = clean_laps(laps)
+        counts = clean.groupby("Driver").size().to_dict()
+        offsets = None
+        offsets_from = "computed from CSV"
+        p = Path(offsets_path)
+        if p.exists():
+            stored = json.loads(p.read_text())
+            entry = stored.get("races", {}).get(candidate)
+            if entry is not None:
+                offsets = {d: float(v) for d, v in entry["offset_s"].items()}
+                offsets_from = f"{offsets_path}"
+        if offsets is None:
+            offsets, _ = race_pace_offsets(laps)
+        kept = {d: v for d, v in offsets.items() if counts.get(d, 0) >= min_clean_laps}
+        dropped = sorted(d for d in offsets if counts.get(d, 0) < min_clean_laps)
+        # Re-centre to mean zero. The offsets arrive median-referenced
+        # (driver median minus the race median), but the strategy
+        # baseline is a mean-referenced regression fit and qualifying
+        # offsets are mean-zero by construction, so a median-referenced
+        # set shifts every predicted total by its mean times the lap
+        # count (2024 Dutch pace has mean -0.174 s, about -9 s over a
+        # race). Re-centring changes no gaps between drivers, only the
+        # reference point, so it pairs with the baseline.
+        mean_kept = float(np.mean(list(kept.values()))) if kept else 0.0
+        kept = {d: round(v - mean_kept, 3) for d, v in kept.items()}
+        info.update({
+            "source_race": candidate,
+            "offsets_from": offsets_from,
+            "n_drivers": len(kept),
+            "dropped_few_clean_laps": dropped,
+            "recentred_mean_s": round(mean_kept, 3),
+        })
+        return kept, candidate, info
+    info["reason"] = "no previous race in this season (season opener or not in calendar)"
+    return None, None, info
+
+
+def blend_pace_offsets(quali_offsets, race_offsets):
+    """Blend qualifying pace with previous-race pace, 50/50 where both exist.
+
+    A driver with only one source keeps that source's offset; a driver
+    with neither is absent (callers default to 0.0). Qualifying is
+    dropped entirely when its spread exceeds QUALI_SPREAD_GUARD_S: a
+    spread that wide means the best-of-Q1/Q2/Q3 laps mix wet and dry
+    sessions and do not measure pace (2023 Dutch: 12.85 s). Returns
+    (offsets, quali_used, note): quali_used is False when qualifying
+    was dropped by the guard or was not supplied.
+    """
+    quali = dict(quali_offsets or {})
+    race = dict(race_offsets or {})
+    quali_used = bool(quali)
+    if quali:
+        vals = list(quali.values())
+        if max(vals) - min(vals) > QUALI_SPREAD_GUARD_S:
+            quali = {}
+            quali_used = False
+    out = {}
+    for driver in sorted(set(quali) | set(race)):
+        if driver in quali and driver in race:
+            out[driver] = round(
+                BLEND_QUALI_WEIGHT * quali[driver]
+                + (1 - BLEND_QUALI_WEIGHT) * race[driver], 3)
+        elif driver in quali:
+            out[driver] = round(quali[driver], 3)
+        else:
+            out[driver] = round(race[driver], 3)
+    # Re-centre to mean zero, as in previous_race_pace_offsets: the
+    # blend of a mean-zero qualifying set and a re-centred race set is
+    # already mean-zero when both sources cover the same drivers, but
+    # a driver missing from one source shifts the mean, so centre it.
+    if out:
+        mean_out = float(np.mean(list(out.values())))
+        out = {d: round(v - mean_out, 3) for d, v in out.items()}
+    if not quali_used and quali_offsets:
+        note = "qualifying dropped: spread over 3.0 s (wet/mixed quali)"
+    elif not quali_offsets:
+        note = "no qualifying: race pace only"
+    elif not race_offsets:
+        note = "no previous-race pace: qualifying only"
+    else:
+        note = "50% qualifying + 50% previous-race pace"
+    return out, quali_used, note
 
 
 def load_qualifying_cache(path="results/qualifying.json"):
@@ -1160,8 +1503,12 @@ def leave_one_out_params(race, data_dir="data", model_path="results/strategy_mod
       practice pace. That part is in-sample by construction.
     - The wear slope is the median of the same circuit's fitted slopes
       in the other years (same-circuit history), or the global median
-      slope if the circuit has no other year. The compound offsets come
-      from the refit, so they are genuinely out-of-sample.
+      slope if the circuit has no other year. The compound offsets are
+      the measured global ones from strategy_model.json: they were
+      measured on all races including the held-out one, so they are
+      not out-of-sample for the offsets (the refit regression's own
+      compound coefficients carry the HARD-fastest fit artefact and
+      are not used).
     - Pit loss is NOT estimated here. Callers should use the same-circuit
       pit loss measured in other years, not the held-out race's own stops.
 
@@ -1185,8 +1532,14 @@ def leave_one_out_params(race, data_dir="data", model_path="results/strategy_mod
     coef = dict(zip(X.columns, fitted.coef_))
     intercept = float(fitted.intercept_)
 
+    # Compound offsets are the measured global ones from the model
+    # file (see measure_compound_offsets), NOT the refit regression's
+    # compound coefficients: those carry the HARD-fastest fit
+    # artefact. They were measured on all races including the held-out
+    # one, so they are not out-of-sample for this race; the backtest
+    # note discloses that, the same way it discloses the baseline.
     offsets = {
-        c: round(float(coef[c.lower()]), 4) for c in COMPOUNDS
+        c: round(float(model["compound_offset_s"][c]), 4) for c in COMPOUNDS
     }
     circuit = circuit_of(race)
     same_circuit_slopes = [
@@ -1230,7 +1583,7 @@ def leave_one_out_params(race, data_dir="data", model_path="results/strategy_mod
         "wear_slope_source": slope_source,
         "wear_slope_raw": round(slope, 4),
         "wear_slope_used": round(slope_used, 4),
-        "compound_offsets_source": "refit linear model without this race",
+        "compound_offsets_source": "measured global offsets from strategy_model.json (measured on all races, including the held-out one)",
         "compound_offset_s": offsets,
         "races_in_refit": len(races),
     }

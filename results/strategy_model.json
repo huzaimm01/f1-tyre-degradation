@@ -1,12 +1,12 @@
 {
   "model": "Linear regression, multi-year (2023-2025)",
   "target": "corrected",
-  "note": "Baseline lap time is the fuel-corrected lap time for a MEDIUM tyre at age 0. Add the compound offset for SOFT/HARD and tyre_age * wear_slope_s_per_lap for wear. These are average pace across all drivers: there is no per-driver term, so this file alone cannot rank drivers or pick a winner.",
+  "note": "Baseline lap time is the fuel-corrected lap time for a MEDIUM tyre at age 0. Add the compound offset for SOFT/HARD and tyre_age * wear_slope_s_per_lap for wear. These are average pace across all drivers: there is no per-driver term, so this file alone cannot rank drivers or pick a winner. Compound offsets are measured from fresh-tyre laps (strategy.measure_compound_offsets), not the regression fit: SOFT -0.26 s vs MEDIUM, HARD equal to MEDIUM, anchored so the MEDIUM offset keeps its fitted value and MEDIUM-paced laps are unchanged. The fitted offsets said HARD was 0.18 s faster than MEDIUM when new; that was a race-phase artefact.",
   "intercept": 88.46062933972739,
   "compound_offset_s": {
-    "SOFT": 0.0662,
+    "SOFT": -0.2012,
     "MEDIUM": 0.0561,
-    "HARD": -0.1222
+    "HARD": 0.0561
   },
   "races": {
     "2023 Abu Dhabi Grand Prix": {
