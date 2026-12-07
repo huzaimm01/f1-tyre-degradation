@@ -1,0 +1,638 @@
+{
+  "race": "2023 Abu Dhabi Grand Prix + 2023 Australian Grand Prix + 2023 Austrian Grand Prix + 2023 Azerbaijan Grand Prix + 2023 Bahrain Grand Prix + 2023 Belgian Grand Prix + 2023 British Grand Prix + 2023 Canadian Grand Prix + 2023 Dutch Grand Prix + 2023 Hungarian Grand Prix + 2023 Japanese Grand Prix + 2023 Las Vegas Grand Prix + 2023 Mexico City Grand Prix + 2023 Miami Grand Prix + 2023 Monaco Grand Prix + 2023 Monza + 2023 Qatar Grand Prix + 2023 Saudi Arabian Grand Prix + 2023 Singapore Grand Prix + 2023 Spanish Grand Prix + 2023 S\u00e3o Paulo Grand Prix + 2023 United States Grand Prix + 2024 Abu Dhabi Grand Prix + 2024 Australian Grand Prix + 2024 Austrian Grand Prix + 2024 Azerbaijan Grand Prix + 2024 Bahrain Grand Prix + 2024 Belgian Grand Prix + 2024 British Grand Prix + 2024 Canadian Grand Prix + 2024 Chinese Grand Prix + 2024 Dutch Grand Prix + 2024 Emilia Romagna Grand Prix + 2024 Hungarian Grand Prix + 2024 Japanese Grand Prix + 2024 Las Vegas Grand Prix + 2024 Mexico City Grand Prix + 2024 Miami Grand Prix + 2024 Monaco Grand Prix + 2024 Monza + 2024 Qatar Grand Prix + 2024 Saudi Arabian Grand Prix + 2024 Singapore Grand Prix + 2024 Spanish Grand Prix + 2024 S\u00e3o Paulo Grand Prix + 2024 United States Grand Prix + 2025 Abu Dhabi Grand Prix + 2025 Australian Grand Prix + 2025 Austrian Grand Prix + 2025 Azerbaijan Grand Prix + 2025 Bahrain Grand Prix + 2025 Belgian Grand Prix + 2025 British Grand Prix + 2025 Canadian Grand Prix + 2025 Chinese Grand Prix + 2025 Dutch Grand Prix + 2025 Emilia Romagna Grand Prix + 2025 Hungarian Grand Prix + 2025 Japanese Grand Prix + 2025 Las Vegas Grand Prix + 2025 Mexico City Grand Prix + 2025 Miami Grand Prix + 2025 Monaco Grand Prix + 2025 Monza + 2025 Qatar Grand Prix + 2025 Saudi Arabian Grand Prix + 2025 Singapore Grand Prix + 2025 Spanish Grand Prix + 2025 S\u00e3o Paulo Grand Prix + 2025 United States Grand Prix",
+  "races": [
+    "2023 Abu Dhabi Grand Prix",
+    "2023 Australian Grand Prix",
+    "2023 Austrian Grand Prix",
+    "2023 Azerbaijan Grand Prix",
+    "2023 Bahrain Grand Prix",
+    "2023 Belgian Grand Prix",
+    "2023 British Grand Prix",
+    "2023 Canadian Grand Prix",
+    "2023 Dutch Grand Prix",
+    "2023 Hungarian Grand Prix",
+    "2023 Japanese Grand Prix",
+    "2023 Las Vegas Grand Prix",
+    "2023 Mexico City Grand Prix",
+    "2023 Miami Grand Prix",
+    "2023 Monaco Grand Prix",
+    "2023 Monza",
+    "2023 Qatar Grand Prix",
+    "2023 Saudi Arabian Grand Prix",
+    "2023 Singapore Grand Prix",
+    "2023 Spanish Grand Prix",
+    "2023 S\u00e3o Paulo Grand Prix",
+    "2023 United States Grand Prix",
+    "2024 Abu Dhabi Grand Prix",
+    "2024 Australian Grand Prix",
+    "2024 Austrian Grand Prix",
+    "2024 Azerbaijan Grand Prix",
+    "2024 Bahrain Grand Prix",
+    "2024 Belgian Grand Prix",
+    "2024 British Grand Prix",
+    "2024 Canadian Grand Prix",
+    "2024 Chinese Grand Prix",
+    "2024 Dutch Grand Prix",
+    "2024 Emilia Romagna Grand Prix",
+    "2024 Hungarian Grand Prix",
+    "2024 Japanese Grand Prix",
+    "2024 Las Vegas Grand Prix",
+    "2024 Mexico City Grand Prix",
+    "2024 Miami Grand Prix",
+    "2024 Monaco Grand Prix",
+    "2024 Monza",
+    "2024 Qatar Grand Prix",
+    "2024 Saudi Arabian Grand Prix",
+    "2024 Singapore Grand Prix",
+    "2024 Spanish Grand Prix",
+    "2024 United States Grand Prix",
+    "2025 Abu Dhabi Grand Prix",
+    "2025 Australian Grand Prix",
+    "2025 Austrian Grand Prix",
+    "2025 Azerbaijan Grand Prix",
+    "2025 Bahrain Grand Prix",
+    "2025 Belgian Grand Prix",
+    "2025 British Grand Prix",
+    "2025 Canadian Grand Prix",
+    "2025 Chinese Grand Prix",
+    "2025 Dutch Grand Prix",
+    "2025 Emilia Romagna Grand Prix",
+    "2025 Hungarian Grand Prix",
+    "2025 Japanese Grand Prix",
+    "2025 Las Vegas Grand Prix",
+    "2025 Mexico City Grand Prix",
+    "2025 Miami Grand Prix",
+    "2025 Monaco Grand Prix",
+    "2025 Monza",
+    "2025 Qatar Grand Prix",
+    "2025 Saudi Arabian Grand Prix",
+    "2025 Singapore Grand Prix",
+    "2025 Spanish Grand Prix",
+    "2025 S\u00e3o Paulo Grand Prix",
+    "2025 United States Grand Prix"
+  ],
+  "target": "corrected",
+  "laps_train": 46841,
+  "laps_test": 15617,
+  "stints_train": 2411,
+  "stints_test": 804,
+  "mae_seconds": {
+    "Mean baseline": 9.102,
+    "Linear regression": 0.885,
+    "Neural network": 2.113
+  },
+  "mae_seconds_by_race": {
+    "Mean baseline": {
+      "2023 Abu Dhabi Grand Prix": 1.863,
+      "2023 Australian Grand Prix": 5.605,
+      "2023 Austrian Grand Prix": 17.838,
+      "2023 Azerbaijan Grand Prix": 19.358,
+      "2023 Bahrain Grand Prix": 10.323,
+      "2023 Belgian Grand Prix": 24.759,
+      "2023 British Grand Prix": 4.884,
+      "2023 Canadian Grand Prix": 10.839,
+      "2023 Dutch Grand Prix": 11.609,
+      "2023 Hungarian Grand Prix": 3.718,
+      "2023 Japanese Grand Prix": 10.634,
+      "2023 Las Vegas Grand Prix": 11.005,
+      "2023 Mexico City Grand Prix": 4.933,
+      "2023 Miami Grand Prix": 4.637,
+      "2023 Monaco Grand Prix": 9.548,
+      "2023 Monza": 1.367,
+      "2023 Qatar Grand Prix": 1.233,
+      "2023 Saudi Arabian Grand Prix": 7.126,
+      "2023 Singapore Grand Prix": 12.044,
+      "2023 Spanish Grand Prix": 8.462,
+      "2023 S\u00e3o Paulo Grand Prix": 12.505,
+      "2023 United States Grand Prix": 14.217,
+      "2024 Abu Dhabi Grand Prix": 1.56,
+      "2024 Australian Grand Prix": 5.787,
+      "2024 Austrian Grand Prix": 17.486,
+      "2024 Azerbaijan Grand Prix": 20.725,
+      "2024 Bahrain Grand Prix": 8.924,
+      "2024 Belgian Grand Prix": 20.764,
+      "2024 British Grand Prix": 4.397,
+      "2024 Canadian Grand Prix": 7.501,
+      "2024 Chinese Grand Prix": 13.755,
+      "2024 Dutch Grand Prix": 11.756,
+      "2024 Emilia Romagna Grand Prix": 6.449,
+      "2024 Hungarian Grand Prix": 3.906,
+      "2024 Japanese Grand Prix": 9.599,
+      "2024 Las Vegas Grand Prix": 10.495,
+      "2024 Mexico City Grand Prix": 5.741,
+      "2024 Miami Grand Prix": 5.061,
+      "2024 Monaco Grand Prix": 9.01,
+      "2024 Monza": 3.349,
+      "2024 Qatar Grand Prix": 2.585,
+      "2024 Saudi Arabian Grand Prix": 6.231,
+      "2024 Singapore Grand Prix": 9.96,
+      "2024 Spanish Grand Prix": 7.696,
+      "2024 United States Grand Prix": 11.577,
+      "2025 Abu Dhabi Grand Prix": 1.294,
+      "2025 Australian Grand Prix": 2.97,
+      "2025 Austrian Grand Prix": 17.857,
+      "2025 Azerbaijan Grand Prix": 18.14,
+      "2025 Bahrain Grand Prix": 10.28,
+      "2025 Belgian Grand Prix": 20.123,
+      "2025 British Grand Prix": 5.351,
+      "2025 Canadian Grand Prix": 11.565,
+      "2025 Chinese Grand Prix": 9.655,
+      "2025 Dutch Grand Prix": 12.742,
+      "2025 Emilia Romagna Grand Prix": 6.794,
+      "2025 Hungarian Grand Prix": 5.952,
+      "2025 Japanese Grand Prix": 5.315,
+      "2025 Las Vegas Grand Prix": 8.078,
+      "2025 Mexico City Grand Prix": 5.537,
+      "2025 Miami Grand Prix": 3.776,
+      "2025 Monaco Grand Prix": 12.269,
+      "2025 Monza": 4.814,
+      "2025 Qatar Grand Prix": 1.624,
+      "2025 Saudi Arabian Grand Prix": 6.127,
+      "2025 Singapore Grand Prix": 9.492,
+      "2025 Spanish Grand Prix": 7.65,
+      "2025 S\u00e3o Paulo Grand Prix": 13.53,
+      "2025 United States Grand Prix": 11.941
+    },
+    "Linear regression": {
+      "2023 Abu Dhabi Grand Prix": 0.586,
+      "2023 Australian Grand Prix": 1.033,
+      "2023 Austrian Grand Prix": 0.683,
+      "2023 Azerbaijan Grand Prix": 0.732,
+      "2023 Bahrain Grand Prix": 0.734,
+      "2023 Belgian Grand Prix": 1.407,
+      "2023 British Grand Prix": 0.541,
+      "2023 Canadian Grand Prix": 0.472,
+      "2023 Dutch Grand Prix": 3.004,
+      "2023 Hungarian Grand Prix": 0.628,
+      "2023 Japanese Grand Prix": 0.806,
+      "2023 Las Vegas Grand Prix": 1.178,
+      "2023 Mexico City Grand Prix": 1.629,
+      "2023 Miami Grand Prix": 0.554,
+      "2023 Monaco Grand Prix": 1.694,
+      "2023 Monza": 0.467,
+      "2023 Qatar Grand Prix": 1.201,
+      "2023 Saudi Arabian Grand Prix": 0.841,
+      "2023 Singapore Grand Prix": 0.767,
+      "2023 Spanish Grand Prix": 0.624,
+      "2023 S\u00e3o Paulo Grand Prix": 1.135,
+      "2023 United States Grand Prix": 0.867,
+      "2024 Abu Dhabi Grand Prix": 0.718,
+      "2024 Australian Grand Prix": 0.552,
+      "2024 Austrian Grand Prix": 0.626,
+      "2024 Azerbaijan Grand Prix": 0.77,
+      "2024 Bahrain Grand Prix": 0.716,
+      "2024 Belgian Grand Prix": 0.984,
+      "2024 British Grand Prix": 1.887,
+      "2024 Canadian Grand Prix": 2.146,
+      "2024 Chinese Grand Prix": 0.853,
+      "2024 Dutch Grand Prix": 0.761,
+      "2024 Emilia Romagna Grand Prix": 0.645,
+      "2024 Hungarian Grand Prix": 0.899,
+      "2024 Japanese Grand Prix": 1.428,
+      "2024 Las Vegas Grand Prix": 0.905,
+      "2024 Mexico City Grand Prix": 0.798,
+      "2024 Miami Grand Prix": 0.535,
+      "2024 Monaco Grand Prix": 1.271,
+      "2024 Monza": 0.929,
+      "2024 Qatar Grand Prix": 0.947,
+      "2024 Saudi Arabian Grand Prix": 0.856,
+      "2024 Singapore Grand Prix": 0.967,
+      "2024 Spanish Grand Prix": 0.946,
+      "2024 United States Grand Prix": 1.201,
+      "2025 Abu Dhabi Grand Prix": 0.593,
+      "2025 Australian Grand Prix": 2.378,
+      "2025 Austrian Grand Prix": 0.564,
+      "2025 Azerbaijan Grand Prix": 0.86,
+      "2025 Bahrain Grand Prix": 0.61,
+      "2025 Belgian Grand Prix": 0.618,
+      "2025 British Grand Prix": 2.827,
+      "2025 Canadian Grand Prix": 0.715,
+      "2025 Chinese Grand Prix": 0.691,
+      "2025 Dutch Grand Prix": 0.697,
+      "2025 Emilia Romagna Grand Prix": 0.696,
+      "2025 Hungarian Grand Prix": 0.776,
+      "2025 Japanese Grand Prix": 0.834,
+      "2025 Las Vegas Grand Prix": 0.462,
+      "2025 Mexico City Grand Prix": 0.58,
+      "2025 Miami Grand Prix": 0.55,
+      "2025 Monaco Grand Prix": 1.84,
+      "2025 Monza": 0.615,
+      "2025 Qatar Grand Prix": 0.931,
+      "2025 Saudi Arabian Grand Prix": 0.91,
+      "2025 Singapore Grand Prix": 1.241,
+      "2025 Spanish Grand Prix": 0.872,
+      "2025 S\u00e3o Paulo Grand Prix": 0.462,
+      "2025 United States Grand Prix": 0.665
+    },
+    "Neural network": {
+      "2023 Abu Dhabi Grand Prix": 0.596,
+      "2023 Australian Grand Prix": 0.696,
+      "2023 Austrian Grand Prix": 0.712,
+      "2023 Azerbaijan Grand Prix": 0.724,
+      "2023 Bahrain Grand Prix": 0.725,
+      "2023 Belgian Grand Prix": 1.522,
+      "2023 British Grand Prix": 0.545,
+      "2023 Canadian Grand Prix": 0.671,
+      "2023 Dutch Grand Prix": 3.018,
+      "2023 Hungarian Grand Prix": 0.642,
+      "2023 Japanese Grand Prix": 0.796,
+      "2023 Las Vegas Grand Prix": 1.271,
+      "2023 Mexico City Grand Prix": 1.656,
+      "2023 Miami Grand Prix": 0.544,
+      "2023 Monaco Grand Prix": 3.109,
+      "2023 Monza": 0.45,
+      "2023 Qatar Grand Prix": 1.384,
+      "2023 Saudi Arabian Grand Prix": 0.909,
+      "2023 Singapore Grand Prix": 0.821,
+      "2023 Spanish Grand Prix": 0.596,
+      "2023 S\u00e3o Paulo Grand Prix": 1.016,
+      "2023 United States Grand Prix": 0.863,
+      "2024 Abu Dhabi Grand Prix": 0.776,
+      "2024 Australian Grand Prix": 0.78,
+      "2024 Austrian Grand Prix": 0.596,
+      "2024 Azerbaijan Grand Prix": 1.002,
+      "2024 Bahrain Grand Prix": 0.757,
+      "2024 Belgian Grand Prix": 0.802,
+      "2024 British Grand Prix": 1.804,
+      "2024 Canadian Grand Prix": 2.813,
+      "2024 Chinese Grand Prix": 0.818,
+      "2024 Dutch Grand Prix": 0.89,
+      "2024 Emilia Romagna Grand Prix": 0.766,
+      "2024 Hungarian Grand Prix": 0.923,
+      "2024 Japanese Grand Prix": 1.429,
+      "2024 Las Vegas Grand Prix": 0.884,
+      "2024 Mexico City Grand Prix": 1.168,
+      "2024 Miami Grand Prix": 0.666,
+      "2024 Monaco Grand Prix": 1.464,
+      "2024 Monza": 1.037,
+      "2024 Qatar Grand Prix": 0.956,
+      "2024 Saudi Arabian Grand Prix": 0.956,
+      "2024 Singapore Grand Prix": 1.272,
+      "2024 Spanish Grand Prix": 0.963,
+      "2024 United States Grand Prix": 1.109,
+      "2025 Abu Dhabi Grand Prix": 0.631,
+      "2025 Australian Grand Prix": 2.596,
+      "2025 Austrian Grand Prix": 0.587,
+      "2025 Azerbaijan Grand Prix": 0.939,
+      "2025 Bahrain Grand Prix": 0.631,
+      "2025 Belgian Grand Prix": 0.96,
+      "2025 British Grand Prix": 2.854,
+      "2025 Canadian Grand Prix": 0.809,
+      "2025 Chinese Grand Prix": 0.714,
+      "2025 Dutch Grand Prix": 0.824,
+      "2025 Emilia Romagna Grand Prix": 0.919,
+      "2025 Hungarian Grand Prix": 1.164,
+      "2025 Japanese Grand Prix": 5.903,
+      "2025 Las Vegas Grand Prix": 8.667,
+      "2025 Mexico City Grand Prix": 4.948,
+      "2025 Miami Grand Prix": 4.365,
+      "2025 Monaco Grand Prix": 11.682,
+      "2025 Monza": 4.225,
+      "2025 Qatar Grand Prix": 1.113,
+      "2025 Saudi Arabian Grand Prix": 6.716,
+      "2025 Singapore Grand Prix": 10.08,
+      "2025 Spanish Grand Prix": 7.061,
+      "2025 S\u00e3o Paulo Grand Prix": 12.941,
+      "2025 United States Grand Prix": 12.529
+    }
+  },
+  "degradation_seconds_per_lap": {
+    "HARD": -0.0742,
+    "MEDIUM": -0.1395,
+    "SOFT": -0.2159
+  },
+  "degradation_seconds_per_lap_by_race": {
+    "2023 Abu Dhabi Grand Prix": {
+      "HARD": 0.0404,
+      "MEDIUM": 0.0506
+    },
+    "2023 Australian Grand Prix": {
+      "HARD": -0.0595,
+      "MEDIUM": 0.0208,
+      "SOFT": 0.0188
+    },
+    "2023 Austrian Grand Prix": {
+      "HARD": 0.0582,
+      "MEDIUM": 0.0493
+    },
+    "2023 Azerbaijan Grand Prix": {
+      "HARD": -0.032,
+      "MEDIUM": -0.0576
+    },
+    "2023 Bahrain Grand Prix": {
+      "HARD": 0.0435,
+      "MEDIUM": 0.2654,
+      "SOFT": 0.0415
+    },
+    "2023 Belgian Grand Prix": {
+      "HARD": 0.2951,
+      "MEDIUM": 0.1496,
+      "SOFT": 0.0731
+    },
+    "2023 British Grand Prix": {
+      "HARD": -0.0098,
+      "MEDIUM": -0.0112,
+      "SOFT": -0.0321
+    },
+    "2023 Canadian Grand Prix": {
+      "HARD": 0.0178,
+      "MEDIUM": -0.0043,
+      "SOFT": 0.1153
+    },
+    "2023 Dutch Grand Prix": {
+      "HARD": -0.0412,
+      "MEDIUM": -0.0175,
+      "SOFT": -0.1697
+    },
+    "2023 Hungarian Grand Prix": {
+      "HARD": 0.0543,
+      "MEDIUM": 0.0127,
+      "SOFT": -0.0495
+    },
+    "2023 Japanese Grand Prix": {
+      "HARD": 0.0927,
+      "MEDIUM": 0.0595,
+      "SOFT": -0.1036
+    },
+    "2023 Las Vegas Grand Prix": {
+      "HARD": -0.0461,
+      "MEDIUM": -0.0325,
+      "SOFT": -1.121
+    },
+    "2023 Mexico City Grand Prix": {
+      "HARD": -0.0111,
+      "MEDIUM": -0.0655,
+      "SOFT": -0.1199
+    },
+    "2023 Miami Grand Prix": {
+      "HARD": 0.006,
+      "MEDIUM": -0.0045,
+      "SOFT": -0.9306
+    },
+    "2023 Monaco Grand Prix": {
+      "HARD": 0.052,
+      "MEDIUM": 0.024,
+      "SOFT": 0.2715
+    },
+    "2023 Monza": {
+      "HARD": 0.0558,
+      "MEDIUM": 0.0612
+    },
+    "2023 Qatar Grand Prix": {
+      "HARD": 0.0152,
+      "MEDIUM": -0.0041,
+      "SOFT": 0.0127
+    },
+    "2023 Saudi Arabian Grand Prix": {
+      "HARD": -0.0312,
+      "MEDIUM": -0.0425,
+      "SOFT": -0.0091
+    },
+    "2023 Singapore Grand Prix": {
+      "HARD": -0.0024,
+      "MEDIUM": 0.0481,
+      "SOFT": 0.0398
+    },
+    "2023 Spanish Grand Prix": {
+      "HARD": 0.0172,
+      "MEDIUM": 0.0231,
+      "SOFT": -0.0015
+    },
+    "2023 S\u00e3o Paulo Grand Prix": {
+      "MEDIUM": 0.0382,
+      "SOFT": -0.0862
+    },
+    "2023 United States Grand Prix": {
+      "HARD": 0.0328,
+      "MEDIUM": 0.0171,
+      "SOFT": 0.4656
+    },
+    "2024 Abu Dhabi Grand Prix": {
+      "HARD": 0.0282,
+      "MEDIUM": 0.0286,
+      "SOFT": 0.156
+    },
+    "2024 Australian Grand Prix": {
+      "HARD": 0.0311,
+      "MEDIUM": 0.0371,
+      "SOFT": -0.1785
+    },
+    "2024 Austrian Grand Prix": {
+      "HARD": 0.0627,
+      "MEDIUM": 0.0871,
+      "SOFT": 0.0002
+    },
+    "2024 Azerbaijan Grand Prix": {
+      "HARD": 0.0007,
+      "MEDIUM": -0.0385
+    },
+    "2024 Bahrain Grand Prix": {
+      "HARD": 0.0577,
+      "SOFT": 0.0037
+    },
+    "2024 Belgian Grand Prix": {
+      "HARD": 0.007,
+      "MEDIUM": -0.0124,
+      "SOFT": -0.014
+    },
+    "2024 British Grand Prix": {
+      "HARD": 0.1563,
+      "MEDIUM": 0.2129,
+      "SOFT": 0.0693
+    },
+    "2024 Canadian Grand Prix": {
+      "HARD": -0.2493,
+      "MEDIUM": -0.2334
+    },
+    "2024 Chinese Grand Prix": {
+      "HARD": 0.0171,
+      "MEDIUM": 0.0564,
+      "SOFT": -0.0769
+    },
+    "2024 Dutch Grand Prix": {
+      "HARD": 0.0271,
+      "MEDIUM": 0.0287,
+      "SOFT": 0.0084
+    },
+    "2024 Emilia Romagna Grand Prix": {
+      "HARD": 0.0464,
+      "MEDIUM": 0.074,
+      "SOFT": -0.2886
+    },
+    "2024 Hungarian Grand Prix": {
+      "HARD": 0.0671,
+      "MEDIUM": 0.0437,
+      "SOFT": -0.0082
+    },
+    "2024 Japanese Grand Prix": {
+      "HARD": -0.008,
+      "MEDIUM": -0.0016,
+      "SOFT": -0.4259
+    },
+    "2024 Las Vegas Grand Prix": {
+      "HARD": 0.0196,
+      "MEDIUM": 0.12,
+      "SOFT": -0.125
+    },
+    "2024 Mexico City Grand Prix": {
+      "HARD": 0.0264,
+      "MEDIUM": 0.0427,
+      "SOFT": 0.7697
+    },
+    "2024 Miami Grand Prix": {
+      "HARD": -0.0092,
+      "MEDIUM": -0.0155,
+      "SOFT": -0.0009
+    },
+    "2024 Monaco Grand Prix": {
+      "HARD": -0.0206,
+      "MEDIUM": -0.0365,
+      "SOFT": 0.0383
+    },
+    "2024 Monza": {
+      "HARD": 0.0322,
+      "MEDIUM": 0.0021
+    },
+    "2024 Qatar Grand Prix": {
+      "HARD": -0.0712,
+      "MEDIUM": -0.0561,
+      "SOFT": 0.0574
+    },
+    "2024 Saudi Arabian Grand Prix": {
+      "HARD": -0.0429,
+      "MEDIUM": -0.0262,
+      "SOFT": -0.1076
+    },
+    "2024 Singapore Grand Prix": {
+      "HARD": 0.0406,
+      "MEDIUM": 0.0511,
+      "SOFT": 0.0069
+    },
+    "2024 Spanish Grand Prix": {
+      "HARD": 0.0566,
+      "MEDIUM": 0.047,
+      "SOFT": 0.0075
+    },
+    "2024 United States Grand Prix": {
+      "HARD": 0.0083,
+      "MEDIUM": 0.0136,
+      "SOFT": 1.3645
+    },
+    "2025 Abu Dhabi Grand Prix": {
+      "HARD": 0.0254,
+      "MEDIUM": 0.0479,
+      "SOFT": -0.1373
+    },
+    "2025 Australian Grand Prix": {
+      "HARD": 1.9451,
+      "MEDIUM": 0.8914
+    },
+    "2025 Austrian Grand Prix": {
+      "HARD": 0.0512,
+      "MEDIUM": 0.0692,
+      "SOFT": -0.0214
+    },
+    "2025 Azerbaijan Grand Prix": {
+      "HARD": -0.0194,
+      "MEDIUM": -0.0066
+    },
+    "2025 Bahrain Grand Prix": {
+      "HARD": 0.058,
+      "MEDIUM": 0.0461,
+      "SOFT": 0.0489
+    },
+    "2025 Belgian Grand Prix": {
+      "HARD": -0.0319,
+      "MEDIUM": -0.052
+    },
+    "2025 British Grand Prix": {
+      "HARD": -1.1631,
+      "MEDIUM": -0.2327,
+      "SOFT": -0.75
+    },
+    "2025 Canadian Grand Prix": {
+      "HARD": 0.031,
+      "MEDIUM": 0.0827
+    },
+    "2025 Chinese Grand Prix": {
+      "HARD": -0.0087,
+      "MEDIUM": 0.0156
+    },
+    "2025 Dutch Grand Prix": {
+      "HARD": 0.0389,
+      "MEDIUM": 0.0134,
+      "SOFT": 0.0148
+    },
+    "2025 Emilia Romagna Grand Prix": {
+      "HARD": 0.0347,
+      "MEDIUM": 0.021
+    },
+    "2025 Hungarian Grand Prix": {
+      "HARD": 0.0363,
+      "MEDIUM": 0.0306,
+      "SOFT": 0.0199
+    },
+    "2025 Japanese Grand Prix": {
+      "HARD": -0.0142,
+      "MEDIUM": 0.0146,
+      "SOFT": -0.0461
+    },
+    "2025 Las Vegas Grand Prix": {
+      "HARD": -0.0079,
+      "MEDIUM": -0.0116
+    },
+    "2025 Mexico City Grand Prix": {
+      "HARD": 0.0167,
+      "MEDIUM": 0.0382,
+      "SOFT": 0.0465
+    },
+    "2025 Miami Grand Prix": {
+      "HARD": 0.0003,
+      "MEDIUM": 0.0353
+    },
+    "2025 Monaco Grand Prix": {
+      "HARD": 0.0451,
+      "MEDIUM": 0.0229,
+      "SOFT": 0.0619
+    },
+    "2025 Monza": {
+      "HARD": 0.0029,
+      "MEDIUM": -0.0233,
+      "SOFT": -0.1691
+    },
+    "2025 Qatar Grand Prix": {
+      "HARD": -0.0199,
+      "MEDIUM": -0.0253,
+      "SOFT": -0.0214
+    },
+    "2025 Saudi Arabian Grand Prix": {
+      "HARD": 0.0246,
+      "MEDIUM": 0.0216
+    },
+    "2025 Singapore Grand Prix": {
+      "HARD": 0.0489,
+      "MEDIUM": 0.0201,
+      "SOFT": 0.0471
+    },
+    "2025 Spanish Grand Prix": {
+      "HARD": 0.083,
+      "MEDIUM": 0.045,
+      "SOFT": 0.0763
+    },
+    "2025 S\u00e3o Paulo Grand Prix": {
+      "HARD": 0.0779,
+      "MEDIUM": 0.0523,
+      "SOFT": 0.088
+    },
+    "2025 United States Grand Prix": {
+      "HARD": -0.0102,
+      "MEDIUM": 0.0183,
+      "SOFT": 0.0156
+    }
+  },
+  "model_files": {
+    "Mean baseline": "model_mean.pkl",
+    "Linear regression": "model_linear.pkl",
+    "Neural network": "model_nn.keras"
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1 Tyre Degradation Model</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>F1 Tyre Degradation Model</h1>
+  <p class="subtitle">How much slower does an F1 car get as its tyres wear? Linear regression on real race data, 2023 to 2025, 69 Grands Prix, 77,720 laps. Data from <a href="https://tif1.tracinginsights.com/">tif1</a> (FastF1 timing data).</p>
+</header>
+
+<main>
+  <section id="summary" aria-label="Summary">
+    <h2>Model summary</h2>
+    <div id="summary-stats" class="stat-grid">
+      <p>Loading model data.</p>
+    </div>
+    <p class="note">Mean absolute error (MAE) is on held-out stints, fuel-corrected lap time, seconds. The neural network is not used for predictions: it is unreliable on multi-year data (2025 MAE 4.327 s).</p>
+  </section>
+
+  <section id="degradation" aria-label="Lap time versus tyre age">
+    <h2>Lap time vs tyre age</h2>
+    <label for="race-select">Race</label>
+    <select id="race-select"></select>
+    <div id="race-info"></div>
+    <div id="chart"></div>
+    <p class="note">Predicted fuel-corrected lap time = race baseline + compound offset + tyre age x wear slope. The wear slope is the fitted per-race slope, clipped at 0: negative fitted slopes are noise and are never used in the strategy simulation. Baseline is the fuel-corrected lap time for a medium tyre at age 0.</p>
+    <div id="compound-rates"></div>
+  </section>
+
+  <section id="accuracy" aria-label="Accuracy by race">
+    <h2>Accuracy by race</h2>
+    <p class="note">Linear regression MAE per race, seconds, on held-out stints. Worst races are wet or mixed conditions: the cleaning removes wet laps, but the dry laps that remain come from a drying track with changing grip.</p>
+    <label for="sort-select">Sort by</label>
+    <select id="sort-select">
+      <option value="race">Race (year, then name)</option>
+      <option value="mae-asc">MAE, best first</option>
+      <option value="mae-desc">MAE, worst first</option>
+    </select>
+    <div class="table-wrap">
+      <table id="mae-table">
+        <thead>
+          <tr><th>Race</th><th>Wear slope (s/lap)</th><th>Hard (s/lap)</th><th>Medium (s/lap)</th><th>Soft (s/lap)</th><th>Linear MAE (s)</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Per-compound rates are separate fits per race and are noisy: about a third come out negative (tyres apparently getting faster with age). Negative rates are shown as fitted and are not used in the strategy simulation. A blank cell means too few clean laps to fit that compound.</p>
+  </section>
+
+  <section id="strategy" aria-label="Strategy predictions">
+    <h2>Strategy predictions</h2>
+    <p class="note">Predicted pit stops, compounds, and finishing order, against the actual race result. Predictions use per-driver pace offsets from qualifying, pit loss measured from pit in/out laps, and the degradation model. Only leave-one-out rows are predictions from a model that had not seen the race; in-sample rows are labelled and are a sanity check, not a clean prediction.</p>
+    <label for="backtest-select">Backtest</label>
+    <select id="backtest-select"></select>
+    <div id="backtest-summary"></div>
+    <div class="table-wrap">
+      <table id="backtest-table">
+        <thead>
+          <tr><th>Driver</th><th>Grid</th><th>Pace offset (s)</th><th>Predicted finish</th><th>Actual finish</th><th>Predicted stops</th><th>Predicted pit laps</th><th>Predicted compounds</th><th>Actual stops</th><th>Actual pit laps</th><th>Actual compounds</th><th>Total time error (s)</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="method" aria-label="Method and limits">
+    <h2>Method and limits</h2>
+    <ul>
+      <li>Model: linear regression. Features are tyre age in laps, a one-hot compound, and a per-race baseline with a per-race wear slope. Split is 75/25 by stint, so every lap from a given driver's stint lands entirely in train or in test.</li>
+      <li>Cleaning: a lap is kept only if it is not an in-lap or out-lap, track status is 1 (green flag), the data marks the lap as accurate, and lap time, compound, tyre age, and stint are present.</li>
+      <li>Fuel correction: the target subtracts 0.03 s for each lap of fuel still to burn. It is an approximation and varies by circuit.</li>
+      <li>Driver pace: the strategy prediction adds a per-driver pace offset from qualifying (best qualifying lap minus the field mean). Qualifying pace is not race pace, and it overstates the gaps.</li>
+      <li>What the model cannot do: it has no team or driver term on its own, so the degradation model alone cannot rank drivers or pick a winner. The strategy layer adds pace offsets to do that. It does not model safety cars, traffic, weather, or overtaking, except where the race-conditions layer reacts to a safety car or rain that is already in the data.</li>
+      <li>2026 regulation change: this model is trained on 2022-regulation cars. A regulation change scrambles teammate-relative pace by about 0.1 to 0.2 s a lap, so 2023 to 2025 pace will not transfer directly to 2027. The degradation shape may transfer better than absolute pace, but that is untested. 2027 predictions need 2026 season data to recalibrate.</li>
+      <li>Wet races: the worst fits are all wet or mixed-condition races. Do not trust predictions on wet races the same way as dry ones.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Source: <a href="https://github.com/huzaimm01/f1-tyre-degradation">huzaimm01/f1-tyre-degradation</a>. Model files: <a href="data/dashboard-model.json">dashboard-model.json</a>, <a href="data/metrics.json">metrics.json</a>, <a href="data/strategy_model.json">strategy_model.json</a>. Timing data: tif1 / FastF1.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
