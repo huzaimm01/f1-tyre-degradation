@@ -1,0 +1,908 @@
+Driver,LapNumber,LapTime,Stint,Compound,TyreLife,PitInTime,PitOutTime,TrackStatus,IsAccurate,Race
+VER,1.0,0 days 00:02:10.735000,1.0,MEDIUM,1.0,0 days 01:04:49.856000,,125,False,2024 Japanese Grand Prix
+VER,2.0,0 days 00:28:31.131000,2.0,MEDIUM,2.0,,0 days 01:31:05.329000,1,False,2024 Japanese Grand Prix
+VER,3.0,0 days 00:02:52.922000,2.0,MEDIUM,3.0,,,1,False,2024 Japanese Grand Prix
+VER,4.0,0 days 00:01:36.472000,2.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+VER,5.0,0 days 00:01:36.437000,2.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+VER,6.0,0 days 00:01:36.855000,2.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+VER,7.0,0 days 00:01:36.970000,2.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+VER,8.0,0 days 00:01:37.329000,2.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+VER,9.0,0 days 00:01:37.178000,2.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+VER,10.0,0 days 00:01:37.590000,2.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+VER,11.0,0 days 00:01:37.774000,2.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+VER,12.0,0 days 00:01:37.753000,2.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+VER,13.0,0 days 00:01:37.727000,2.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+VER,14.0,0 days 00:01:37.910000,2.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+VER,15.0,0 days 00:01:37.854000,2.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+VER,16.0,0 days 00:01:40.272000,2.0,MEDIUM,16.0,0 days 01:57:22.319000,,1,False,2024 Japanese Grand Prix
+VER,17.0,0 days 00:01:56.478000,3.0,MEDIUM,1.0,,0 days 01:57:45.444000,1,False,2024 Japanese Grand Prix
+VER,18.0,0 days 00:01:36.822000,3.0,MEDIUM,2.0,,,1,True,2024 Japanese Grand Prix
+VER,19.0,0 days 00:01:36.252000,3.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+VER,20.0,0 days 00:01:36.402000,3.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+VER,21.0,0 days 00:01:35.617000,3.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+VER,22.0,0 days 00:01:36.384000,3.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+VER,23.0,0 days 00:01:36.205000,3.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+VER,24.0,0 days 00:01:36.532000,3.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+VER,25.0,0 days 00:01:36.337000,3.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+VER,26.0,0 days 00:01:36.437000,3.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+VER,27.0,0 days 00:01:36.654000,3.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+VER,28.0,0 days 00:01:36.496000,3.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+VER,29.0,0 days 00:01:36.655000,3.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+VER,30.0,0 days 00:01:36.849000,3.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+VER,31.0,0 days 00:01:36.761000,3.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+VER,32.0,0 days 00:01:36.920000,3.0,MEDIUM,16.0,,,1,True,2024 Japanese Grand Prix
+VER,33.0,0 days 00:01:37.048000,3.0,MEDIUM,17.0,,,1,True,2024 Japanese Grand Prix
+VER,34.0,0 days 00:01:39.226000,3.0,MEDIUM,18.0,0 days 02:26:42.429000,,1,False,2024 Japanese Grand Prix
+VER,35.0,0 days 00:01:55.503000,4.0,HARD,1.0,,0 days 02:27:05.581000,1,False,2024 Japanese Grand Prix
+VER,36.0,0 days 00:01:34.619000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+VER,37.0,0 days 00:01:34.970000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+VER,38.0,0 days 00:01:34.986000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+VER,39.0,0 days 00:01:34.494000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+VER,40.0,0 days 00:01:34.343000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+VER,41.0,0 days 00:01:34.273000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+VER,42.0,0 days 00:01:34.965000,4.0,HARD,8.0,,,12,True,2024 Japanese Grand Prix
+VER,43.0,0 days 00:01:34.303000,4.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+VER,44.0,0 days 00:01:34.455000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+VER,45.0,0 days 00:01:34.606000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+VER,46.0,0 days 00:01:34.610000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+VER,47.0,0 days 00:01:35.113000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+VER,48.0,0 days 00:01:35.750000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+VER,49.0,0 days 00:01:34.885000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+VER,50.0,0 days 00:01:33.706000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+VER,51.0,0 days 00:01:34.768000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+VER,52.0,0 days 00:01:34.970000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+VER,53.0,0 days 00:01:35.263000,4.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+PER,1.0,0 days 00:02:12.767000,1.0,MEDIUM,1.0,0 days 01:04:51.966000,,125,False,2024 Japanese Grand Prix
+PER,2.0,0 days 00:28:31.382000,2.0,MEDIUM,2.0,,0 days 01:31:09.531000,1,False,2024 Japanese Grand Prix
+PER,3.0,0 days 00:02:51.630000,2.0,MEDIUM,3.0,,,1,False,2024 Japanese Grand Prix
+PER,4.0,0 days 00:01:36.573000,2.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+PER,5.0,0 days 00:01:36.568000,2.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+PER,6.0,0 days 00:01:37.693000,2.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+PER,7.0,0 days 00:01:37.308000,2.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+PER,8.0,0 days 00:01:37.220000,2.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+PER,9.0,0 days 00:01:37.838000,2.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+PER,10.0,0 days 00:01:37.926000,2.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+PER,11.0,0 days 00:01:38.216000,2.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+PER,12.0,0 days 00:01:38.156000,2.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+PER,13.0,0 days 00:01:38.125000,2.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+PER,14.0,0 days 00:01:38.505000,2.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+PER,15.0,0 days 00:01:40.906000,2.0,MEDIUM,15.0,0 days 01:55:50.225000,,1,False,2024 Japanese Grand Prix
+PER,16.0,0 days 00:01:54.826000,3.0,MEDIUM,1.0,,0 days 01:56:13.153000,1,False,2024 Japanese Grand Prix
+PER,17.0,0 days 00:01:37.428000,3.0,MEDIUM,2.0,,,1,True,2024 Japanese Grand Prix
+PER,18.0,0 days 00:01:37.844000,3.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+PER,19.0,0 days 00:01:36.436000,3.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+PER,20.0,0 days 00:01:36.206000,3.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+PER,21.0,0 days 00:01:36.558000,3.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+PER,22.0,0 days 00:01:37.264000,3.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+PER,23.0,0 days 00:01:36.656000,3.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+PER,24.0,0 days 00:01:36.921000,3.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+PER,25.0,0 days 00:01:37.760000,3.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+PER,26.0,0 days 00:01:37.689000,3.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+PER,27.0,0 days 00:01:36.843000,3.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+PER,28.0,0 days 00:01:36.733000,3.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+PER,29.0,0 days 00:01:36.969000,3.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+PER,30.0,0 days 00:01:37.097000,3.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+PER,31.0,0 days 00:01:37.118000,3.0,MEDIUM,16.0,,,1,True,2024 Japanese Grand Prix
+PER,32.0,0 days 00:01:37.106000,3.0,MEDIUM,17.0,,,1,True,2024 Japanese Grand Prix
+PER,33.0,0 days 00:01:39.409000,3.0,MEDIUM,18.0,0 days 02:25:17.143000,,1,False,2024 Japanese Grand Prix
+PER,34.0,0 days 00:01:54.946000,4.0,HARD,1.0,,0 days 02:25:40.047000,1,False,2024 Japanese Grand Prix
+PER,35.0,0 days 00:01:33.945000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+PER,36.0,0 days 00:01:34.479000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+PER,37.0,0 days 00:01:34.808000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+PER,38.0,0 days 00:01:35.245000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+PER,39.0,0 days 00:01:34.990000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+PER,40.0,0 days 00:01:34.738000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+PER,41.0,0 days 00:01:35.030000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+PER,42.0,0 days 00:01:35.433000,4.0,HARD,9.0,,,12,True,2024 Japanese Grand Prix
+PER,43.0,0 days 00:01:35.099000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+PER,44.0,0 days 00:01:34.701000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+PER,45.0,0 days 00:01:34.996000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+PER,46.0,0 days 00:01:34.750000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+PER,47.0,0 days 00:01:35.056000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+PER,48.0,0 days 00:01:35.383000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+PER,49.0,0 days 00:01:35.035000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+PER,50.0,0 days 00:01:35.244000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+PER,51.0,0 days 00:01:34.890000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+PER,52.0,0 days 00:01:34.929000,4.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+PER,53.0,0 days 00:01:34.728000,4.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+SAI,1.0,0 days 00:02:17.613000,1.0,MEDIUM,1.0,0 days 01:04:56.098000,,125,False,2024 Japanese Grand Prix
+SAI,2.0,0 days 00:28:32.219000,2.0,MEDIUM,1.0,,0 days 01:31:16.209000,1,False,2024 Japanese Grand Prix
+SAI,3.0,0 days 00:02:47.321000,2.0,MEDIUM,2.0,,,1,False,2024 Japanese Grand Prix
+SAI,4.0,0 days 00:01:37.225000,2.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+SAI,5.0,0 days 00:01:37.322000,2.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+SAI,6.0,0 days 00:01:37.721000,2.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+SAI,7.0,0 days 00:01:37.756000,2.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+SAI,8.0,0 days 00:01:37.736000,2.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+SAI,9.0,0 days 00:01:37.980000,2.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+SAI,10.0,0 days 00:01:38.304000,2.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+SAI,11.0,0 days 00:01:38.273000,2.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+SAI,12.0,0 days 00:01:37.847000,2.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+SAI,13.0,0 days 00:01:38.333000,2.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+SAI,14.0,0 days 00:01:38.504000,2.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+SAI,15.0,0 days 00:01:40.439000,2.0,MEDIUM,14.0,0 days 01:55:54.071000,,1,False,2024 Japanese Grand Prix
+SAI,16.0,0 days 00:01:56.159000,3.0,MEDIUM,2.0,,0 days 01:56:17.184000,1,False,2024 Japanese Grand Prix
+SAI,17.0,0 days 00:01:36.469000,3.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+SAI,18.0,0 days 00:01:36.698000,3.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+SAI,19.0,0 days 00:01:37.786000,3.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+SAI,20.0,0 days 00:01:37.314000,3.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+SAI,21.0,0 days 00:01:37.995000,3.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+SAI,22.0,0 days 00:01:36.575000,3.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+SAI,23.0,0 days 00:01:36.779000,3.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+SAI,24.0,0 days 00:01:36.805000,3.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+SAI,25.0,0 days 00:01:36.945000,3.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+SAI,26.0,0 days 00:01:37.137000,3.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+SAI,27.0,0 days 00:01:37.068000,3.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+SAI,28.0,0 days 00:01:36.845000,3.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+SAI,29.0,0 days 00:01:37.176000,3.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+SAI,30.0,0 days 00:01:37.010000,3.0,MEDIUM,16.0,,,1,True,2024 Japanese Grand Prix
+SAI,31.0,0 days 00:01:36.901000,3.0,MEDIUM,17.0,,,1,True,2024 Japanese Grand Prix
+SAI,32.0,0 days 00:01:37.106000,3.0,MEDIUM,18.0,,,1,True,2024 Japanese Grand Prix
+SAI,33.0,0 days 00:01:37.233000,3.0,MEDIUM,19.0,,,1,True,2024 Japanese Grand Prix
+SAI,34.0,0 days 00:01:36.901000,3.0,MEDIUM,20.0,,,1,True,2024 Japanese Grand Prix
+SAI,35.0,0 days 00:01:36.948000,3.0,MEDIUM,21.0,,,1,True,2024 Japanese Grand Prix
+SAI,36.0,0 days 00:01:39.310000,3.0,MEDIUM,22.0,0 days 02:30:13.275000,,1,False,2024 Japanese Grand Prix
+SAI,37.0,0 days 00:01:55.063000,4.0,HARD,1.0,,0 days 02:30:36.682000,1,False,2024 Japanese Grand Prix
+SAI,38.0,0 days 00:01:33.995000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+SAI,39.0,0 days 00:01:34.419000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+SAI,40.0,0 days 00:01:34.396000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+SAI,41.0,0 days 00:01:34.863000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+SAI,42.0,0 days 00:01:35.293000,4.0,HARD,6.0,,,12,True,2024 Japanese Grand Prix
+SAI,43.0,0 days 00:01:34.750000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+SAI,44.0,0 days 00:01:34.336000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+SAI,45.0,0 days 00:01:35.006000,4.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+SAI,46.0,0 days 00:01:33.841000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+SAI,47.0,0 days 00:01:35.063000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+SAI,48.0,0 days 00:01:34.962000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+SAI,49.0,0 days 00:01:34.752000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+SAI,50.0,0 days 00:01:34.636000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+SAI,51.0,0 days 00:01:34.877000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+SAI,52.0,0 days 00:01:35.203000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+SAI,53.0,0 days 00:01:35.224000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+LEC,1.0,0 days 00:02:34.543000,1.0,MEDIUM,1.0,0 days 01:05:12.799000,,125,False,2024 Japanese Grand Prix
+LEC,2.0,0 days 00:28:31.605000,2.0,MEDIUM,1.0,,0 days 01:31:36.027000,1,False,2024 Japanese Grand Prix
+LEC,3.0,0 days 00:02:33.066000,2.0,MEDIUM,2.0,,,1,False,2024 Japanese Grand Prix
+LEC,4.0,0 days 00:01:38.268000,2.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+LEC,5.0,0 days 00:01:37.812000,2.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+LEC,6.0,0 days 00:01:38.021000,2.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+LEC,7.0,0 days 00:01:38.187000,2.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+LEC,8.0,0 days 00:01:37.920000,2.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+LEC,9.0,0 days 00:01:38.213000,2.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+LEC,10.0,0 days 00:01:39.034000,2.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+LEC,11.0,0 days 00:01:39.193000,2.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+LEC,12.0,0 days 00:01:38.883000,2.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+LEC,13.0,0 days 00:01:38.479000,2.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+LEC,14.0,0 days 00:01:38.595000,2.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+LEC,15.0,0 days 00:01:38.172000,2.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+LEC,16.0,0 days 00:01:37.876000,2.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+LEC,17.0,0 days 00:01:37.856000,2.0,MEDIUM,16.0,,,1,True,2024 Japanese Grand Prix
+LEC,18.0,0 days 00:01:37.760000,2.0,MEDIUM,17.0,,,1,True,2024 Japanese Grand Prix
+LEC,19.0,0 days 00:01:37.523000,2.0,MEDIUM,18.0,,,1,True,2024 Japanese Grand Prix
+LEC,20.0,0 days 00:01:37.480000,2.0,MEDIUM,19.0,,,1,True,2024 Japanese Grand Prix
+LEC,21.0,0 days 00:01:38.203000,2.0,MEDIUM,20.0,,,1,True,2024 Japanese Grand Prix
+LEC,22.0,0 days 00:01:37.744000,2.0,MEDIUM,21.0,,,1,True,2024 Japanese Grand Prix
+LEC,23.0,0 days 00:01:37.755000,2.0,MEDIUM,22.0,,,1,True,2024 Japanese Grand Prix
+LEC,24.0,0 days 00:01:38.071000,2.0,MEDIUM,23.0,,,1,True,2024 Japanese Grand Prix
+LEC,25.0,0 days 00:01:37.918000,2.0,MEDIUM,24.0,,,1,True,2024 Japanese Grand Prix
+LEC,26.0,0 days 00:01:43.175000,2.0,MEDIUM,25.0,0 days 02:14:00.746000,,1,False,2024 Japanese Grand Prix
+LEC,27.0,0 days 00:01:55.623000,3.0,HARD,1.0,,0 days 02:14:24.012000,1,False,2024 Japanese Grand Prix
+LEC,28.0,0 days 00:01:36.090000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+LEC,29.0,0 days 00:01:36.357000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+LEC,30.0,0 days 00:01:36.225000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+LEC,31.0,0 days 00:01:36.201000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+LEC,32.0,0 days 00:01:36.144000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+LEC,33.0,0 days 00:01:35.878000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+LEC,34.0,0 days 00:01:36.320000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+LEC,35.0,0 days 00:01:36.056000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+LEC,36.0,0 days 00:01:36.681000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+LEC,37.0,0 days 00:01:36.135000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+LEC,38.0,0 days 00:01:36.029000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+LEC,39.0,0 days 00:01:35.693000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+LEC,40.0,0 days 00:01:36.341000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+LEC,41.0,0 days 00:01:35.451000,3.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+LEC,42.0,0 days 00:01:35.797000,3.0,HARD,16.0,,,12,True,2024 Japanese Grand Prix
+LEC,43.0,0 days 00:01:35.713000,3.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+LEC,44.0,0 days 00:01:35.685000,3.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+LEC,45.0,0 days 00:01:35.739000,3.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+LEC,46.0,0 days 00:01:36.778000,3.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+LEC,47.0,0 days 00:01:35.922000,3.0,HARD,21.0,,,1,True,2024 Japanese Grand Prix
+LEC,48.0,0 days 00:01:35.502000,3.0,HARD,22.0,,,1,True,2024 Japanese Grand Prix
+LEC,49.0,0 days 00:01:35.543000,3.0,HARD,23.0,,,1,True,2024 Japanese Grand Prix
+LEC,50.0,0 days 00:01:35.274000,3.0,HARD,24.0,,,1,True,2024 Japanese Grand Prix
+LEC,51.0,0 days 00:01:35.199000,3.0,HARD,25.0,,,1,True,2024 Japanese Grand Prix
+LEC,52.0,0 days 00:01:35.316000,3.0,HARD,26.0,,,1,True,2024 Japanese Grand Prix
+LEC,53.0,0 days 00:01:35.044000,3.0,HARD,27.0,,,1,True,2024 Japanese Grand Prix
+NOR,1.0,0 days 00:02:14.751000,1.0,MEDIUM,1.0,0 days 01:04:53.865000,,125,False,2024 Japanese Grand Prix
+NOR,2.0,0 days 00:28:30.610000,2.0,MEDIUM,2.0,,0 days 01:31:13.972000,1,False,2024 Japanese Grand Prix
+NOR,3.0,0 days 00:02:51.325000,2.0,MEDIUM,3.0,,,1,False,2024 Japanese Grand Prix
+NOR,4.0,0 days 00:01:36.853000,2.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+NOR,5.0,0 days 00:01:36.860000,2.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+NOR,6.0,0 days 00:01:37.900000,2.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+NOR,7.0,0 days 00:01:37.742000,2.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+NOR,8.0,0 days 00:01:37.824000,2.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+NOR,9.0,0 days 00:01:37.963000,2.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+NOR,10.0,0 days 00:01:38.158000,2.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+NOR,11.0,0 days 00:01:40.760000,2.0,MEDIUM,11.0,0 days 01:49:20.193000,,1,False,2024 Japanese Grand Prix
+NOR,12.0,0 days 00:01:55.643000,3.0,HARD,1.0,,0 days 01:49:43.115000,1,False,2024 Japanese Grand Prix
+NOR,13.0,0 days 00:01:35.761000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+NOR,14.0,0 days 00:01:36.777000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+NOR,15.0,0 days 00:01:36.788000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+NOR,16.0,0 days 00:01:38.241000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+NOR,17.0,0 days 00:01:37.807000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+NOR,18.0,0 days 00:01:36.487000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+NOR,19.0,0 days 00:01:36.783000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+NOR,20.0,0 days 00:01:36.847000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+NOR,21.0,0 days 00:01:36.996000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+NOR,22.0,0 days 00:01:38.888000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+NOR,23.0,0 days 00:01:38.213000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+NOR,24.0,0 days 00:01:37.722000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+NOR,25.0,0 days 00:01:37.558000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+NOR,26.0,0 days 00:01:40.917000,3.0,HARD,15.0,0 days 02:14:01.517000,,1,False,2024 Japanese Grand Prix
+NOR,27.0,0 days 00:01:56.621000,4.0,HARD,1.0,,0 days 02:14:24.855000,1,False,2024 Japanese Grand Prix
+NOR,28.0,0 days 00:01:35.721000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+NOR,29.0,0 days 00:01:36.258000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+NOR,30.0,0 days 00:01:36.243000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+NOR,31.0,0 days 00:01:36.225000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+NOR,32.0,0 days 00:01:36.375000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+NOR,33.0,0 days 00:01:36.340000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+NOR,34.0,0 days 00:01:36.262000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+NOR,35.0,0 days 00:01:36.614000,4.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+NOR,36.0,0 days 00:01:35.896000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+NOR,37.0,0 days 00:01:36.412000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+NOR,38.0,0 days 00:01:35.883000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+NOR,39.0,0 days 00:01:35.706000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+NOR,40.0,0 days 00:01:36.249000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+NOR,41.0,0 days 00:01:35.229000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+NOR,42.0,0 days 00:01:36.217000,4.0,HARD,16.0,,,12,True,2024 Japanese Grand Prix
+NOR,43.0,0 days 00:01:35.920000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+NOR,44.0,0 days 00:01:36.391000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+NOR,45.0,0 days 00:01:36.224000,4.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+NOR,46.0,0 days 00:01:35.635000,4.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+NOR,47.0,0 days 00:01:35.633000,4.0,HARD,21.0,,,1,True,2024 Japanese Grand Prix
+NOR,48.0,0 days 00:01:35.677000,4.0,HARD,22.0,,,1,True,2024 Japanese Grand Prix
+NOR,49.0,0 days 00:01:35.354000,4.0,HARD,23.0,,,1,True,2024 Japanese Grand Prix
+NOR,50.0,0 days 00:01:35.268000,4.0,HARD,24.0,,,1,True,2024 Japanese Grand Prix
+NOR,51.0,0 days 00:01:35.186000,4.0,HARD,25.0,,,1,True,2024 Japanese Grand Prix
+NOR,52.0,0 days 00:01:35.832000,4.0,HARD,26.0,,,1,True,2024 Japanese Grand Prix
+NOR,53.0,0 days 00:01:35.721000,4.0,HARD,27.0,,,1,True,2024 Japanese Grand Prix
+ALO,1.0,0 days 00:02:20.526000,1.0,SOFT,1.0,0 days 01:04:59.334000,,125,False,2024 Japanese Grand Prix
+ALO,2.0,0 days 00:28:34.647000,2.0,SOFT,2.0,,0 days 01:31:20.261000,1,False,2024 Japanese Grand Prix
+ALO,3.0,0 days 00:02:42.586000,2.0,SOFT,3.0,,,1,False,2024 Japanese Grand Prix
+ALO,4.0,0 days 00:01:37.453000,2.0,SOFT,4.0,,,1,True,2024 Japanese Grand Prix
+ALO,5.0,0 days 00:01:37.532000,2.0,SOFT,5.0,,,1,True,2024 Japanese Grand Prix
+ALO,6.0,0 days 00:01:37.861000,2.0,SOFT,6.0,,,1,True,2024 Japanese Grand Prix
+ALO,7.0,0 days 00:01:38.203000,2.0,SOFT,7.0,,,1,True,2024 Japanese Grand Prix
+ALO,8.0,0 days 00:01:38.461000,2.0,SOFT,8.0,,,1,True,2024 Japanese Grand Prix
+ALO,9.0,0 days 00:01:38.884000,2.0,SOFT,9.0,,,1,True,2024 Japanese Grand Prix
+ALO,10.0,0 days 00:01:38.781000,2.0,SOFT,10.0,,,1,True,2024 Japanese Grand Prix
+ALO,11.0,0 days 00:01:38.943000,2.0,SOFT,11.0,,,1,True,2024 Japanese Grand Prix
+ALO,12.0,0 days 00:01:38.744000,2.0,SOFT,12.0,,,1,True,2024 Japanese Grand Prix
+ALO,13.0,0 days 00:01:40.816000,2.0,SOFT,13.0,0 days 01:52:42.913000,,1,False,2024 Japanese Grand Prix
+ALO,14.0,0 days 00:01:56.544000,3.0,MEDIUM,1.0,,0 days 01:53:05.914000,1,False,2024 Japanese Grand Prix
+ALO,15.0,0 days 00:01:37.453000,3.0,MEDIUM,2.0,,,1,True,2024 Japanese Grand Prix
+ALO,16.0,0 days 00:01:37.021000,3.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+ALO,17.0,0 days 00:01:36.999000,3.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+ALO,18.0,0 days 00:01:37.031000,3.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+ALO,19.0,0 days 00:01:36.821000,3.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+ALO,20.0,0 days 00:01:37.615000,3.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+ALO,21.0,0 days 00:01:37.565000,3.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+ALO,22.0,0 days 00:01:37.721000,3.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+ALO,23.0,0 days 00:01:37.640000,3.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+ALO,24.0,0 days 00:01:37.435000,3.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+ALO,25.0,0 days 00:01:37.423000,3.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+ALO,26.0,0 days 00:01:37.289000,3.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+ALO,27.0,0 days 00:01:37.359000,3.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+ALO,28.0,0 days 00:01:37.341000,3.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+ALO,29.0,0 days 00:01:37.782000,3.0,MEDIUM,16.0,,,1,True,2024 Japanese Grand Prix
+ALO,30.0,0 days 00:01:37.643000,3.0,MEDIUM,17.0,,,1,True,2024 Japanese Grand Prix
+ALO,31.0,0 days 00:01:37.451000,3.0,MEDIUM,18.0,,,1,True,2024 Japanese Grand Prix
+ALO,32.0,0 days 00:01:37.635000,3.0,MEDIUM,19.0,,,1,True,2024 Japanese Grand Prix
+ALO,33.0,0 days 00:01:39.794000,3.0,MEDIUM,20.0,0 days 02:25:32.392000,,1,False,2024 Japanese Grand Prix
+ALO,34.0,0 days 00:01:55.043000,4.0,HARD,1.0,,0 days 02:25:55.488000,1,False,2024 Japanese Grand Prix
+ALO,35.0,0 days 00:01:35.771000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+ALO,36.0,0 days 00:01:35.353000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+ALO,37.0,0 days 00:01:35.381000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+ALO,38.0,0 days 00:01:35.487000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+ALO,39.0,0 days 00:01:35.970000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+ALO,40.0,0 days 00:01:35.808000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+ALO,41.0,0 days 00:01:35.574000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+ALO,42.0,0 days 00:01:37.292000,4.0,HARD,9.0,,,12,True,2024 Japanese Grand Prix
+ALO,43.0,0 days 00:01:36.092000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+ALO,44.0,0 days 00:01:35.615000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+ALO,45.0,0 days 00:01:35.636000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+ALO,46.0,0 days 00:01:35.827000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+ALO,47.0,0 days 00:01:35.862000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+ALO,48.0,0 days 00:01:35.861000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+ALO,49.0,0 days 00:01:35.831000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+ALO,50.0,0 days 00:01:36.008000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+ALO,51.0,0 days 00:01:36.069000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+ALO,52.0,0 days 00:01:35.633000,4.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+ALO,53.0,0 days 00:01:34.726000,4.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+RUS,1.0,0 days 00:02:39.587000,1.0,MEDIUM,1.0,0 days 01:05:17.166000,,125,False,2024 Japanese Grand Prix
+RUS,2.0,0 days 00:28:28.819000,2.0,HARD,1.0,,0 days 01:31:38.368000,1,False,2024 Japanese Grand Prix
+RUS,3.0,0 days 00:02:32.774000,2.0,HARD,2.0,,,1,False,2024 Japanese Grand Prix
+RUS,4.0,0 days 00:01:38.976000,2.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+RUS,5.0,0 days 00:01:37.737000,2.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+RUS,6.0,0 days 00:01:38.392000,2.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+RUS,7.0,0 days 00:01:38.070000,2.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+RUS,8.0,0 days 00:01:38.192000,2.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+RUS,9.0,0 days 00:01:38.253000,2.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+RUS,10.0,0 days 00:01:38.368000,2.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+RUS,11.0,0 days 00:01:38.949000,2.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+RUS,12.0,0 days 00:01:39.212000,2.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+RUS,13.0,0 days 00:01:38.989000,2.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+RUS,14.0,0 days 00:01:38.428000,2.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+RUS,15.0,0 days 00:01:38.565000,2.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+RUS,16.0,0 days 00:01:38.658000,2.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+RUS,17.0,0 days 00:01:39.417000,2.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+RUS,18.0,0 days 00:01:40.317000,2.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+RUS,19.0,0 days 00:01:38.392000,2.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+RUS,20.0,0 days 00:01:38.463000,2.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+RUS,21.0,0 days 00:01:39.492000,2.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+RUS,22.0,0 days 00:01:40.895000,2.0,HARD,21.0,0 days 02:07:38.477000,,1,False,2024 Japanese Grand Prix
+RUS,23.0,0 days 00:01:55.552000,3.0,HARD,1.0,,0 days 02:08:01.873000,1,False,2024 Japanese Grand Prix
+RUS,24.0,0 days 00:01:35.149000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+RUS,25.0,0 days 00:01:35.673000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+RUS,26.0,0 days 00:01:35.775000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+RUS,27.0,0 days 00:01:37.280000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+RUS,28.0,0 days 00:01:37.564000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+RUS,29.0,0 days 00:01:36.699000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+RUS,30.0,0 days 00:01:36.493000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+RUS,31.0,0 days 00:01:36.776000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+RUS,32.0,0 days 00:01:36.744000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+RUS,33.0,0 days 00:01:36.383000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+RUS,34.0,0 days 00:01:36.704000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+RUS,35.0,0 days 00:01:36.470000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+RUS,36.0,0 days 00:01:36.468000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+RUS,37.0,0 days 00:01:38.830000,3.0,HARD,15.0,0 days 02:32:06.931000,,1,False,2024 Japanese Grand Prix
+RUS,38.0,0 days 00:01:53.925000,4.0,MEDIUM,2.0,,0 days 02:32:29.899000,1,False,2024 Japanese Grand Prix
+RUS,39.0,0 days 00:01:34.404000,4.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+RUS,40.0,0 days 00:01:34.537000,4.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+RUS,41.0,0 days 00:01:34.541000,4.0,MEDIUM,5.0,,,12,True,2024 Japanese Grand Prix
+RUS,42.0,0 days 00:01:35.299000,4.0,MEDIUM,6.0,,,21,True,2024 Japanese Grand Prix
+RUS,43.0,0 days 00:01:35.141000,4.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+RUS,44.0,0 days 00:01:34.834000,4.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+RUS,45.0,0 days 00:01:34.913000,4.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+RUS,46.0,0 days 00:01:35.115000,4.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+RUS,47.0,0 days 00:01:35.317000,4.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+RUS,48.0,0 days 00:01:35.423000,4.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+RUS,49.0,0 days 00:01:36.024000,4.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+RUS,50.0,0 days 00:01:36.465000,4.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+RUS,51.0,0 days 00:01:35.429000,4.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+RUS,52.0,0 days 00:01:35.743000,4.0,MEDIUM,16.0,,,1,True,2024 Japanese Grand Prix
+RUS,53.0,0 days 00:01:34.902000,4.0,MEDIUM,17.0,,,1,True,2024 Japanese Grand Prix
+PIA,1.0,0 days 00:02:24.356000,1.0,MEDIUM,1.0,0 days 01:05:02.858000,,125,False,2024 Japanese Grand Prix
+PIA,2.0,0 days 00:28:34.222000,2.0,MEDIUM,2.0,,0 days 01:31:23.095000,1,False,2024 Japanese Grand Prix
+PIA,3.0,0 days 00:02:40.061000,2.0,MEDIUM,3.0,,,1,False,2024 Japanese Grand Prix
+PIA,4.0,0 days 00:01:37.734000,2.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+PIA,5.0,0 days 00:01:37.631000,2.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+PIA,6.0,0 days 00:01:38.141000,2.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+PIA,7.0,0 days 00:01:38.191000,2.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+PIA,8.0,0 days 00:01:38.222000,2.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+PIA,9.0,0 days 00:01:38.500000,2.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+PIA,10.0,0 days 00:01:39.011000,2.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+PIA,11.0,0 days 00:01:39.245000,2.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+PIA,12.0,0 days 00:01:41.083000,2.0,MEDIUM,12.0,0 days 01:51:05.755000,,1,False,2024 Japanese Grand Prix
+PIA,13.0,0 days 00:01:58.558000,3.0,HARD,1.0,,0 days 01:51:29.200000,1,False,2024 Japanese Grand Prix
+PIA,14.0,0 days 00:01:37.675000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+PIA,15.0,0 days 00:01:37.377000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+PIA,16.0,0 days 00:01:37.058000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+PIA,17.0,0 days 00:01:36.747000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+PIA,18.0,0 days 00:01:36.822000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+PIA,19.0,0 days 00:01:36.782000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+PIA,20.0,0 days 00:01:36.984000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+PIA,21.0,0 days 00:01:37.416000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+PIA,22.0,0 days 00:01:38.625000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+PIA,23.0,0 days 00:01:38.919000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+PIA,24.0,0 days 00:01:37.175000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+PIA,25.0,0 days 00:01:37.776000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+PIA,26.0,0 days 00:01:37.364000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+PIA,27.0,0 days 00:01:37.389000,3.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+PIA,28.0,0 days 00:01:37.438000,3.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+PIA,29.0,0 days 00:01:37.771000,3.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+PIA,30.0,0 days 00:01:37.946000,3.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+PIA,31.0,0 days 00:01:37.845000,3.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+PIA,32.0,0 days 00:01:39.482000,3.0,HARD,20.0,0 days 02:23:59.153000,,1,False,2024 Japanese Grand Prix
+PIA,33.0,0 days 00:01:55.493000,4.0,HARD,1.0,,0 days 02:24:21.799000,1,False,2024 Japanese Grand Prix
+PIA,34.0,0 days 00:01:35.255000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+PIA,35.0,0 days 00:01:34.802000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+PIA,36.0,0 days 00:01:35.128000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+PIA,37.0,0 days 00:01:35.400000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+PIA,38.0,0 days 00:01:35.267000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+PIA,39.0,0 days 00:01:36.036000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+PIA,40.0,0 days 00:01:35.888000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+PIA,41.0,0 days 00:01:35.545000,4.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+PIA,42.0,0 days 00:01:37.548000,4.0,HARD,10.0,,,12,True,2024 Japanese Grand Prix
+PIA,43.0,0 days 00:01:35.841000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+PIA,44.0,0 days 00:01:35.539000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+PIA,45.0,0 days 00:01:35.648000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+PIA,46.0,0 days 00:01:35.755000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+PIA,47.0,0 days 00:01:35.891000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+PIA,48.0,0 days 00:01:35.898000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+PIA,49.0,0 days 00:01:36.179000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+PIA,50.0,0 days 00:01:36.228000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+PIA,51.0,0 days 00:01:35.429000,4.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+PIA,52.0,0 days 00:01:36.164000,4.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+PIA,53.0,0 days 00:01:36.611000,4.0,HARD,21.0,,,1,True,2024 Japanese Grand Prix
+HAM,1.0,0 days 00:02:32.716000,1.0,MEDIUM,1.0,0 days 01:05:11.331000,,125,False,2024 Japanese Grand Prix
+HAM,2.0,0 days 00:28:29.973000,2.0,HARD,1.0,,0 days 01:31:32.133000,1,False,2024 Japanese Grand Prix
+HAM,3.0,0 days 00:02:37.153000,2.0,HARD,2.0,,,1,False,2024 Japanese Grand Prix
+HAM,4.0,0 days 00:01:38.303000,2.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+HAM,5.0,0 days 00:01:38.139000,2.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+HAM,6.0,0 days 00:01:38.190000,2.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+HAM,7.0,0 days 00:01:38.374000,2.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+HAM,8.0,0 days 00:01:38.096000,2.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+HAM,9.0,0 days 00:01:38.533000,2.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+HAM,10.0,0 days 00:01:38.703000,2.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+HAM,11.0,0 days 00:01:39.292000,2.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+HAM,12.0,0 days 00:01:39.202000,2.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+HAM,13.0,0 days 00:01:40.240000,2.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+HAM,14.0,0 days 00:01:39.053000,2.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+HAM,15.0,0 days 00:01:38.915000,2.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+HAM,16.0,0 days 00:01:38.693000,2.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+HAM,17.0,0 days 00:01:40.530000,2.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+HAM,18.0,0 days 00:01:39.304000,2.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+HAM,19.0,0 days 00:01:39.352000,2.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+HAM,20.0,0 days 00:01:38.619000,2.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+HAM,21.0,0 days 00:01:38.642000,2.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+HAM,22.0,0 days 00:01:39.823000,2.0,HARD,21.0,,,1,True,2024 Japanese Grand Prix
+HAM,23.0,0 days 00:01:41.466000,2.0,HARD,22.0,0 days 02:09:20.721000,,1,False,2024 Japanese Grand Prix
+HAM,24.0,0 days 00:01:55.127000,3.0,HARD,1.0,,0 days 02:09:44.066000,1,False,2024 Japanese Grand Prix
+HAM,25.0,0 days 00:01:35.432000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+HAM,26.0,0 days 00:01:35.447000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+HAM,27.0,0 days 00:01:36.135000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+HAM,28.0,0 days 00:01:36.295000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+HAM,29.0,0 days 00:01:36.746000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+HAM,30.0,0 days 00:01:36.399000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+HAM,31.0,0 days 00:01:36.586000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+HAM,32.0,0 days 00:01:36.601000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+HAM,33.0,0 days 00:01:36.444000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+HAM,34.0,0 days 00:01:36.707000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+HAM,35.0,0 days 00:01:36.514000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+HAM,36.0,0 days 00:01:36.191000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+HAM,37.0,0 days 00:01:36.622000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+HAM,38.0,0 days 00:01:37.458000,3.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+HAM,39.0,0 days 00:01:39.030000,3.0,HARD,16.0,0 days 02:35:24.495000,,1,False,2024 Japanese Grand Prix
+HAM,40.0,0 days 00:01:54.409000,4.0,MEDIUM,2.0,,0 days 02:35:48.309000,1,False,2024 Japanese Grand Prix
+HAM,41.0,0 days 00:01:33.952000,4.0,MEDIUM,3.0,,,12,True,2024 Japanese Grand Prix
+HAM,42.0,0 days 00:01:34.238000,4.0,MEDIUM,4.0,,,21,True,2024 Japanese Grand Prix
+HAM,43.0,0 days 00:01:34.082000,4.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+HAM,44.0,0 days 00:01:34.337000,4.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+HAM,45.0,0 days 00:01:34.791000,4.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+HAM,46.0,0 days 00:01:34.798000,4.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+HAM,47.0,0 days 00:01:34.679000,4.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+HAM,48.0,0 days 00:01:34.900000,4.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+HAM,49.0,0 days 00:01:35.047000,4.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+HAM,50.0,0 days 00:01:35.430000,4.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+HAM,51.0,0 days 00:01:35.476000,4.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+HAM,52.0,0 days 00:01:35.235000,4.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+HAM,53.0,0 days 00:01:35.773000,4.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+TSU,1.0,0 days 00:02:47.566000,1.0,MEDIUM,1.0,0 days 01:05:24.893000,,125,False,2024 Japanese Grand Prix
+TSU,2.0,0 days 00:28:29.992000,2.0,SOFT,4.0,,0 days 01:31:48.957000,1,False,2024 Japanese Grand Prix
+TSU,3.0,0 days 00:02:23.191000,2.0,SOFT,5.0,,,1,False,2024 Japanese Grand Prix
+TSU,4.0,0 days 00:01:39.108000,2.0,SOFT,6.0,,,1,True,2024 Japanese Grand Prix
+TSU,5.0,0 days 00:01:39.508000,2.0,SOFT,7.0,,,1,True,2024 Japanese Grand Prix
+TSU,6.0,0 days 00:01:38.887000,2.0,SOFT,8.0,,,1,True,2024 Japanese Grand Prix
+TSU,7.0,0 days 00:01:40.998000,2.0,SOFT,9.0,0 days 01:42:58.831000,,1,False,2024 Japanese Grand Prix
+TSU,8.0,0 days 00:01:58.044000,3.0,HARD,1.0,,0 days 01:43:21.965000,1,False,2024 Japanese Grand Prix
+TSU,9.0,0 days 00:01:37.170000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+TSU,10.0,0 days 00:01:37.496000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+TSU,11.0,0 days 00:01:37.895000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+TSU,12.0,0 days 00:01:40.057000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+TSU,13.0,0 days 00:01:38.980000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+TSU,14.0,0 days 00:01:38.510000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+TSU,15.0,0 days 00:01:39.925000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+TSU,16.0,0 days 00:01:40.096000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+TSU,17.0,0 days 00:01:37.944000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+TSU,18.0,0 days 00:01:39.270000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+TSU,19.0,0 days 00:01:39.658000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+TSU,20.0,0 days 00:01:39.100000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+TSU,21.0,0 days 00:01:39.562000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+TSU,22.0,0 days 00:01:41.916000,3.0,HARD,15.0,0 days 02:08:04.320000,,1,False,2024 Japanese Grand Prix
+TSU,23.0,0 days 00:01:57.251000,4.0,HARD,1.0,,0 days 02:08:27.738000,1,False,2024 Japanese Grand Prix
+TSU,24.0,0 days 00:01:36.637000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+TSU,25.0,0 days 00:01:37.073000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+TSU,26.0,0 days 00:01:37.037000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+TSU,27.0,0 days 00:01:37.184000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+TSU,28.0,0 days 00:01:37.227000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+TSU,29.0,0 days 00:01:37.319000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+TSU,30.0,0 days 00:01:37.617000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+TSU,31.0,0 days 00:01:37.676000,4.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+TSU,32.0,0 days 00:01:38.624000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+TSU,33.0,0 days 00:01:38.692000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+TSU,34.0,0 days 00:01:37.793000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+TSU,35.0,0 days 00:01:37.626000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+TSU,36.0,0 days 00:01:37.103000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+TSU,37.0,0 days 00:01:37.419000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+TSU,38.0,0 days 00:01:37.442000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+TSU,39.0,0 days 00:01:37.595000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+TSU,40.0,0 days 00:01:37.441000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+TSU,41.0,0 days 00:01:37.297000,4.0,HARD,19.0,,,12,True,2024 Japanese Grand Prix
+TSU,42.0,0 days 00:01:37.493000,4.0,HARD,20.0,,,21,True,2024 Japanese Grand Prix
+TSU,43.0,0 days 00:01:37.498000,4.0,HARD,21.0,,,1,True,2024 Japanese Grand Prix
+TSU,44.0,0 days 00:01:37.329000,4.0,HARD,22.0,,,1,True,2024 Japanese Grand Prix
+TSU,45.0,0 days 00:01:37.250000,4.0,HARD,23.0,,,1,True,2024 Japanese Grand Prix
+TSU,46.0,0 days 00:01:37.046000,4.0,HARD,24.0,,,1,True,2024 Japanese Grand Prix
+TSU,47.0,0 days 00:01:37.106000,4.0,HARD,25.0,,,1,True,2024 Japanese Grand Prix
+TSU,48.0,0 days 00:01:37.038000,4.0,HARD,26.0,,,1,True,2024 Japanese Grand Prix
+TSU,49.0,0 days 00:01:36.557000,4.0,HARD,27.0,,,1,True,2024 Japanese Grand Prix
+TSU,50.0,0 days 00:01:36.388000,4.0,HARD,28.0,,,1,True,2024 Japanese Grand Prix
+TSU,51.0,0 days 00:01:36.342000,4.0,HARD,29.0,,,1,True,2024 Japanese Grand Prix
+TSU,52.0,0 days 00:01:38.195000,4.0,HARD,30.0,,,1,True,2024 Japanese Grand Prix
+HUL,1.0,0 days 00:02:42.853000,1.0,SOFT,1.0,0 days 01:05:20.087000,,125,False,2024 Japanese Grand Prix
+HUL,2.0,0 days 00:28:28.601000,2.0,SOFT,2.0,,0 days 01:31:40.905000,1,False,2024 Japanese Grand Prix
+HUL,3.0,0 days 00:02:33.011000,2.0,SOFT,3.0,,,1,False,2024 Japanese Grand Prix
+HUL,4.0,0 days 00:01:40.374000,2.0,SOFT,4.0,,,1,True,2024 Japanese Grand Prix
+HUL,5.0,0 days 00:01:41.491000,2.0,SOFT,5.0,0 days 01:39:45.715000,,1,False,2024 Japanese Grand Prix
+HUL,6.0,0 days 00:01:57.275000,3.0,HARD,1.0,,0 days 01:40:09.398000,1,False,2024 Japanese Grand Prix
+HUL,7.0,0 days 00:01:36.751000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+HUL,8.0,0 days 00:01:37.616000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+HUL,9.0,0 days 00:01:37.898000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+HUL,10.0,0 days 00:01:38.340000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+HUL,11.0,0 days 00:01:38.352000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+HUL,12.0,0 days 00:01:38.847000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+HUL,13.0,0 days 00:01:40.302000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+HUL,14.0,0 days 00:01:38.617000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+HUL,15.0,0 days 00:01:39.624000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+HUL,16.0,0 days 00:01:39.355000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+HUL,17.0,0 days 00:01:39.312000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+HUL,18.0,0 days 00:01:38.476000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+HUL,19.0,0 days 00:01:38.894000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+HUL,20.0,0 days 00:01:39.343000,3.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+HUL,21.0,0 days 00:01:39.780000,3.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+HUL,22.0,0 days 00:01:39.694000,3.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+HUL,23.0,0 days 00:01:38.965000,3.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+HUL,24.0,0 days 00:01:39.261000,3.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+HUL,25.0,0 days 00:01:38.781000,3.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+HUL,26.0,0 days 00:01:39.042000,3.0,HARD,21.0,,,1,True,2024 Japanese Grand Prix
+HUL,27.0,0 days 00:01:39.256000,3.0,HARD,22.0,,,1,True,2024 Japanese Grand Prix
+HUL,28.0,0 days 00:01:39.170000,3.0,HARD,23.0,,,1,True,2024 Japanese Grand Prix
+HUL,29.0,0 days 00:01:39.951000,3.0,HARD,24.0,,,1,True,2024 Japanese Grand Prix
+HUL,30.0,0 days 00:01:39.183000,3.0,HARD,25.0,,,1,True,2024 Japanese Grand Prix
+HUL,31.0,0 days 00:01:39.465000,3.0,HARD,26.0,,,1,True,2024 Japanese Grand Prix
+HUL,32.0,0 days 00:01:40.248000,3.0,HARD,27.0,,,1,True,2024 Japanese Grand Prix
+HUL,33.0,0 days 00:01:43.896000,3.0,HARD,28.0,0 days 02:26:21.349000,,1,False,2024 Japanese Grand Prix
+HUL,34.0,0 days 00:01:57.385000,4.0,HARD,1.0,,0 days 02:26:45.476000,1,False,2024 Japanese Grand Prix
+HUL,35.0,0 days 00:01:35.937000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+HUL,36.0,0 days 00:01:35.858000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+HUL,37.0,0 days 00:01:35.933000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+HUL,38.0,0 days 00:01:36.130000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+HUL,39.0,0 days 00:01:35.853000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+HUL,40.0,0 days 00:01:35.705000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+HUL,41.0,0 days 00:01:35.947000,4.0,HARD,8.0,,,12,True,2024 Japanese Grand Prix
+HUL,42.0,0 days 00:01:36.374000,4.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+HUL,43.0,0 days 00:01:36.151000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+HUL,44.0,0 days 00:01:36.769000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+HUL,45.0,0 days 00:01:36.808000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+HUL,46.0,0 days 00:01:38.169000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+HUL,47.0,0 days 00:01:36.827000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+HUL,48.0,0 days 00:01:35.733000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+HUL,49.0,0 days 00:01:36.235000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+HUL,50.0,0 days 00:01:35.718000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+HUL,51.0,0 days 00:01:35.853000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+HUL,52.0,0 days 00:01:35.325000,4.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+STR,1.0,0 days 00:02:59.595000,1.0,SOFT,1.0,0 days 01:05:34.947000,,125,False,2024 Japanese Grand Prix
+STR,2.0,0 days 00:28:28.558000,2.0,SOFT,1.0,,0 days 01:32:00.427000,1,False,2024 Japanese Grand Prix
+STR,3.0,0 days 00:02:14.682000,2.0,SOFT,2.0,,,1,False,2024 Japanese Grand Prix
+STR,4.0,0 days 00:01:39.528000,2.0,SOFT,3.0,,,1,True,2024 Japanese Grand Prix
+STR,5.0,0 days 00:01:39.552000,2.0,SOFT,4.0,,,1,True,2024 Japanese Grand Prix
+STR,6.0,0 days 00:01:38.746000,2.0,SOFT,5.0,,,1,True,2024 Japanese Grand Prix
+STR,7.0,0 days 00:01:38.624000,2.0,SOFT,6.0,,,1,True,2024 Japanese Grand Prix
+STR,8.0,0 days 00:01:38.610000,2.0,SOFT,7.0,,,1,True,2024 Japanese Grand Prix
+STR,9.0,0 days 00:01:38.881000,2.0,SOFT,8.0,,,1,True,2024 Japanese Grand Prix
+STR,10.0,0 days 00:01:39.052000,2.0,SOFT,9.0,,,1,True,2024 Japanese Grand Prix
+STR,11.0,0 days 00:01:39.103000,2.0,SOFT,10.0,,,1,True,2024 Japanese Grand Prix
+STR,12.0,0 days 00:01:41.638000,2.0,SOFT,11.0,0 days 01:51:16.070000,,1,False,2024 Japanese Grand Prix
+STR,13.0,0 days 00:01:56.221000,3.0,MEDIUM,1.0,,0 days 01:51:39.372000,1,False,2024 Japanese Grand Prix
+STR,14.0,0 days 00:01:37.935000,3.0,MEDIUM,2.0,,,1,True,2024 Japanese Grand Prix
+STR,15.0,0 days 00:01:38.125000,3.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+STR,16.0,0 days 00:01:39.274000,3.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+STR,17.0,0 days 00:01:38.057000,3.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+STR,18.0,0 days 00:01:38.843000,3.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+STR,19.0,0 days 00:01:39.757000,3.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+STR,20.0,0 days 00:01:39.248000,3.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+STR,21.0,0 days 00:01:39.552000,3.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+STR,22.0,0 days 00:01:42.328000,3.0,MEDIUM,10.0,0 days 02:08:05.374000,,1,False,2024 Japanese Grand Prix
+STR,23.0,0 days 00:01:56.743000,4.0,HARD,1.0,,0 days 02:08:28.632000,1,False,2024 Japanese Grand Prix
+STR,24.0,0 days 00:01:36.761000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+STR,25.0,0 days 00:01:36.995000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+STR,26.0,0 days 00:01:37.307000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+STR,27.0,0 days 00:01:37.244000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+STR,28.0,0 days 00:01:37.088000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+STR,29.0,0 days 00:01:37.633000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+STR,30.0,0 days 00:01:37.361000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+STR,31.0,0 days 00:01:37.729000,4.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+STR,32.0,0 days 00:01:38.202000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+STR,33.0,0 days 00:01:39.609000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+STR,34.0,0 days 00:01:39.550000,4.0,HARD,12.0,0 days 02:27:57.530000,,1,False,2024 Japanese Grand Prix
+STR,35.0,0 days 00:01:53.728000,5.0,SOFT,1.0,,0 days 02:28:20.378000,1,False,2024 Japanese Grand Prix
+STR,36.0,0 days 00:01:35.973000,5.0,SOFT,2.0,,,1,True,2024 Japanese Grand Prix
+STR,37.0,0 days 00:01:36.284000,5.0,SOFT,3.0,,,1,True,2024 Japanese Grand Prix
+STR,38.0,0 days 00:01:36.356000,5.0,SOFT,4.0,,,1,True,2024 Japanese Grand Prix
+STR,39.0,0 days 00:01:36.614000,5.0,SOFT,5.0,,,1,True,2024 Japanese Grand Prix
+STR,40.0,0 days 00:01:35.844000,5.0,SOFT,6.0,,,1,True,2024 Japanese Grand Prix
+STR,41.0,0 days 00:01:35.798000,5.0,SOFT,7.0,,,12,True,2024 Japanese Grand Prix
+STR,42.0,0 days 00:01:36.556000,5.0,SOFT,8.0,,,1,True,2024 Japanese Grand Prix
+STR,43.0,0 days 00:01:36.503000,5.0,SOFT,9.0,,,1,True,2024 Japanese Grand Prix
+STR,44.0,0 days 00:01:36.485000,5.0,SOFT,10.0,,,1,True,2024 Japanese Grand Prix
+STR,45.0,0 days 00:01:36.806000,5.0,SOFT,11.0,,,1,True,2024 Japanese Grand Prix
+STR,46.0,0 days 00:01:36.350000,5.0,SOFT,12.0,,,1,True,2024 Japanese Grand Prix
+STR,47.0,0 days 00:01:36.704000,5.0,SOFT,13.0,,,1,True,2024 Japanese Grand Prix
+STR,48.0,0 days 00:01:38.033000,5.0,SOFT,14.0,,,1,True,2024 Japanese Grand Prix
+STR,49.0,0 days 00:01:36.381000,5.0,SOFT,15.0,,,1,True,2024 Japanese Grand Prix
+STR,50.0,0 days 00:01:36.165000,5.0,SOFT,16.0,,,1,True,2024 Japanese Grand Prix
+STR,51.0,0 days 00:01:36.270000,5.0,SOFT,17.0,,,1,True,2024 Japanese Grand Prix
+STR,52.0,0 days 00:01:39.818000,5.0,SOFT,18.0,,,1,True,2024 Japanese Grand Prix
+MAG,1.0,0 days 00:03:05.172000,1.0,MEDIUM,1.0,0 days 01:05:39.276000,,125,False,2024 Japanese Grand Prix
+MAG,2.0,0 days 00:28:25.561000,2.0,MEDIUM,1.0,,0 days 01:32:03.600000,1,False,2024 Japanese Grand Prix
+MAG,3.0,0 days 00:02:12.996000,2.0,MEDIUM,2.0,,,1,True,2024 Japanese Grand Prix
+MAG,4.0,0 days 00:01:40.103000,2.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+MAG,5.0,0 days 00:01:39.392000,2.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+MAG,6.0,0 days 00:01:40.026000,2.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+MAG,7.0,0 days 00:01:40.357000,2.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+MAG,8.0,0 days 00:01:39.601000,2.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+MAG,9.0,0 days 00:01:40.251000,2.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+MAG,10.0,0 days 00:01:40.177000,2.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+MAG,11.0,0 days 00:01:39.900000,2.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+MAG,12.0,0 days 00:01:40.260000,2.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+MAG,13.0,0 days 00:01:39.267000,2.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+MAG,14.0,0 days 00:01:40.786000,2.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+MAG,15.0,0 days 00:01:39.373000,2.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+MAG,16.0,0 days 00:01:39.814000,2.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+MAG,17.0,0 days 00:01:39.728000,2.0,MEDIUM,16.0,,,1,True,2024 Japanese Grand Prix
+MAG,18.0,0 days 00:01:39.665000,2.0,MEDIUM,17.0,,,1,True,2024 Japanese Grand Prix
+MAG,19.0,0 days 00:01:39.538000,2.0,MEDIUM,18.0,,,1,True,2024 Japanese Grand Prix
+MAG,20.0,0 days 00:01:39.262000,2.0,MEDIUM,19.0,,,1,True,2024 Japanese Grand Prix
+MAG,21.0,0 days 00:01:39.545000,2.0,MEDIUM,20.0,,,1,True,2024 Japanese Grand Prix
+MAG,22.0,0 days 00:01:42.164000,2.0,MEDIUM,21.0,0 days 02:08:02.273000,,1,False,2024 Japanese Grand Prix
+MAG,23.0,0 days 00:02:01.576000,3.0,HARD,1.0,,0 days 02:08:28.469000,1,False,2024 Japanese Grand Prix
+MAG,24.0,0 days 00:01:36.654000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+MAG,25.0,0 days 00:01:37.033000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+MAG,26.0,0 days 00:01:37.145000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+MAG,27.0,0 days 00:01:37.395000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+MAG,28.0,0 days 00:01:37.504000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+MAG,29.0,0 days 00:01:37.888000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+MAG,30.0,0 days 00:01:38.014000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+MAG,31.0,0 days 00:01:38.498000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+MAG,32.0,0 days 00:01:38.657000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+MAG,33.0,0 days 00:01:38.580000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+MAG,34.0,0 days 00:01:37.930000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+MAG,35.0,0 days 00:01:38.046000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+MAG,36.0,0 days 00:01:38.078000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+MAG,37.0,0 days 00:01:37.662000,3.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+MAG,38.0,0 days 00:01:37.789000,3.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+MAG,39.0,0 days 00:01:37.553000,3.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+MAG,40.0,0 days 00:01:37.542000,3.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+MAG,41.0,0 days 00:01:37.513000,3.0,HARD,19.0,,,12,True,2024 Japanese Grand Prix
+MAG,42.0,0 days 00:01:37.968000,3.0,HARD,20.0,,,21,True,2024 Japanese Grand Prix
+MAG,43.0,0 days 00:01:37.376000,3.0,HARD,21.0,,,1,True,2024 Japanese Grand Prix
+MAG,44.0,0 days 00:01:37.475000,3.0,HARD,22.0,,,1,True,2024 Japanese Grand Prix
+MAG,45.0,0 days 00:01:37.674000,3.0,HARD,23.0,,,1,True,2024 Japanese Grand Prix
+MAG,46.0,0 days 00:01:38.332000,3.0,HARD,24.0,,,1,True,2024 Japanese Grand Prix
+MAG,47.0,0 days 00:01:38.707000,3.0,HARD,25.0,,,1,True,2024 Japanese Grand Prix
+MAG,48.0,0 days 00:01:38.319000,3.0,HARD,26.0,,,1,True,2024 Japanese Grand Prix
+MAG,49.0,0 days 00:01:37.519000,3.0,HARD,27.0,,,1,True,2024 Japanese Grand Prix
+MAG,50.0,0 days 00:01:37.420000,3.0,HARD,28.0,,,1,True,2024 Japanese Grand Prix
+MAG,51.0,0 days 00:01:38.878000,3.0,HARD,29.0,,,1,True,2024 Japanese Grand Prix
+MAG,52.0,0 days 00:01:37.822000,3.0,HARD,30.0,,,1,True,2024 Japanese Grand Prix
+BOT,1.0,0 days 00:02:44.736000,1.0,SOFT,1.0,0 days 01:05:22.020000,,125,False,2024 Japanese Grand Prix
+BOT,2.0,0 days 00:28:28.578000,2.0,SOFT,2.0,,0 days 01:31:44.274000,1,False,2024 Japanese Grand Prix
+BOT,3.0,0 days 00:02:28.991000,2.0,SOFT,3.0,,,1,True,2024 Japanese Grand Prix
+BOT,4.0,0 days 00:01:39.462000,2.0,SOFT,4.0,,,1,True,2024 Japanese Grand Prix
+BOT,5.0,0 days 00:01:38.279000,2.0,SOFT,5.0,,,1,True,2024 Japanese Grand Prix
+BOT,6.0,0 days 00:01:41.288000,2.0,SOFT,6.0,0 days 01:41:20.774000,,1,False,2024 Japanese Grand Prix
+BOT,7.0,0 days 00:01:57.449000,3.0,HARD,1.0,,0 days 01:41:45.457000,1,False,2024 Japanese Grand Prix
+BOT,8.0,0 days 00:01:36.706000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+BOT,9.0,0 days 00:01:37.406000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+BOT,10.0,0 days 00:01:37.451000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+BOT,11.0,0 days 00:01:38.432000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+BOT,12.0,0 days 00:01:40.691000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+BOT,13.0,0 days 00:01:38.282000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+BOT,14.0,0 days 00:01:38.717000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+BOT,15.0,0 days 00:01:40.420000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+BOT,16.0,0 days 00:01:38.633000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+BOT,17.0,0 days 00:01:38.718000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+BOT,18.0,0 days 00:01:38.830000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+BOT,19.0,0 days 00:01:39.632000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+BOT,20.0,0 days 00:01:39.113000,3.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+BOT,21.0,0 days 00:01:39.457000,3.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+BOT,22.0,0 days 00:01:42.311000,3.0,HARD,16.0,0 days 02:08:02.984000,,1,False,2024 Japanese Grand Prix
+BOT,23.0,0 days 00:02:01.647000,4.0,HARD,1.0,,0 days 02:08:28.845000,1,False,2024 Japanese Grand Prix
+BOT,24.0,0 days 00:01:38.126000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+BOT,25.0,0 days 00:01:36.608000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+BOT,26.0,0 days 00:01:36.858000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+BOT,27.0,0 days 00:01:36.622000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+BOT,28.0,0 days 00:01:37.472000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+BOT,29.0,0 days 00:01:37.712000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+BOT,30.0,0 days 00:01:38.253000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+BOT,31.0,0 days 00:01:38.058000,4.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+BOT,32.0,0 days 00:01:38.748000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+BOT,33.0,0 days 00:01:38.722000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+BOT,34.0,0 days 00:01:38.003000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+BOT,35.0,0 days 00:01:38.007000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+BOT,36.0,0 days 00:01:38.257000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+BOT,37.0,0 days 00:01:37.602000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+BOT,38.0,0 days 00:01:38.000000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+BOT,39.0,0 days 00:01:37.232000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+BOT,40.0,0 days 00:01:37.858000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+BOT,41.0,0 days 00:01:37.312000,4.0,HARD,19.0,,,12,True,2024 Japanese Grand Prix
+BOT,42.0,0 days 00:01:38.001000,4.0,HARD,20.0,,,21,True,2024 Japanese Grand Prix
+BOT,43.0,0 days 00:01:37.444000,4.0,HARD,21.0,,,1,True,2024 Japanese Grand Prix
+BOT,44.0,0 days 00:01:37.507000,4.0,HARD,22.0,,,1,True,2024 Japanese Grand Prix
+BOT,45.0,0 days 00:01:38.734000,4.0,HARD,23.0,,,1,True,2024 Japanese Grand Prix
+BOT,46.0,0 days 00:01:39.966000,4.0,HARD,24.0,,,1,True,2024 Japanese Grand Prix
+BOT,47.0,0 days 00:01:37.900000,4.0,HARD,25.0,,,1,True,2024 Japanese Grand Prix
+BOT,48.0,0 days 00:01:37.206000,4.0,HARD,26.0,,,1,True,2024 Japanese Grand Prix
+BOT,49.0,0 days 00:01:36.944000,4.0,HARD,27.0,,,1,True,2024 Japanese Grand Prix
+BOT,50.0,0 days 00:01:39.195000,4.0,HARD,28.0,,,1,True,2024 Japanese Grand Prix
+BOT,51.0,0 days 00:01:37.156000,4.0,HARD,29.0,,,1,True,2024 Japanese Grand Prix
+BOT,52.0,0 days 00:01:37.727000,4.0,HARD,30.0,,,1,True,2024 Japanese Grand Prix
+OCO,1.0,0 days 00:02:50.167000,1.0,SOFT,1.0,0 days 01:05:27.302000,,125,False,2024 Japanese Grand Prix
+OCO,2.0,0 days 00:28:31.609000,2.0,HARD,1.0,,0 days 01:31:53.245000,1,False,2024 Japanese Grand Prix
+OCO,3.0,0 days 00:02:20.237000,2.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+OCO,4.0,0 days 00:01:39.541000,2.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+OCO,5.0,0 days 00:01:40.081000,2.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+OCO,6.0,0 days 00:01:40.496000,2.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+OCO,7.0,0 days 00:01:39.744000,2.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+OCO,8.0,0 days 00:01:40.009000,2.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+OCO,9.0,0 days 00:01:40.294000,2.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+OCO,10.0,0 days 00:01:40.315000,2.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+OCO,11.0,0 days 00:01:40.371000,2.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+OCO,12.0,0 days 00:01:40.560000,2.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+OCO,13.0,0 days 00:01:41.341000,2.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+OCO,14.0,0 days 00:01:40.787000,2.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+OCO,15.0,0 days 00:01:40.961000,2.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+OCO,16.0,0 days 00:01:40.692000,2.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+OCO,17.0,0 days 00:01:40.929000,2.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+OCO,18.0,0 days 00:01:40.737000,2.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+OCO,19.0,0 days 00:01:42.283000,2.0,HARD,18.0,0 days 02:03:10.664000,,1,False,2024 Japanese Grand Prix
+OCO,20.0,0 days 00:01:58.375000,3.0,HARD,1.0,,0 days 02:03:33.869000,1,False,2024 Japanese Grand Prix
+OCO,21.0,0 days 00:01:37.716000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+OCO,22.0,0 days 00:01:37.775000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+OCO,23.0,0 days 00:01:39.219000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+OCO,24.0,0 days 00:01:38.924000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+OCO,25.0,0 days 00:01:39.084000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+OCO,26.0,0 days 00:01:38.611000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+OCO,27.0,0 days 00:01:38.943000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+OCO,28.0,0 days 00:01:38.612000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+OCO,29.0,0 days 00:01:38.702000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+OCO,30.0,0 days 00:01:38.499000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+OCO,31.0,0 days 00:01:38.662000,3.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+OCO,32.0,0 days 00:01:38.366000,3.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+OCO,33.0,0 days 00:01:40.764000,3.0,HARD,14.0,0 days 02:26:32.887000,,1,False,2024 Japanese Grand Prix
+OCO,34.0,0 days 00:01:57.831000,4.0,MEDIUM,1.0,,0 days 02:26:56.952000,1,False,2024 Japanese Grand Prix
+OCO,35.0,0 days 00:01:37.126000,4.0,MEDIUM,2.0,,,1,True,2024 Japanese Grand Prix
+OCO,36.0,0 days 00:01:36.983000,4.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+OCO,37.0,0 days 00:01:38.763000,4.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+OCO,38.0,0 days 00:01:36.714000,4.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+OCO,39.0,0 days 00:01:37.058000,4.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+OCO,40.0,0 days 00:01:37.580000,4.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+OCO,41.0,0 days 00:01:39.008000,4.0,MEDIUM,8.0,,,12,True,2024 Japanese Grand Prix
+OCO,42.0,0 days 00:01:37.129000,4.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+OCO,43.0,0 days 00:01:37.478000,4.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+OCO,44.0,0 days 00:01:40.961000,4.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+OCO,45.0,0 days 00:01:36.983000,4.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+OCO,46.0,0 days 00:01:37.091000,4.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+OCO,47.0,0 days 00:01:37.381000,4.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+OCO,48.0,0 days 00:01:36.836000,4.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+OCO,49.0,0 days 00:01:36.691000,4.0,MEDIUM,16.0,,,1,True,2024 Japanese Grand Prix
+OCO,50.0,0 days 00:01:36.636000,4.0,MEDIUM,17.0,,,1,True,2024 Japanese Grand Prix
+OCO,51.0,0 days 00:01:36.831000,4.0,MEDIUM,18.0,,,1,True,2024 Japanese Grand Prix
+OCO,52.0,0 days 00:01:36.232000,4.0,MEDIUM,19.0,,,1,True,2024 Japanese Grand Prix
+GAS,1.0,0 days 00:02:53.223000,1.0,SOFT,1.0,0 days 01:05:29.811000,,125,False,2024 Japanese Grand Prix
+GAS,2.0,0 days 00:28:31.726000,2.0,HARD,1.0,,0 days 01:31:56.442000,1,False,2024 Japanese Grand Prix
+GAS,3.0,0 days 00:02:18.362000,2.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+GAS,4.0,0 days 00:01:39.925000,2.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+GAS,5.0,0 days 00:01:39.473000,2.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+GAS,6.0,0 days 00:01:40.257000,2.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+GAS,7.0,0 days 00:01:40.248000,2.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+GAS,8.0,0 days 00:01:41.363000,2.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+GAS,9.0,0 days 00:01:40.780000,2.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+GAS,10.0,0 days 00:01:41.117000,2.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+GAS,11.0,0 days 00:01:41.628000,2.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+GAS,12.0,0 days 00:01:41.107000,2.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+GAS,13.0,0 days 00:01:42.475000,2.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+GAS,14.0,0 days 00:01:41.773000,2.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+GAS,15.0,0 days 00:01:41.380000,2.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+GAS,16.0,0 days 00:01:43.476000,2.0,HARD,15.0,0 days 01:58:17.780000,,1,False,2024 Japanese Grand Prix
+GAS,17.0,0 days 00:01:58.732000,3.0,MEDIUM,1.0,,0 days 01:58:41.596000,1,False,2024 Japanese Grand Prix
+GAS,18.0,0 days 00:01:38.374000,3.0,MEDIUM,2.0,,,1,True,2024 Japanese Grand Prix
+GAS,19.0,0 days 00:01:38.599000,3.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+GAS,20.0,0 days 00:01:38.741000,3.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+GAS,21.0,0 days 00:01:38.415000,3.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+GAS,22.0,0 days 00:01:38.382000,3.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+GAS,23.0,0 days 00:01:39.816000,3.0,MEDIUM,7.0,,,1,True,2024 Japanese Grand Prix
+GAS,24.0,0 days 00:01:38.781000,3.0,MEDIUM,8.0,,,1,True,2024 Japanese Grand Prix
+GAS,25.0,0 days 00:01:39.034000,3.0,MEDIUM,9.0,,,1,True,2024 Japanese Grand Prix
+GAS,26.0,0 days 00:01:38.958000,3.0,MEDIUM,10.0,,,1,True,2024 Japanese Grand Prix
+GAS,27.0,0 days 00:01:38.902000,3.0,MEDIUM,11.0,,,1,True,2024 Japanese Grand Prix
+GAS,28.0,0 days 00:01:38.873000,3.0,MEDIUM,12.0,,,1,True,2024 Japanese Grand Prix
+GAS,29.0,0 days 00:01:39.052000,3.0,MEDIUM,13.0,,,1,True,2024 Japanese Grand Prix
+GAS,30.0,0 days 00:01:38.894000,3.0,MEDIUM,14.0,,,1,True,2024 Japanese Grand Prix
+GAS,31.0,0 days 00:01:39.450000,3.0,MEDIUM,15.0,,,1,True,2024 Japanese Grand Prix
+GAS,32.0,0 days 00:01:41.728000,3.0,MEDIUM,16.0,0 days 02:25:02.516000,,1,False,2024 Japanese Grand Prix
+GAS,33.0,0 days 00:01:57.833000,4.0,HARD,1.0,,0 days 02:25:25.541000,1,False,2024 Japanese Grand Prix
+GAS,34.0,0 days 00:01:38.671000,4.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+GAS,35.0,0 days 00:01:37.656000,4.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+GAS,36.0,0 days 00:01:37.283000,4.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+GAS,37.0,0 days 00:01:38.426000,4.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+GAS,38.0,0 days 00:01:36.756000,4.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+GAS,39.0,0 days 00:01:40.223000,4.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+GAS,40.0,0 days 00:01:38.072000,4.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+GAS,41.0,0 days 00:01:37.477000,4.0,HARD,9.0,,,12,True,2024 Japanese Grand Prix
+GAS,42.0,0 days 00:01:37.014000,4.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+GAS,43.0,0 days 00:01:36.799000,4.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+GAS,44.0,0 days 00:01:37.201000,4.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+GAS,45.0,0 days 00:01:36.942000,4.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+GAS,46.0,0 days 00:01:36.997000,4.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+GAS,47.0,0 days 00:01:36.759000,4.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+GAS,48.0,0 days 00:01:36.642000,4.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+GAS,49.0,0 days 00:01:38.650000,4.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+GAS,50.0,0 days 00:01:40.961000,4.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+GAS,51.0,0 days 00:01:37.721000,4.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+GAS,52.0,0 days 00:01:37.505000,4.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+SAR,1.0,0 days 00:03:08.456000,1.0,SOFT,1.0,0 days 01:05:42.536000,,125,False,2024 Japanese Grand Prix
+SAR,2.0,0 days 00:28:24.529000,2.0,HARD,1.0,,0 days 01:32:07.166000,1,False,2024 Japanese Grand Prix
+SAR,3.0,0 days 00:02:12.603000,2.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+SAR,4.0,0 days 00:01:40.424000,2.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+SAR,5.0,0 days 00:01:39.668000,2.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+SAR,6.0,0 days 00:01:39.582000,2.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+SAR,7.0,0 days 00:01:40.055000,2.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+SAR,8.0,0 days 00:01:39.655000,2.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+SAR,9.0,0 days 00:01:40.871000,2.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+SAR,10.0,0 days 00:01:40.916000,2.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+SAR,11.0,0 days 00:01:39.348000,2.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+SAR,12.0,0 days 00:01:39.911000,2.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+SAR,13.0,0 days 00:01:40.197000,2.0,HARD,12.0,,,1,True,2024 Japanese Grand Prix
+SAR,14.0,0 days 00:01:39.713000,2.0,HARD,13.0,,,1,True,2024 Japanese Grand Prix
+SAR,15.0,0 days 00:01:39.368000,2.0,HARD,14.0,,,1,True,2024 Japanese Grand Prix
+SAR,16.0,0 days 00:01:39.404000,2.0,HARD,15.0,,,1,True,2024 Japanese Grand Prix
+SAR,17.0,0 days 00:01:39.216000,2.0,HARD,16.0,,,1,True,2024 Japanese Grand Prix
+SAR,18.0,0 days 00:01:40.309000,2.0,HARD,17.0,,,1,True,2024 Japanese Grand Prix
+SAR,19.0,0 days 00:01:39.537000,2.0,HARD,18.0,,,1,True,2024 Japanese Grand Prix
+SAR,20.0,0 days 00:01:38.968000,2.0,HARD,19.0,,,1,True,2024 Japanese Grand Prix
+SAR,21.0,0 days 00:01:39.612000,2.0,HARD,20.0,,,1,True,2024 Japanese Grand Prix
+SAR,22.0,0 days 00:01:41.989000,2.0,HARD,21.0,0 days 02:08:03.823000,,1,False,2024 Japanese Grand Prix
+SAR,23.0,0 days 00:02:01.843000,3.0,HARD,1.0,,0 days 02:08:29.217000,1,False,2024 Japanese Grand Prix
+SAR,24.0,0 days 00:01:38.094000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+SAR,25.0,0 days 00:01:38.430000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+SAR,26.0,0 days 00:01:38.485000,3.0,HARD,4.0,,,1,True,2024 Japanese Grand Prix
+SAR,27.0,0 days 00:01:36.590000,3.0,HARD,5.0,,,1,True,2024 Japanese Grand Prix
+SAR,28.0,0 days 00:01:37.429000,3.0,HARD,6.0,,,1,True,2024 Japanese Grand Prix
+SAR,29.0,0 days 00:01:37.679000,3.0,HARD,7.0,,,1,True,2024 Japanese Grand Prix
+SAR,30.0,0 days 00:01:37.511000,3.0,HARD,8.0,,,1,True,2024 Japanese Grand Prix
+SAR,31.0,0 days 00:01:37.495000,3.0,HARD,9.0,,,1,True,2024 Japanese Grand Prix
+SAR,32.0,0 days 00:01:37.761000,3.0,HARD,10.0,,,1,True,2024 Japanese Grand Prix
+SAR,33.0,0 days 00:01:38.166000,3.0,HARD,11.0,,,1,True,2024 Japanese Grand Prix
+SAR,34.0,0 days 00:01:40.392000,3.0,HARD,12.0,0 days 02:28:03.670000,,1,False,2024 Japanese Grand Prix
+SAR,35.0,0 days 00:01:56.181000,4.0,MEDIUM,1.0,,0 days 02:28:27.733000,1,False,2024 Japanese Grand Prix
+SAR,36.0,0 days 00:01:35.497000,4.0,MEDIUM,2.0,,,1,True,2024 Japanese Grand Prix
+SAR,37.0,0 days 00:01:36.103000,4.0,MEDIUM,3.0,,,1,True,2024 Japanese Grand Prix
+SAR,38.0,0 days 00:01:36.149000,4.0,MEDIUM,4.0,,,1,True,2024 Japanese Grand Prix
+SAR,39.0,0 days 00:01:36.250000,4.0,MEDIUM,5.0,,,1,True,2024 Japanese Grand Prix
+SAR,40.0,0 days 00:01:36.282000,4.0,MEDIUM,6.0,,,1,True,2024 Japanese Grand Prix
+SAR,41.0,0 days 00:02:23.782000,4.0,MEDIUM,7.0,0 days 02:40:23.984000,,12,False,2024 Japanese Grand Prix
+SAR,42.0,0 days 00:01:55.171000,5.0,SOFT,1.0,,0 days 02:40:47.163000,1,False,2024 Japanese Grand Prix
+SAR,43.0,0 days 00:01:34.900000,5.0,SOFT,2.0,,,1,True,2024 Japanese Grand Prix
+SAR,44.0,0 days 00:01:35.087000,5.0,SOFT,3.0,,,1,True,2024 Japanese Grand Prix
+SAR,45.0,0 days 00:01:35.350000,5.0,SOFT,4.0,,,1,True,2024 Japanese Grand Prix
+SAR,46.0,0 days 00:01:35.778000,5.0,SOFT,5.0,,,1,True,2024 Japanese Grand Prix
+SAR,47.0,0 days 00:01:35.701000,5.0,SOFT,6.0,,,1,True,2024 Japanese Grand Prix
+SAR,48.0,0 days 00:01:35.837000,5.0,SOFT,7.0,,,1,True,2024 Japanese Grand Prix
+SAR,49.0,0 days 00:01:35.619000,5.0,SOFT,8.0,,,1,True,2024 Japanese Grand Prix
+SAR,50.0,0 days 00:01:35.490000,5.0,SOFT,9.0,,,1,True,2024 Japanese Grand Prix
+SAR,51.0,0 days 00:01:35.233000,5.0,SOFT,10.0,,,1,True,2024 Japanese Grand Prix
+SAR,52.0,0 days 00:01:37.715000,5.0,SOFT,11.0,,,1,True,2024 Japanese Grand Prix
+ZHO,1.0,0 days 00:03:15.118000,1.0,MEDIUM,1.0,0 days 01:05:49.692000,,125,False,2024 Japanese Grand Prix
+ZHO,2.0,0 days 00:28:19.553000,2.0,SOFT,1.0,,0 days 01:32:12.000000,1,False,2024 Japanese Grand Prix
+ZHO,3.0,0 days 00:02:09.289000,2.0,SOFT,2.0,,,1,True,2024 Japanese Grand Prix
+ZHO,4.0,0 days 00:01:40.228000,2.0,SOFT,3.0,,,1,True,2024 Japanese Grand Prix
+ZHO,5.0,0 days 00:01:39.597000,2.0,SOFT,4.0,,,1,True,2024 Japanese Grand Prix
+ZHO,6.0,0 days 00:01:39.991000,2.0,SOFT,5.0,,,1,True,2024 Japanese Grand Prix
+ZHO,7.0,0 days 00:01:42.874000,2.0,SOFT,6.0,0 days 01:43:06.219000,,1,False,2024 Japanese Grand Prix
+ZHO,8.0,0 days 00:01:58.402000,3.0,HARD,1.0,,0 days 01:43:29.998000,1,False,2024 Japanese Grand Prix
+ZHO,9.0,0 days 00:01:37.160000,3.0,HARD,2.0,,,1,True,2024 Japanese Grand Prix
+ZHO,10.0,0 days 00:01:37.500000,3.0,HARD,3.0,,,1,True,2024 Japanese Grand Prix
+ZHO,11.0,0 days 00:01:41.117000,3.0,HARD,4.0,0 days 01:50:00.288000,,1,False,2024 Japanese Grand Prix
+ZHO,12.0,0 days 00:02:08.193000,4.0,HARD,5.0,0 days 01:52:08.494000,0 days 01:50:27.076000,1,False,2024 Japanese Grand Prix
+RIC,1.0,,1.0,MEDIUM,1.0,,,125,False,2024 Japanese Grand Prix
+ALB,1.0,,1.0,SOFT,1.0,,,125,False,2024 Japanese Grand Prix

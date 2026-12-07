@@ -1,0 +1,944 @@
+Driver,LapNumber,LapTime,Stint,Compound,TyreLife,PitInTime,PitOutTime,TrackStatus,IsAccurate,Race
+VER,1.0,0 days 00:01:51.344000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+VER,2.0,0 days 00:02:21.257000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+VER,3.0,0 days 00:02:17.390000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+VER,4.0,0 days 00:02:33.079000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+VER,5.0,0 days 00:01:26.724000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+VER,6.0,0 days 00:01:26.502000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+VER,7.0,0 days 00:01:26.376000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+VER,8.0,0 days 00:01:26.280000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+VER,9.0,0 days 00:01:26.200000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+VER,10.0,0 days 00:01:25.973000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+VER,11.0,0 days 00:01:25.808000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+VER,12.0,0 days 00:01:25.903000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+VER,13.0,0 days 00:01:25.843000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+VER,14.0,0 days 00:01:25.812000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+VER,15.0,0 days 00:01:25.698000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+VER,16.0,0 days 00:01:25.605000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+VER,17.0,0 days 00:01:25.460000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+VER,18.0,0 days 00:01:25.079000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+VER,19.0,0 days 00:01:25.309000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+VER,20.0,0 days 00:01:24.896000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+VER,21.0,0 days 00:01:24.970000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+VER,22.0,0 days 00:01:24.908000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+VER,23.0,0 days 00:01:24.856000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+VER,24.0,0 days 00:01:24.825000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+VER,25.0,0 days 00:01:24.702000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+VER,26.0,0 days 00:01:24.775000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+VER,27.0,0 days 00:01:24.720000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+VER,28.0,0 days 00:01:24.719000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+VER,29.0,0 days 00:01:24.861000,1.0,MEDIUM,29.0,,,1,True,2024 Qatar Grand Prix
+VER,30.0,0 days 00:01:25.127000,1.0,MEDIUM,30.0,,,12,True,2024 Qatar Grand Prix
+VER,31.0,0 days 00:01:24.413000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+VER,32.0,0 days 00:01:24.427000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+VER,33.0,0 days 00:01:24.350000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+VER,34.0,0 days 00:01:24.468000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+VER,35.0,0 days 00:01:32.307000,1.0,MEDIUM,35.0,0 days 01:48:01.004000,,14,False,2024 Qatar Grand Prix
+VER,36.0,0 days 00:02:49.155000,2.0,HARD,1.0,0 days 01:50:50.228000,0 days 01:48:29.321000,4,False,2024 Qatar Grand Prix
+VER,37.0,0 days 00:02:48.652000,3.0,HARD,2.0,0 days 01:53:38.787000,0 days 01:51:14.174000,4,False,2024 Qatar Grand Prix
+VER,38.0,0 days 00:02:31.089000,4.0,HARD,3.0,,0 days 01:54:01.640000,4,False,2024 Qatar Grand Prix
+VER,39.0,0 days 00:02:26.153000,4.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+VER,40.0,0 days 00:01:39.436000,4.0,HARD,5.0,,,1264,False,2024 Qatar Grand Prix
+VER,41.0,0 days 00:02:16.076000,4.0,HARD,6.0,,,4,False,2024 Qatar Grand Prix
+VER,42.0,0 days 00:02:29.083000,4.0,HARD,7.0,,,41,False,2024 Qatar Grand Prix
+VER,43.0,0 days 00:01:24.509000,4.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+VER,44.0,0 days 00:01:23.533000,4.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+VER,45.0,0 days 00:01:23.393000,4.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+VER,46.0,0 days 00:01:23.370000,4.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+VER,47.0,0 days 00:01:23.303000,4.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+VER,48.0,0 days 00:01:23.423000,4.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+VER,49.0,0 days 00:01:23.468000,4.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+VER,50.0,0 days 00:01:23.321000,4.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+VER,51.0,0 days 00:01:23.043000,4.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+VER,52.0,0 days 00:01:23.162000,4.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+VER,53.0,0 days 00:01:23.132000,4.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+VER,54.0,0 days 00:01:23.006000,4.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+VER,55.0,0 days 00:01:22.905000,4.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+VER,56.0,0 days 00:01:23.369000,4.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+VER,57.0,0 days 00:01:23.776000,4.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+GAS,1.0,0 days 00:02:10.912000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+GAS,2.0,0 days 00:02:23.807000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+GAS,3.0,0 days 00:02:19.509000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+GAS,4.0,0 days 00:02:13.088000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+GAS,5.0,0 days 00:01:31.425000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+GAS,6.0,0 days 00:01:28.418000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+GAS,7.0,0 days 00:01:27.738000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+GAS,8.0,0 days 00:01:27.881000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+GAS,9.0,0 days 00:01:27.580000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+GAS,10.0,0 days 00:01:28.272000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+GAS,11.0,0 days 00:01:28.181000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+GAS,12.0,0 days 00:01:27.827000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+GAS,13.0,0 days 00:01:26.986000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+GAS,14.0,0 days 00:01:27.011000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+GAS,15.0,0 days 00:01:26.737000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+GAS,16.0,0 days 00:01:26.700000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+GAS,17.0,0 days 00:01:26.514000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+GAS,18.0,0 days 00:01:26.694000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+GAS,19.0,0 days 00:01:26.696000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+GAS,20.0,0 days 00:01:26.369000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+GAS,21.0,0 days 00:01:26.946000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+GAS,22.0,0 days 00:01:26.453000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+GAS,23.0,0 days 00:01:26.298000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+GAS,24.0,0 days 00:01:26.235000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+GAS,25.0,0 days 00:01:26.174000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+GAS,26.0,0 days 00:01:26.120000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+GAS,27.0,0 days 00:01:25.969000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+GAS,28.0,0 days 00:01:25.533000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+GAS,29.0,0 days 00:01:25.588000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+GAS,30.0,0 days 00:01:25.344000,1.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+GAS,31.0,0 days 00:01:25.335000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+GAS,32.0,0 days 00:01:25.331000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+GAS,33.0,0 days 00:01:25.122000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+GAS,34.0,0 days 00:01:25.622000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+GAS,35.0,0 days 00:01:51.497000,1.0,MEDIUM,35.0,0 days 01:49:07.970000,,14,False,2024 Qatar Grand Prix
+GAS,36.0,0 days 00:02:22.160000,2.0,HARD,1.0,0 days 01:51:30.152000,0 days 01:49:36.808000,4,False,2024 Qatar Grand Prix
+GAS,37.0,0 days 00:02:21.304000,3.0,HARD,2.0,0 days 01:53:50.472000,0 days 01:51:52.820000,4,False,2024 Qatar Grand Prix
+GAS,38.0,0 days 00:02:26.588000,4.0,HARD,3.0,,0 days 01:54:21.010000,4,False,2024 Qatar Grand Prix
+GAS,39.0,0 days 00:02:19.279000,4.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+GAS,40.0,0 days 00:01:48.476000,4.0,HARD,5.0,,,1264,False,2024 Qatar Grand Prix
+GAS,41.0,0 days 00:02:13.101000,4.0,HARD,6.0,,,4,False,2024 Qatar Grand Prix
+GAS,42.0,0 days 00:02:23.945000,4.0,HARD,7.0,,,41,False,2024 Qatar Grand Prix
+GAS,43.0,0 days 00:01:27.285000,4.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+GAS,44.0,0 days 00:01:25.421000,4.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+GAS,45.0,0 days 00:01:24.508000,4.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+GAS,46.0,0 days 00:01:24.238000,4.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+GAS,47.0,0 days 00:01:24.097000,4.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+GAS,48.0,0 days 00:01:24.156000,4.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+GAS,49.0,0 days 00:01:23.942000,4.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+GAS,50.0,0 days 00:01:23.866000,4.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+GAS,51.0,0 days 00:01:23.904000,4.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+GAS,52.0,0 days 00:01:24.057000,4.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+GAS,53.0,0 days 00:01:23.984000,4.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+GAS,54.0,0 days 00:01:24.082000,4.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+GAS,55.0,0 days 00:01:24.158000,4.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+GAS,56.0,0 days 00:01:23.705000,4.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+GAS,57.0,0 days 00:01:23.937000,4.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+PER,1.0,0 days 00:02:00.204000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+PER,2.0,0 days 00:02:23.708000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+PER,3.0,0 days 00:02:18.267000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+PER,4.0,0 days 00:02:23.573000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+PER,5.0,0 days 00:01:29.550000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+PER,6.0,0 days 00:01:27.827000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+PER,7.0,0 days 00:01:27.280000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+PER,8.0,0 days 00:01:27.403000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+PER,9.0,0 days 00:01:27.124000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+PER,10.0,0 days 00:01:26.884000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+PER,11.0,0 days 00:01:26.788000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+PER,12.0,0 days 00:01:26.729000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+PER,13.0,0 days 00:01:26.631000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+PER,14.0,0 days 00:01:26.483000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+PER,15.0,0 days 00:01:26.409000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+PER,16.0,0 days 00:01:26.359000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+PER,17.0,0 days 00:01:25.929000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+PER,18.0,0 days 00:01:26.455000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+PER,19.0,0 days 00:01:26.152000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+PER,20.0,0 days 00:01:26.049000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+PER,21.0,0 days 00:01:25.714000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+PER,22.0,0 days 00:01:25.973000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+PER,23.0,0 days 00:01:25.850000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+PER,24.0,0 days 00:01:25.642000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+PER,25.0,0 days 00:01:25.498000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+PER,26.0,0 days 00:01:25.458000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+PER,27.0,0 days 00:01:25.576000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+PER,28.0,0 days 00:01:25.555000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+PER,29.0,0 days 00:01:25.507000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+PER,30.0,0 days 00:01:25.409000,1.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+PER,31.0,0 days 00:01:25.288000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+PER,32.0,0 days 00:01:25.390000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+PER,33.0,0 days 00:01:25.382000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+PER,34.0,0 days 00:01:26.500000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+PER,35.0,0 days 00:01:46.636000,1.0,MEDIUM,35.0,0 days 01:48:47.356000,,14,False,2024 Qatar Grand Prix
+PER,36.0,0 days 00:02:23.642000,2.0,HARD,1.0,0 days 01:51:10.874000,0 days 01:49:15.391000,4,False,2024 Qatar Grand Prix
+PER,37.0,0 days 00:02:38.290000,3.0,HARD,2.0,0 days 01:53:48.007000,0 days 01:51:33.680000,4,False,2024 Qatar Grand Prix
+PER,38.0,0 days 00:02:27.063000,4.0,HARD,3.0,,0 days 01:54:17.454000,4,False,2024 Qatar Grand Prix
+PER,39.0,,4.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+ALO,1.0,0 days 00:02:03.172000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+ALO,2.0,0 days 00:02:22.483000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+ALO,3.0,0 days 00:02:18.215000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+ALO,4.0,0 days 00:02:22.341000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+ALO,5.0,0 days 00:01:32.386000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+ALO,6.0,0 days 00:01:29.044000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+ALO,7.0,0 days 00:01:28.057000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+ALO,8.0,0 days 00:01:28.028000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+ALO,9.0,0 days 00:01:27.644000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+ALO,10.0,0 days 00:01:28.156000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+ALO,11.0,0 days 00:01:28.253000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+ALO,12.0,0 days 00:01:27.906000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+ALO,13.0,0 days 00:01:27.721000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+ALO,14.0,0 days 00:01:26.802000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+ALO,15.0,0 days 00:01:26.700000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+ALO,16.0,0 days 00:01:26.867000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+ALO,17.0,0 days 00:01:26.687000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+ALO,18.0,0 days 00:01:26.744000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+ALO,19.0,0 days 00:01:26.629000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+ALO,20.0,0 days 00:01:26.855000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+ALO,21.0,0 days 00:01:26.370000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+ALO,22.0,0 days 00:01:26.481000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+ALO,23.0,0 days 00:01:26.268000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+ALO,24.0,0 days 00:01:26.377000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+ALO,25.0,0 days 00:01:26.245000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+ALO,26.0,0 days 00:01:26.300000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+ALO,27.0,0 days 00:01:26.085000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+ALO,28.0,0 days 00:01:25.941000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+ALO,29.0,0 days 00:01:25.957000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+ALO,30.0,0 days 00:01:25.893000,1.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+ALO,31.0,0 days 00:01:25.724000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+ALO,32.0,0 days 00:01:25.649000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+ALO,33.0,0 days 00:01:25.797000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+ALO,34.0,0 days 00:01:27.518000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+ALO,35.0,0 days 00:01:55.097000,1.0,MEDIUM,35.0,0 days 01:49:18.426000,,14,False,2024 Qatar Grand Prix
+ALO,36.0,0 days 00:02:26.362000,2.0,HARD,1.0,0 days 01:51:44.862000,0 days 01:49:47.180000,4,False,2024 Qatar Grand Prix
+ALO,37.0,0 days 00:02:15.542000,3.0,MEDIUM,7.0,0 days 01:53:59.448000,0 days 01:52:13.401000,4,False,2024 Qatar Grand Prix
+ALO,38.0,0 days 00:02:24.470000,4.0,MEDIUM,8.0,,0 days 01:54:32.109000,4,False,2024 Qatar Grand Prix
+ALO,39.0,0 days 00:02:14.005000,4.0,MEDIUM,9.0,,,41,False,2024 Qatar Grand Prix
+ALO,40.0,0 days 00:01:51.269000,4.0,MEDIUM,10.0,,,1264,False,2024 Qatar Grand Prix
+ALO,41.0,0 days 00:02:12.579000,4.0,MEDIUM,11.0,,,4,False,2024 Qatar Grand Prix
+ALO,42.0,0 days 00:02:20.832000,4.0,MEDIUM,12.0,,,41,False,2024 Qatar Grand Prix
+ALO,43.0,0 days 00:01:27.771000,4.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+ALO,44.0,0 days 00:01:25.477000,4.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+ALO,45.0,0 days 00:01:25.000000,4.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+ALO,46.0,0 days 00:01:24.440000,4.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+ALO,47.0,0 days 00:01:24.383000,4.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+ALO,48.0,0 days 00:01:24.472000,4.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+ALO,49.0,0 days 00:01:24.395000,4.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+ALO,50.0,0 days 00:01:24.057000,4.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+ALO,51.0,0 days 00:01:24.054000,4.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+ALO,52.0,0 days 00:01:24.196000,4.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+ALO,53.0,0 days 00:01:23.993000,4.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+ALO,54.0,0 days 00:01:23.871000,4.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+ALO,55.0,0 days 00:01:24.078000,4.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+ALO,56.0,0 days 00:01:23.885000,4.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+ALO,57.0,0 days 00:01:23.667000,4.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+LEC,1.0,0 days 00:01:57.439000,1.0,MEDIUM,2.0,,,124,False,2024 Qatar Grand Prix
+LEC,2.0,0 days 00:02:22.075000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+LEC,3.0,0 days 00:02:17.488000,1.0,MEDIUM,4.0,,,4,False,2024 Qatar Grand Prix
+LEC,4.0,0 days 00:02:27.558000,1.0,MEDIUM,5.0,,,41,False,2024 Qatar Grand Prix
+LEC,5.0,0 days 00:01:29.202000,1.0,MEDIUM,6.0,,,12,True,2024 Qatar Grand Prix
+LEC,6.0,0 days 00:01:27.556000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+LEC,7.0,0 days 00:01:26.887000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+LEC,8.0,0 days 00:01:27.190000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+LEC,9.0,0 days 00:01:26.914000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+LEC,10.0,0 days 00:01:26.435000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+LEC,11.0,0 days 00:01:26.381000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+LEC,12.0,0 days 00:01:26.027000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+LEC,13.0,0 days 00:01:26.272000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+LEC,14.0,0 days 00:01:25.660000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+LEC,15.0,0 days 00:01:25.805000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+LEC,16.0,0 days 00:01:25.930000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+LEC,17.0,0 days 00:01:25.835000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+LEC,18.0,0 days 00:01:25.496000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+LEC,19.0,0 days 00:01:25.647000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+LEC,20.0,0 days 00:01:25.467000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+LEC,21.0,0 days 00:01:25.323000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+LEC,22.0,0 days 00:01:25.036000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+LEC,23.0,0 days 00:01:25.189000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+LEC,24.0,0 days 00:01:25.133000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+LEC,25.0,0 days 00:01:24.801000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+LEC,26.0,0 days 00:01:25.099000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+LEC,27.0,0 days 00:01:24.749000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+LEC,28.0,0 days 00:01:24.909000,1.0,MEDIUM,29.0,,,1,True,2024 Qatar Grand Prix
+LEC,29.0,0 days 00:01:24.653000,1.0,MEDIUM,30.0,,,12,True,2024 Qatar Grand Prix
+LEC,30.0,0 days 00:01:25.168000,1.0,MEDIUM,31.0,,,12,True,2024 Qatar Grand Prix
+LEC,31.0,0 days 00:01:24.710000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+LEC,32.0,0 days 00:01:24.679000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+LEC,33.0,0 days 00:01:24.900000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+LEC,34.0,0 days 00:01:24.754000,1.0,MEDIUM,35.0,,,1,True,2024 Qatar Grand Prix
+LEC,35.0,0 days 00:01:38.515000,1.0,MEDIUM,36.0,0 days 01:48:20.964000,,14,False,2024 Qatar Grand Prix
+LEC,36.0,0 days 00:02:37.723000,2.0,HARD,1.0,0 days 01:50:57.554000,0 days 01:48:49.395000,4,False,2024 Qatar Grand Prix
+LEC,37.0,0 days 00:02:46.965000,3.0,HARD,2.0,0 days 01:53:44.238000,0 days 01:51:23.216000,4,False,2024 Qatar Grand Prix
+LEC,38.0,0 days 00:02:28.350000,4.0,HARD,3.0,,0 days 01:54:13.524000,4,False,2024 Qatar Grand Prix
+LEC,39.0,0 days 00:02:22.818000,4.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+LEC,40.0,0 days 00:01:41.971000,4.0,HARD,5.0,,,1264,False,2024 Qatar Grand Prix
+LEC,41.0,0 days 00:02:15.614000,4.0,HARD,6.0,,,4,False,2024 Qatar Grand Prix
+LEC,42.0,0 days 00:02:27.125000,4.0,HARD,7.0,,,41,False,2024 Qatar Grand Prix
+LEC,43.0,0 days 00:01:25.854000,4.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+LEC,44.0,0 days 00:01:24.012000,4.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+LEC,45.0,0 days 00:01:23.937000,4.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+LEC,46.0,0 days 00:01:23.665000,4.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+LEC,47.0,0 days 00:01:23.722000,4.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+LEC,48.0,0 days 00:01:23.680000,4.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+LEC,49.0,0 days 00:01:23.470000,4.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+LEC,50.0,0 days 00:01:23.405000,4.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+LEC,51.0,0 days 00:01:23.332000,4.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+LEC,52.0,0 days 00:01:23.720000,4.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+LEC,53.0,0 days 00:01:23.242000,4.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+LEC,54.0,0 days 00:01:23.454000,4.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+LEC,55.0,0 days 00:01:23.498000,4.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+LEC,56.0,0 days 00:01:23.356000,4.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+LEC,57.0,0 days 00:01:23.559000,4.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+STR,1.0,0 days 00:02:16.793000,1.0,MEDIUM,1.0,0 days 00:57:02.890000,,124,False,2024 Qatar Grand Prix
+STR,2.0,0 days 00:02:27.099000,2.0,HARD,1.0,,0 days 00:57:32.766000,4,False,2024 Qatar Grand Prix
+STR,3.0,0 days 00:02:16.920000,2.0,HARD,2.0,,,4,False,2024 Qatar Grand Prix
+STR,4.0,0 days 00:02:09.100000,2.0,HARD,3.0,,,41,False,2024 Qatar Grand Prix
+STR,5.0,0 days 00:01:33.523000,2.0,HARD,4.0,,,12,True,2024 Qatar Grand Prix
+STR,6.0,0 days 00:01:30.935000,2.0,HARD,5.0,,,1,True,2024 Qatar Grand Prix
+STR,7.0,0 days 00:01:36.330000,2.0,HARD,6.0,0 days 01:08:36.798000,,1,False,2024 Qatar Grand Prix
+STR,8.0,0 days 00:02:20.862000,3.0,HARD,1.0,0 days 01:10:57.663000,0 days 01:09:18.818000,1,False,2024 Qatar Grand Prix
+MAG,1.0,0 days 00:02:09.920000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+MAG,2.0,0 days 00:02:23.343000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+MAG,3.0,0 days 00:02:18.697000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+MAG,4.0,0 days 00:02:14.923000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+MAG,5.0,0 days 00:01:30.890000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+MAG,6.0,0 days 00:01:28.533000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+MAG,7.0,0 days 00:01:28.075000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+MAG,8.0,0 days 00:01:27.707000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+MAG,9.0,0 days 00:01:27.395000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+MAG,10.0,0 days 00:01:27.601000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+MAG,11.0,0 days 00:01:28.499000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+MAG,12.0,0 days 00:01:27.513000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+MAG,13.0,0 days 00:01:27.321000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+MAG,14.0,0 days 00:01:26.989000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+MAG,15.0,0 days 00:01:26.911000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+MAG,16.0,0 days 00:01:26.797000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+MAG,17.0,0 days 00:01:26.650000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+MAG,18.0,0 days 00:01:26.763000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+MAG,19.0,0 days 00:01:26.607000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+MAG,20.0,0 days 00:01:26.580000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+MAG,21.0,0 days 00:01:26.460000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+MAG,22.0,0 days 00:01:26.377000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+MAG,23.0,0 days 00:01:26.237000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+MAG,24.0,0 days 00:01:26.304000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+MAG,25.0,0 days 00:01:26.106000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+MAG,26.0,0 days 00:01:26.148000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+MAG,27.0,0 days 00:01:30.050000,1.0,MEDIUM,27.0,0 days 01:37:21.487000,,1,False,2024 Qatar Grand Prix
+MAG,28.0,0 days 00:01:48.853000,2.0,HARD,1.0,,0 days 01:37:50.083000,1,False,2024 Qatar Grand Prix
+MAG,29.0,0 days 00:01:25.682000,2.0,HARD,2.0,,,12,True,2024 Qatar Grand Prix
+MAG,30.0,0 days 00:01:25.602000,2.0,HARD,3.0,,,1,True,2024 Qatar Grand Prix
+MAG,31.0,0 days 00:01:25.307000,2.0,HARD,4.0,,,1,True,2024 Qatar Grand Prix
+MAG,32.0,0 days 00:01:25.877000,2.0,HARD,5.0,,,1,True,2024 Qatar Grand Prix
+MAG,33.0,0 days 00:01:25.580000,2.0,HARD,6.0,,,1,True,2024 Qatar Grand Prix
+MAG,34.0,0 days 00:01:26.137000,2.0,HARD,7.0,,,1,True,2024 Qatar Grand Prix
+MAG,35.0,0 days 00:02:00.651000,2.0,HARD,8.0,,,14,False,2024 Qatar Grand Prix
+MAG,36.0,0 days 00:02:05.526000,2.0,HARD,9.0,0 days 01:51:50.688000,,4,False,2024 Qatar Grand Prix
+MAG,37.0,0 days 00:02:10.074000,3.0,HARD,10.0,0 days 01:53:59.843000,0 days 01:52:13.496000,4,False,2024 Qatar Grand Prix
+MAG,38.0,0 days 00:02:26.776000,4.0,HARD,11.0,,0 days 01:54:33.191000,4,False,2024 Qatar Grand Prix
+MAG,39.0,0 days 00:02:12.021000,4.0,HARD,12.0,,,41,False,2024 Qatar Grand Prix
+MAG,40.0,0 days 00:01:53.041000,4.0,HARD,13.0,,,1264,False,2024 Qatar Grand Prix
+MAG,41.0,0 days 00:02:13.540000,4.0,HARD,14.0,,,4,False,2024 Qatar Grand Prix
+MAG,42.0,0 days 00:02:18.376000,4.0,HARD,15.0,,,41,False,2024 Qatar Grand Prix
+MAG,43.0,0 days 00:01:29.014000,4.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+MAG,44.0,0 days 00:01:26.260000,4.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+MAG,45.0,0 days 00:01:25.784000,4.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+MAG,46.0,0 days 00:01:25.823000,4.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+MAG,47.0,0 days 00:01:25.542000,4.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+MAG,48.0,0 days 00:01:25.560000,4.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+MAG,49.0,0 days 00:01:24.603000,4.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+MAG,50.0,0 days 00:01:24.584000,4.0,HARD,23.0,,,1,True,2024 Qatar Grand Prix
+MAG,51.0,0 days 00:01:24.558000,4.0,HARD,24.0,,,1,True,2024 Qatar Grand Prix
+MAG,52.0,0 days 00:01:24.593000,4.0,HARD,25.0,,,1,True,2024 Qatar Grand Prix
+MAG,53.0,0 days 00:01:24.482000,4.0,HARD,26.0,,,1,True,2024 Qatar Grand Prix
+MAG,54.0,0 days 00:01:24.431000,4.0,HARD,27.0,,,1,True,2024 Qatar Grand Prix
+MAG,55.0,0 days 00:01:24.259000,4.0,HARD,28.0,,,1,True,2024 Qatar Grand Prix
+MAG,56.0,0 days 00:01:24.741000,4.0,HARD,29.0,,,1,True,2024 Qatar Grand Prix
+MAG,57.0,0 days 00:01:24.827000,4.0,HARD,30.0,,,1,True,2024 Qatar Grand Prix
+TSU,1.0,0 days 00:02:07.750000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+TSU,2.0,0 days 00:02:23.351000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+TSU,3.0,0 days 00:02:18.497000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+TSU,4.0,0 days 00:02:16.969000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+TSU,5.0,0 days 00:01:30.040000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+TSU,6.0,0 days 00:01:28.679000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+TSU,7.0,0 days 00:01:28.217000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+TSU,8.0,0 days 00:01:27.737000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+TSU,9.0,0 days 00:01:27.661000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+TSU,10.0,0 days 00:01:29.206000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+TSU,11.0,0 days 00:01:28.174000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+TSU,12.0,0 days 00:01:27.910000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+TSU,13.0,0 days 00:01:28.700000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+TSU,14.0,0 days 00:01:28.832000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+TSU,15.0,0 days 00:01:28.648000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+TSU,16.0,0 days 00:01:27.635000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+TSU,17.0,0 days 00:01:27.433000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+TSU,18.0,0 days 00:01:27.574000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+TSU,19.0,0 days 00:01:27.537000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+TSU,20.0,0 days 00:01:28.247000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+TSU,21.0,0 days 00:01:27.301000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+TSU,22.0,0 days 00:01:27.162000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+TSU,23.0,0 days 00:01:27.139000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+TSU,24.0,0 days 00:01:27.036000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+TSU,25.0,0 days 00:01:26.975000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+TSU,26.0,0 days 00:01:26.725000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+TSU,27.0,0 days 00:01:26.505000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+TSU,28.0,0 days 00:01:26.460000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+TSU,29.0,0 days 00:01:26.505000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+TSU,30.0,0 days 00:01:26.912000,1.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+TSU,31.0,0 days 00:01:26.369000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+TSU,32.0,0 days 00:01:26.456000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+TSU,33.0,0 days 00:01:26.519000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+TSU,34.0,0 days 00:01:26.330000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+TSU,35.0,0 days 00:02:01.862000,1.0,MEDIUM,35.0,0 days 01:49:41.234000,,14,False,2024 Qatar Grand Prix
+TSU,36.0,0 days 00:02:23.242000,2.0,HARD,1.0,0 days 01:52:04.342000,0 days 01:50:10.140000,4,False,2024 Qatar Grand Prix
+TSU,37.0,0 days 00:01:58.996000,3.0,HARD,2.0,0 days 01:54:02.304000,0 days 01:52:27.163000,4,False,2024 Qatar Grand Prix
+TSU,38.0,0 days 00:02:26.782000,4.0,HARD,3.0,,0 days 01:54:38.201000,4,False,2024 Qatar Grand Prix
+TSU,39.0,0 days 00:02:09.747000,4.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+TSU,40.0,0 days 00:01:59.241000,4.0,HARD,5.0,0 days 02:00:39.230000,,1264,False,2024 Qatar Grand Prix
+TSU,41.0,0 days 00:02:14.978000,5.0,SOFT,1.0,,0 days 02:01:08.418000,4,False,2024 Qatar Grand Prix
+TSU,42.0,0 days 00:02:11.701000,5.0,SOFT,2.0,,,41,False,2024 Qatar Grand Prix
+TSU,43.0,0 days 00:01:28.689000,5.0,SOFT,3.0,,,1,True,2024 Qatar Grand Prix
+TSU,44.0,0 days 00:01:27.188000,5.0,SOFT,4.0,,,1,True,2024 Qatar Grand Prix
+TSU,45.0,0 days 00:01:26.798000,5.0,SOFT,5.0,,,1,True,2024 Qatar Grand Prix
+TSU,46.0,0 days 00:01:26.367000,5.0,SOFT,6.0,,,1,True,2024 Qatar Grand Prix
+TSU,47.0,0 days 00:01:26.144000,5.0,SOFT,7.0,,,1,True,2024 Qatar Grand Prix
+TSU,48.0,0 days 00:01:26.154000,5.0,SOFT,8.0,,,1,True,2024 Qatar Grand Prix
+TSU,49.0,0 days 00:01:26.280000,5.0,SOFT,9.0,,,1,True,2024 Qatar Grand Prix
+TSU,50.0,0 days 00:01:27.030000,5.0,SOFT,10.0,,,1,True,2024 Qatar Grand Prix
+TSU,51.0,0 days 00:01:27.301000,5.0,SOFT,11.0,,,1,True,2024 Qatar Grand Prix
+TSU,52.0,0 days 00:01:27.780000,5.0,SOFT,12.0,,,1,True,2024 Qatar Grand Prix
+TSU,53.0,0 days 00:01:27.383000,5.0,SOFT,13.0,,,1,True,2024 Qatar Grand Prix
+TSU,54.0,0 days 00:01:27.337000,5.0,SOFT,14.0,,,1,True,2024 Qatar Grand Prix
+TSU,55.0,0 days 00:01:27.433000,5.0,SOFT,15.0,,,1,True,2024 Qatar Grand Prix
+TSU,56.0,0 days 00:01:27.674000,5.0,SOFT,16.0,,,1,True,2024 Qatar Grand Prix
+TSU,57.0,0 days 00:01:27.125000,5.0,SOFT,17.0,,,1,True,2024 Qatar Grand Prix
+ALB,1.0,0 days 00:02:15.384000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+ALB,2.0,0 days 00:02:26.296000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+ALB,3.0,0 days 00:02:17.470000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+ALB,4.0,0 days 00:02:09.827000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+ALB,5.0,0 days 00:01:31.146000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+ALB,6.0,0 days 00:01:29.921000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+ALB,7.0,0 days 00:01:28.528000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+ALB,8.0,0 days 00:01:28.499000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+ALB,9.0,0 days 00:01:28.038000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+ALB,10.0,0 days 00:01:27.781000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+ALB,11.0,0 days 00:01:29.252000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+ALB,12.0,0 days 00:01:27.299000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+ALB,13.0,0 days 00:01:27.771000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+ALB,14.0,0 days 00:01:27.525000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+ALB,15.0,0 days 00:01:27.793000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+ALB,16.0,0 days 00:01:27.600000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+ALB,17.0,0 days 00:01:27.556000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+ALB,18.0,0 days 00:01:27.321000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+ALB,19.0,0 days 00:01:27.428000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+ALB,20.0,0 days 00:01:27.347000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+ALB,21.0,0 days 00:01:27.420000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+ALB,22.0,0 days 00:01:27.133000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+ALB,23.0,0 days 00:01:26.951000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+ALB,24.0,0 days 00:01:26.968000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+ALB,25.0,0 days 00:01:26.998000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+ALB,26.0,0 days 00:01:26.774000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+ALB,27.0,0 days 00:01:26.663000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+ALB,28.0,0 days 00:01:26.553000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+ALB,29.0,0 days 00:01:26.395000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+ALB,30.0,0 days 00:01:26.708000,1.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+ALB,31.0,0 days 00:01:26.390000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+ALB,32.0,0 days 00:01:26.572000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+ALB,33.0,0 days 00:01:26.303000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+ALB,34.0,0 days 00:01:27.708000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+ALB,35.0,0 days 00:02:01.917000,1.0,MEDIUM,35.0,0 days 01:49:43.269000,,14,False,2024 Qatar Grand Prix
+ALB,36.0,0 days 00:02:22.739000,2.0,SOFT,1.0,0 days 01:52:06.082000,0 days 01:50:12.541000,4,False,2024 Qatar Grand Prix
+ALB,37.0,0 days 00:01:58.603000,3.0,SOFT,2.0,0 days 01:54:03.427000,0 days 01:52:28.715000,4,False,2024 Qatar Grand Prix
+ALB,38.0,0 days 00:02:26.301000,4.0,SOFT,3.0,,0 days 01:54:39.949000,4,False,2024 Qatar Grand Prix
+ALB,39.0,0 days 00:02:09.058000,4.0,SOFT,4.0,,,41,False,2024 Qatar Grand Prix
+ALB,40.0,0 days 00:01:54.034000,4.0,SOFT,5.0,,,1264,False,2024 Qatar Grand Prix
+ALB,41.0,0 days 00:02:14.065000,4.0,SOFT,6.0,,,4,False,2024 Qatar Grand Prix
+ALB,42.0,0 days 00:02:16.483000,4.0,SOFT,7.0,,,41,False,2024 Qatar Grand Prix
+ALB,43.0,0 days 00:01:27.968000,4.0,SOFT,8.0,,,1,True,2024 Qatar Grand Prix
+ALB,44.0,0 days 00:01:26.524000,4.0,SOFT,9.0,,,1,True,2024 Qatar Grand Prix
+ALB,45.0,0 days 00:01:25.844000,4.0,SOFT,10.0,,,1,True,2024 Qatar Grand Prix
+ALB,46.0,0 days 00:01:25.701000,4.0,SOFT,11.0,,,1,True,2024 Qatar Grand Prix
+ALB,47.0,0 days 00:01:25.559000,4.0,SOFT,12.0,,,1,True,2024 Qatar Grand Prix
+ALB,48.0,0 days 00:01:25.751000,4.0,SOFT,13.0,,,1,True,2024 Qatar Grand Prix
+ALB,49.0,0 days 00:01:27.222000,4.0,SOFT,14.0,,,1,True,2024 Qatar Grand Prix
+ALB,50.0,0 days 00:01:26.781000,4.0,SOFT,15.0,,,1,True,2024 Qatar Grand Prix
+ALB,51.0,0 days 00:01:26.660000,4.0,SOFT,16.0,,,1,True,2024 Qatar Grand Prix
+ALB,52.0,0 days 00:01:27.510000,4.0,SOFT,17.0,,,1,True,2024 Qatar Grand Prix
+ALB,53.0,0 days 00:01:30.321000,4.0,SOFT,18.0,,,1,True,2024 Qatar Grand Prix
+ALB,54.0,0 days 00:01:28.167000,4.0,SOFT,19.0,,,1,True,2024 Qatar Grand Prix
+ALB,55.0,0 days 00:01:32.223000,4.0,SOFT,20.0,0 days 02:24:00.846000,,1,False,2024 Qatar Grand Prix
+ALB,56.0,0 days 00:02:03.543000,5.0,SOFT,1.0,,0 days 02:24:40.467000,1,False,2024 Qatar Grand Prix
+ZHO,1.0,0 days 00:02:14.044000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+ZHO,2.0,0 days 00:02:25.861000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+ZHO,3.0,0 days 00:02:18.331000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+ZHO,4.0,0 days 00:02:10.295000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+ZHO,5.0,0 days 00:01:30.517000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+ZHO,6.0,0 days 00:01:29.258000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+ZHO,7.0,0 days 00:01:28.056000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+ZHO,8.0,0 days 00:01:28.369000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+ZHO,9.0,0 days 00:01:28.078000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+ZHO,10.0,0 days 00:01:27.643000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+ZHO,11.0,0 days 00:01:28.164000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+ZHO,12.0,0 days 00:01:27.973000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+ZHO,13.0,0 days 00:01:27.659000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+ZHO,14.0,0 days 00:01:27.909000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+ZHO,15.0,0 days 00:01:27.024000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+ZHO,16.0,0 days 00:01:27.165000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+ZHO,17.0,0 days 00:01:27.247000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+ZHO,18.0,0 days 00:01:27.020000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+ZHO,19.0,0 days 00:01:26.888000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+ZHO,20.0,0 days 00:01:26.609000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+ZHO,21.0,0 days 00:01:26.594000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+ZHO,22.0,0 days 00:01:26.428000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+ZHO,23.0,0 days 00:01:26.126000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+ZHO,24.0,0 days 00:01:26.397000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+ZHO,25.0,0 days 00:01:26.191000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+ZHO,26.0,0 days 00:01:25.928000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+ZHO,27.0,0 days 00:01:25.912000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+ZHO,28.0,0 days 00:01:25.916000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+ZHO,29.0,0 days 00:01:25.979000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+ZHO,30.0,0 days 00:01:25.849000,1.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+ZHO,31.0,0 days 00:01:25.899000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+ZHO,32.0,0 days 00:01:25.849000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+ZHO,33.0,0 days 00:01:25.659000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+ZHO,34.0,0 days 00:01:25.937000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+ZHO,35.0,0 days 00:01:55.892000,1.0,MEDIUM,35.0,0 days 01:49:20.658000,,14,False,2024 Qatar Grand Prix
+ZHO,36.0,0 days 00:02:26.390000,2.0,HARD,1.0,0 days 01:51:46.695000,0 days 01:49:50.432000,4,False,2024 Qatar Grand Prix
+ZHO,37.0,0 days 00:02:09.664000,3.0,HARD,2.0,0 days 01:53:54.687000,0 days 01:52:09.972000,4,False,2024 Qatar Grand Prix
+ZHO,38.0,0 days 00:02:26.432000,4.0,HARD,3.0,,0 days 01:54:29.507000,4,False,2024 Qatar Grand Prix
+ZHO,39.0,0 days 00:02:15.506000,4.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+ZHO,40.0,0 days 00:01:52.918000,4.0,HARD,5.0,,,1264,False,2024 Qatar Grand Prix
+ZHO,41.0,0 days 00:02:12.403000,4.0,HARD,6.0,,,4,False,2024 Qatar Grand Prix
+ZHO,42.0,0 days 00:02:19.983000,4.0,HARD,7.0,,,41,False,2024 Qatar Grand Prix
+ZHO,43.0,0 days 00:01:28.011000,4.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+ZHO,44.0,0 days 00:01:26.299000,4.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+ZHO,45.0,0 days 00:01:25.141000,4.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+ZHO,46.0,0 days 00:01:25.067000,4.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+ZHO,47.0,0 days 00:01:24.936000,4.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+ZHO,48.0,0 days 00:01:24.906000,4.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+ZHO,49.0,0 days 00:01:24.667000,4.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+ZHO,50.0,0 days 00:01:24.428000,4.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+ZHO,51.0,0 days 00:01:24.425000,4.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+ZHO,52.0,0 days 00:01:24.403000,4.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+ZHO,53.0,0 days 00:01:24.294000,4.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+ZHO,54.0,0 days 00:01:24.239000,4.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+ZHO,55.0,0 days 00:01:24.038000,4.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+ZHO,56.0,0 days 00:01:23.978000,4.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+ZHO,57.0,0 days 00:01:23.889000,4.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+HUL,1.0,0 days 00:02:45.271000,1.0,HARD,1.0,0 days 00:57:31.321000,,124,False,2024 Qatar Grand Prix
+HUL,2.0,0 days 00:02:07.072000,2.0,HARD,1.0,,0 days 00:58:04.313000,4,False,2024 Qatar Grand Prix
+HUL,3.0,0 days 00:02:11.639000,2.0,HARD,2.0,,,4,False,2024 Qatar Grand Prix
+HUL,4.0,0 days 00:02:06.080000,2.0,HARD,3.0,,,41,False,2024 Qatar Grand Prix
+HUL,5.0,0 days 00:01:31.557000,2.0,HARD,4.0,,,12,True,2024 Qatar Grand Prix
+HUL,6.0,0 days 00:01:30.682000,2.0,HARD,5.0,,,1,True,2024 Qatar Grand Prix
+HUL,7.0,0 days 00:01:28.652000,2.0,HARD,6.0,,,1,True,2024 Qatar Grand Prix
+HUL,8.0,0 days 00:01:28.418000,2.0,HARD,7.0,,,1,True,2024 Qatar Grand Prix
+HUL,9.0,0 days 00:01:27.812000,2.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+HUL,10.0,0 days 00:01:28.286000,2.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+HUL,11.0,0 days 00:01:28.031000,2.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+HUL,12.0,0 days 00:01:28.229000,2.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+HUL,13.0,0 days 00:01:27.908000,2.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+HUL,14.0,0 days 00:01:27.442000,2.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+HUL,15.0,0 days 00:01:27.232000,2.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+HUL,16.0,0 days 00:01:26.897000,2.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+HUL,17.0,0 days 00:01:27.481000,2.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+HUL,18.0,0 days 00:01:27.808000,2.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+HUL,19.0,0 days 00:01:27.227000,2.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+HUL,20.0,0 days 00:01:27.237000,2.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+HUL,21.0,0 days 00:01:27.327000,2.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+HUL,22.0,0 days 00:01:27.214000,2.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+HUL,23.0,0 days 00:01:27.300000,2.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+HUL,24.0,0 days 00:01:27.021000,2.0,HARD,23.0,,,1,True,2024 Qatar Grand Prix
+HUL,25.0,0 days 00:01:26.647000,2.0,HARD,24.0,,,1,True,2024 Qatar Grand Prix
+HUL,26.0,0 days 00:01:26.568000,2.0,HARD,25.0,,,1,True,2024 Qatar Grand Prix
+HUL,27.0,0 days 00:01:26.737000,2.0,HARD,26.0,,,1,True,2024 Qatar Grand Prix
+HUL,28.0,0 days 00:01:26.235000,2.0,HARD,27.0,,,1,True,2024 Qatar Grand Prix
+HUL,29.0,0 days 00:01:26.334000,2.0,HARD,28.0,,,12,True,2024 Qatar Grand Prix
+HUL,30.0,0 days 00:01:26.595000,2.0,HARD,29.0,,,1,True,2024 Qatar Grand Prix
+HUL,31.0,0 days 00:01:30.767000,2.0,HARD,30.0,0 days 01:43:25.808000,,1,False,2024 Qatar Grand Prix
+HUL,32.0,0 days 00:01:46.841000,3.0,MEDIUM,1.0,,0 days 01:43:54.150000,1,False,2024 Qatar Grand Prix
+HUL,33.0,0 days 00:01:25.767000,3.0,MEDIUM,2.0,,,1,True,2024 Qatar Grand Prix
+HUL,34.0,0 days 00:01:34.689000,3.0,MEDIUM,3.0,,,14,False,2024 Qatar Grand Prix
+HUL,35.0,0 days 00:01:58.789000,3.0,MEDIUM,4.0,,,4,False,2024 Qatar Grand Prix
+HUL,36.0,0 days 00:01:56.135000,3.0,MEDIUM,5.0,0 days 01:52:07.597000,,4,False,2024 Qatar Grand Prix
+HUL,37.0,0 days 00:01:59.627000,4.0,MEDIUM,6.0,0 days 01:54:05.578000,0 days 01:52:31.352000,4,False,2024 Qatar Grand Prix
+HUL,38.0,0 days 00:02:24.972000,5.0,MEDIUM,7.0,,0 days 01:54:43.295000,4,False,2024 Qatar Grand Prix
+HUL,39.0,0 days 00:02:07.982000,5.0,MEDIUM,8.0,,,41,False,2024 Qatar Grand Prix
+HUL,40.0,,5.0,MEDIUM,9.0,,,1264,False,2024 Qatar Grand Prix
+LAW,1.0,0 days 00:02:13.331000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+LAW,2.0,0 days 00:02:25.297000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+LAW,3.0,0 days 00:02:18.396000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+LAW,4.0,0 days 00:02:10.850000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+LAW,5.0,0 days 00:01:37.350000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+LAW,6.0,0 days 00:01:29.548000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+LAW,7.0,0 days 00:01:28.165000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+LAW,8.0,0 days 00:01:28.159000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+LAW,9.0,0 days 00:01:27.660000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+LAW,10.0,0 days 00:01:28.209000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+LAW,11.0,0 days 00:01:28.037000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+LAW,12.0,0 days 00:01:28.110000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+LAW,13.0,0 days 00:01:28.275000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+LAW,14.0,0 days 00:01:27.703000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+LAW,15.0,0 days 00:01:27.692000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+LAW,16.0,0 days 00:01:27.514000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+LAW,17.0,0 days 00:01:27.411000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+LAW,18.0,0 days 00:01:27.362000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+LAW,19.0,0 days 00:01:27.288000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+LAW,20.0,0 days 00:01:27.111000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+LAW,21.0,0 days 00:01:27.143000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+LAW,22.0,0 days 00:01:27.107000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+LAW,23.0,0 days 00:01:26.886000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+LAW,24.0,0 days 00:01:27.019000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+LAW,25.0,0 days 00:01:27.045000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+LAW,26.0,0 days 00:01:26.915000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+LAW,27.0,0 days 00:01:26.560000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+LAW,28.0,0 days 00:01:26.533000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+LAW,29.0,0 days 00:01:26.446000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+LAW,30.0,0 days 00:01:26.642000,1.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+LAW,31.0,0 days 00:01:26.242000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+LAW,32.0,0 days 00:01:26.264000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+LAW,33.0,0 days 00:01:26.219000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+LAW,34.0,0 days 00:01:26.194000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+LAW,35.0,0 days 00:02:03.205000,1.0,MEDIUM,35.0,0 days 01:49:45.964000,,14,False,2024 Qatar Grand Prix
+LAW,36.0,0 days 00:02:39.436000,2.0,HARD,1.0,0 days 01:52:25.437000,0 days 01:50:31.009000,4,False,2024 Qatar Grand Prix
+LAW,37.0,0 days 00:01:55.739000,3.0,HARD,2.0,0 days 01:54:21.128000,0 days 01:52:48.202000,4,False,2024 Qatar Grand Prix
+LAW,38.0,0 days 00:02:14.297000,4.0,HARD,3.0,,0 days 01:54:47.925000,4,False,2024 Qatar Grand Prix
+LAW,39.0,0 days 00:02:05.703000,4.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+LAW,40.0,0 days 00:02:00.647000,4.0,HARD,5.0,0 days 02:00:41.796000,,1264,False,2024 Qatar Grand Prix
+LAW,41.0,0 days 00:02:15.917000,5.0,SOFT,1.0,,0 days 02:01:16.509000,4,False,2024 Qatar Grand Prix
+LAW,42.0,0 days 00:02:08.759000,5.0,SOFT,2.0,,,41,False,2024 Qatar Grand Prix
+LAW,43.0,0 days 00:01:29.070000,5.0,SOFT,3.0,,,1,True,2024 Qatar Grand Prix
+LAW,44.0,0 days 00:01:27.600000,5.0,SOFT,4.0,,,1,True,2024 Qatar Grand Prix
+LAW,45.0,0 days 00:01:26.207000,5.0,SOFT,5.0,,,1,True,2024 Qatar Grand Prix
+LAW,46.0,0 days 00:01:26.076000,5.0,SOFT,6.0,,,1,True,2024 Qatar Grand Prix
+LAW,47.0,0 days 00:01:26.424000,5.0,SOFT,7.0,,,1,True,2024 Qatar Grand Prix
+LAW,48.0,0 days 00:01:26.369000,5.0,SOFT,8.0,,,1,True,2024 Qatar Grand Prix
+LAW,49.0,0 days 00:01:26.753000,5.0,SOFT,9.0,,,1,True,2024 Qatar Grand Prix
+LAW,50.0,0 days 00:01:27.637000,5.0,SOFT,10.0,,,1,True,2024 Qatar Grand Prix
+LAW,51.0,0 days 00:01:28.245000,5.0,SOFT,11.0,,,1,True,2024 Qatar Grand Prix
+LAW,52.0,0 days 00:01:27.612000,5.0,SOFT,12.0,,,1,True,2024 Qatar Grand Prix
+LAW,53.0,0 days 00:01:27.521000,5.0,SOFT,13.0,,,1,True,2024 Qatar Grand Prix
+LAW,54.0,0 days 00:01:27.690000,5.0,SOFT,14.0,,,1,True,2024 Qatar Grand Prix
+LAW,55.0,0 days 00:01:27.540000,5.0,SOFT,15.0,,,1,True,2024 Qatar Grand Prix
+LAW,56.0,0 days 00:01:26.327000,5.0,SOFT,16.0,,,1,True,2024 Qatar Grand Prix
+LAW,57.0,0 days 00:01:26.522000,5.0,SOFT,17.0,,,1,True,2024 Qatar Grand Prix
+OCO,1.0,,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+NOR,1.0,0 days 00:01:53.635000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+NOR,2.0,0 days 00:02:21.280000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+NOR,3.0,0 days 00:02:17.622000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+NOR,4.0,0 days 00:02:31.036000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+NOR,5.0,0 days 00:01:27.175000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+NOR,6.0,0 days 00:01:26.683000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+NOR,7.0,0 days 00:01:26.500000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+NOR,8.0,0 days 00:01:26.668000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+NOR,9.0,0 days 00:01:26.344000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+NOR,10.0,0 days 00:01:25.972000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+NOR,11.0,0 days 00:01:25.985000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+NOR,12.0,0 days 00:01:25.813000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+NOR,13.0,0 days 00:01:25.794000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+NOR,14.0,0 days 00:01:25.924000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+NOR,15.0,0 days 00:01:25.535000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+NOR,16.0,0 days 00:01:25.508000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+NOR,17.0,0 days 00:01:25.390000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+NOR,18.0,0 days 00:01:25.253000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+NOR,19.0,0 days 00:01:25.276000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+NOR,20.0,0 days 00:01:25.017000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+NOR,21.0,0 days 00:01:24.997000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+NOR,22.0,0 days 00:01:24.865000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+NOR,23.0,0 days 00:01:24.977000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+NOR,24.0,0 days 00:01:24.670000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+NOR,25.0,0 days 00:01:24.721000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+NOR,26.0,0 days 00:01:24.537000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+NOR,27.0,0 days 00:01:24.861000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+NOR,28.0,0 days 00:01:24.751000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+NOR,29.0,0 days 00:01:24.915000,1.0,MEDIUM,29.0,,,1,True,2024 Qatar Grand Prix
+NOR,30.0,0 days 00:01:24.556000,1.0,MEDIUM,30.0,,,12,True,2024 Qatar Grand Prix
+NOR,31.0,0 days 00:01:24.794000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+NOR,32.0,0 days 00:01:24.650000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+NOR,33.0,0 days 00:01:24.960000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+NOR,34.0,0 days 00:01:24.562000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+NOR,35.0,0 days 00:01:33.654000,1.0,MEDIUM,35.0,0 days 01:48:04.951000,,14,False,2024 Qatar Grand Prix
+NOR,36.0,0 days 00:02:50.429000,2.0,HARD,1.0,0 days 01:50:54.535000,0 days 01:48:33.018000,4,False,2024 Qatar Grand Prix
+NOR,37.0,0 days 00:02:47.290000,3.0,HARD,2.0,0 days 01:53:41.289000,0 days 01:51:20.116000,4,False,2024 Qatar Grand Prix
+NOR,38.0,0 days 00:02:29.162000,4.0,HARD,3.0,,0 days 01:54:10.143000,4,False,2024 Qatar Grand Prix
+NOR,39.0,0 days 00:02:24.447000,4.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+NOR,40.0,0 days 00:01:39.808000,4.0,HARD,5.0,,,1264,False,2024 Qatar Grand Prix
+NOR,41.0,0 days 00:02:17.190000,4.0,HARD,6.0,,,4,False,2024 Qatar Grand Prix
+NOR,42.0,0 days 00:02:28.012000,4.0,HARD,7.0,,,41,False,2024 Qatar Grand Prix
+NOR,43.0,0 days 00:01:24.627000,4.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+NOR,44.0,0 days 00:01:23.473000,4.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+NOR,45.0,0 days 00:01:27.666000,4.0,HARD,10.0,0 days 02:09:17.138000,,1,False,2024 Qatar Grand Prix
+NOR,46.0,0 days 00:01:52.677000,5.0,HARD,11.0,,0 days 02:09:53.161000,1,False,2024 Qatar Grand Prix
+NOR,47.0,0 days 00:01:22.936000,5.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+NOR,48.0,0 days 00:01:22.640000,5.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+NOR,49.0,0 days 00:01:22.822000,5.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+NOR,50.0,0 days 00:01:24.692000,5.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+NOR,51.0,0 days 00:01:25.197000,5.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+NOR,52.0,0 days 00:01:22.928000,5.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+NOR,53.0,0 days 00:01:25.089000,5.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+NOR,54.0,0 days 00:01:22.471000,5.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+NOR,55.0,0 days 00:01:22.994000,5.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+NOR,56.0,0 days 00:01:22.384000,5.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+NOR,57.0,0 days 00:01:23.271000,5.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+COL,1.0,,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+HAM,1.0,0 days 00:02:04.279000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+HAM,2.0,0 days 00:02:24.030000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+HAM,3.0,0 days 00:02:18.930000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+HAM,4.0,0 days 00:02:19.017000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+HAM,5.0,0 days 00:01:29.473000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+HAM,6.0,0 days 00:01:28.084000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+HAM,7.0,0 days 00:01:27.872000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+HAM,8.0,0 days 00:01:27.043000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+HAM,9.0,0 days 00:01:26.983000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+HAM,10.0,0 days 00:01:27.154000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+HAM,11.0,0 days 00:01:26.816000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+HAM,12.0,0 days 00:01:26.532000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+HAM,13.0,0 days 00:01:26.514000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+HAM,14.0,0 days 00:01:26.558000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+HAM,15.0,0 days 00:01:26.800000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+HAM,16.0,0 days 00:01:26.585000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+HAM,17.0,0 days 00:01:26.276000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+HAM,18.0,0 days 00:01:26.470000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+HAM,19.0,0 days 00:01:26.323000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+HAM,20.0,0 days 00:01:26.383000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+HAM,21.0,0 days 00:01:26.026000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+HAM,22.0,0 days 00:01:26.189000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+HAM,23.0,0 days 00:01:25.618000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+HAM,24.0,0 days 00:01:25.734000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+HAM,25.0,0 days 00:01:25.378000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+HAM,26.0,0 days 00:01:25.326000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+HAM,27.0,0 days 00:01:25.227000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+HAM,28.0,0 days 00:01:26.598000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+HAM,29.0,0 days 00:01:25.250000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+HAM,30.0,0 days 00:01:25.396000,1.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+HAM,31.0,0 days 00:01:25.272000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+HAM,32.0,0 days 00:01:25.253000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+HAM,33.0,0 days 00:01:25.713000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+HAM,34.0,0 days 00:02:16.781000,1.0,MEDIUM,34.0,0 days 01:47:53.841000,,14,False,2024 Qatar Grand Prix
+HAM,35.0,0 days 00:02:57.756000,2.0,HARD,1.0,0 days 01:50:51.672000,0 days 01:48:31.837000,4,False,2024 Qatar Grand Prix
+HAM,36.0,0 days 00:02:49.975000,3.0,HARD,2.0,0 days 01:53:40.728000,0 days 01:51:15.301000,4,False,2024 Qatar Grand Prix
+HAM,37.0,0 days 00:02:00.881000,4.0,HARD,3.0,,0 days 01:54:07.591000,4,False,2024 Qatar Grand Prix
+HAM,38.0,0 days 00:01:26.953000,4.0,HARD,4.0,,,4,False,2024 Qatar Grand Prix
+HAM,39.0,0 days 00:01:31.819000,4.0,HARD,5.0,,,41,False,2024 Qatar Grand Prix
+HAM,40.0,0 days 00:01:54.351000,4.0,HARD,6.0,,,1264,False,2024 Qatar Grand Prix
+HAM,41.0,0 days 00:02:14.586000,4.0,HARD,7.0,,,4,False,2024 Qatar Grand Prix
+HAM,42.0,0 days 00:02:15.024000,4.0,HARD,8.0,,,41,False,2024 Qatar Grand Prix
+HAM,43.0,0 days 00:01:29.654000,4.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+HAM,44.0,0 days 00:01:27.093000,4.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+HAM,45.0,0 days 00:01:25.280000,4.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+HAM,46.0,0 days 00:01:24.726000,4.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+HAM,47.0,0 days 00:01:29.954000,4.0,HARD,13.0,0 days 02:12:22.075000,,1,False,2024 Qatar Grand Prix
+HAM,48.0,0 days 00:01:42.410000,5.0,HARD,14.0,,0 days 02:12:44.810000,1,False,2024 Qatar Grand Prix
+HAM,49.0,0 days 00:01:25.096000,5.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+HAM,50.0,0 days 00:01:24.806000,5.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+HAM,51.0,0 days 00:01:24.462000,5.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+HAM,52.0,0 days 00:01:23.865000,5.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+HAM,53.0,0 days 00:01:24.044000,5.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+HAM,54.0,0 days 00:01:27.079000,5.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+HAM,55.0,0 days 00:01:24.250000,5.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+HAM,56.0,0 days 00:01:24.412000,5.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+HAM,57.0,0 days 00:01:25.086000,5.0,HARD,23.0,,,1,True,2024 Qatar Grand Prix
+SAI,1.0,0 days 00:01:59.394000,1.0,MEDIUM,2.0,,,124,False,2024 Qatar Grand Prix
+SAI,2.0,0 days 00:02:23.307000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+SAI,3.0,0 days 00:02:17.994000,1.0,MEDIUM,4.0,,,4,False,2024 Qatar Grand Prix
+SAI,4.0,0 days 00:02:24.487000,1.0,MEDIUM,5.0,,,41,False,2024 Qatar Grand Prix
+SAI,5.0,0 days 00:01:29.355000,1.0,MEDIUM,6.0,,,12,True,2024 Qatar Grand Prix
+SAI,6.0,0 days 00:01:27.634000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+SAI,7.0,0 days 00:01:27.189000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+SAI,8.0,0 days 00:01:27.142000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+SAI,9.0,0 days 00:01:26.794000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+SAI,10.0,0 days 00:01:26.466000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+SAI,11.0,0 days 00:01:26.378000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+SAI,12.0,0 days 00:01:26.223000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+SAI,13.0,0 days 00:01:26.126000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+SAI,14.0,0 days 00:01:26.190000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+SAI,15.0,0 days 00:01:26.112000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+SAI,16.0,0 days 00:01:25.887000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+SAI,17.0,0 days 00:01:25.873000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+SAI,18.0,0 days 00:01:25.568000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+SAI,19.0,0 days 00:01:25.852000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+SAI,20.0,0 days 00:01:25.559000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+SAI,21.0,0 days 00:01:25.369000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+SAI,22.0,0 days 00:01:25.353000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+SAI,23.0,0 days 00:01:25.373000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+SAI,24.0,0 days 00:01:25.279000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+SAI,25.0,0 days 00:01:25.331000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+SAI,26.0,0 days 00:01:25.130000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+SAI,27.0,0 days 00:01:24.859000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+SAI,28.0,0 days 00:01:25.144000,1.0,MEDIUM,29.0,,,1,True,2024 Qatar Grand Prix
+SAI,29.0,0 days 00:01:24.982000,1.0,MEDIUM,30.0,,,12,True,2024 Qatar Grand Prix
+SAI,30.0,0 days 00:01:25.235000,1.0,MEDIUM,31.0,,,21,True,2024 Qatar Grand Prix
+SAI,31.0,0 days 00:01:24.802000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+SAI,32.0,0 days 00:01:24.885000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+SAI,33.0,0 days 00:01:25.104000,1.0,MEDIUM,34.0,,,1,True,2024 Qatar Grand Prix
+SAI,34.0,0 days 00:01:47.696000,1.0,MEDIUM,35.0,0 days 01:47:10.076000,,1,False,2024 Qatar Grand Prix
+SAI,35.0,0 days 00:02:28.364000,2.0,HARD,1.0,,0 days 01:47:46.205000,14,False,2024 Qatar Grand Prix
+SAI,36.0,0 days 00:02:03.309000,2.0,HARD,2.0,0 days 01:51:41.912000,,4,False,2024 Qatar Grand Prix
+SAI,37.0,0 days 00:02:13.402000,3.0,HARD,3.0,0 days 01:53:53.002000,0 days 01:52:04.570000,4,False,2024 Qatar Grand Prix
+SAI,38.0,0 days 00:02:26.730000,4.0,HARD,4.0,,0 days 01:54:27.314000,4,False,2024 Qatar Grand Prix
+SAI,39.0,0 days 00:02:15.775000,4.0,HARD,5.0,,,41,False,2024 Qatar Grand Prix
+SAI,40.0,0 days 00:01:50.298000,4.0,HARD,6.0,,,1264,False,2024 Qatar Grand Prix
+SAI,41.0,0 days 00:02:13.053000,4.0,HARD,7.0,,,4,False,2024 Qatar Grand Prix
+SAI,42.0,0 days 00:02:22.050000,4.0,HARD,8.0,,,41,False,2024 Qatar Grand Prix
+SAI,43.0,0 days 00:01:27.686000,4.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+SAI,44.0,0 days 00:01:25.236000,4.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+SAI,45.0,0 days 00:01:24.607000,4.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+SAI,46.0,0 days 00:01:24.170000,4.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+SAI,47.0,0 days 00:01:24.445000,4.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+SAI,48.0,0 days 00:01:24.094000,4.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+SAI,49.0,0 days 00:01:23.890000,4.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+SAI,50.0,0 days 00:01:23.858000,4.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+SAI,51.0,0 days 00:01:24.922000,4.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+SAI,52.0,0 days 00:01:23.465000,4.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+SAI,53.0,0 days 00:01:23.620000,4.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+SAI,54.0,0 days 00:01:23.745000,4.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+SAI,55.0,0 days 00:01:24.559000,4.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+SAI,56.0,0 days 00:01:23.544000,4.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+SAI,57.0,0 days 00:01:23.905000,4.0,HARD,23.0,,,1,True,2024 Qatar Grand Prix
+RUS,1.0,0 days 00:01:55.631000,1.0,MEDIUM,2.0,,,124,False,2024 Qatar Grand Prix
+RUS,2.0,0 days 00:02:21.375000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+RUS,3.0,0 days 00:02:17.726000,1.0,MEDIUM,4.0,,,4,False,2024 Qatar Grand Prix
+RUS,4.0,0 days 00:02:29.191000,1.0,MEDIUM,5.0,,,41,False,2024 Qatar Grand Prix
+RUS,5.0,0 days 00:01:27.948000,1.0,MEDIUM,6.0,,,12,True,2024 Qatar Grand Prix
+RUS,6.0,0 days 00:01:26.797000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+RUS,7.0,0 days 00:01:26.561000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+RUS,8.0,0 days 00:01:26.433000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+RUS,9.0,0 days 00:01:26.498000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+RUS,10.0,0 days 00:01:26.274000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+RUS,11.0,0 days 00:01:26.214000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+RUS,12.0,0 days 00:01:25.989000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+RUS,13.0,0 days 00:01:26.182000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+RUS,14.0,0 days 00:01:26.240000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+RUS,15.0,0 days 00:01:25.958000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+RUS,16.0,0 days 00:01:26.022000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+RUS,17.0,0 days 00:01:25.749000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+RUS,18.0,0 days 00:01:25.560000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+RUS,19.0,0 days 00:01:25.546000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+RUS,20.0,0 days 00:01:25.760000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+RUS,21.0,0 days 00:01:25.721000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+RUS,22.0,0 days 00:01:25.576000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+RUS,23.0,0 days 00:01:29.591000,1.0,MEDIUM,24.0,0 days 01:31:10.674000,,1,False,2024 Qatar Grand Prix
+RUS,24.0,0 days 00:01:53.294000,2.0,HARD,1.0,,0 days 01:31:42.975000,1,False,2024 Qatar Grand Prix
+RUS,25.0,0 days 00:01:25.514000,2.0,HARD,2.0,,,1,True,2024 Qatar Grand Prix
+RUS,26.0,0 days 00:01:25.973000,2.0,HARD,3.0,,,1,True,2024 Qatar Grand Prix
+RUS,27.0,0 days 00:01:26.155000,2.0,HARD,4.0,,,1,True,2024 Qatar Grand Prix
+RUS,28.0,0 days 00:01:25.867000,2.0,HARD,5.0,,,1,True,2024 Qatar Grand Prix
+RUS,29.0,0 days 00:01:25.916000,2.0,HARD,6.0,,,12,True,2024 Qatar Grand Prix
+RUS,30.0,0 days 00:01:26.145000,2.0,HARD,7.0,,,1,True,2024 Qatar Grand Prix
+RUS,31.0,0 days 00:01:25.811000,2.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+RUS,32.0,0 days 00:01:25.583000,2.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+RUS,33.0,0 days 00:01:25.498000,2.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+RUS,34.0,0 days 00:01:25.972000,2.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+RUS,35.0,0 days 00:01:54.752000,2.0,HARD,12.0,0 days 01:49:17.226000,,14,False,2024 Qatar Grand Prix
+RUS,36.0,0 days 00:02:22.188000,3.0,HARD,1.0,0 days 01:51:39.334000,0 days 01:49:45.023000,4,False,2024 Qatar Grand Prix
+RUS,37.0,0 days 00:02:14.784000,4.0,HARD,2.0,0 days 01:53:51.621000,0 days 01:52:02.059000,4,False,2024 Qatar Grand Prix
+RUS,38.0,0 days 00:02:26.380000,5.0,HARD,3.0,,0 days 01:54:25.703000,4,False,2024 Qatar Grand Prix
+RUS,39.0,0 days 00:02:17.029000,5.0,HARD,4.0,,,41,False,2024 Qatar Grand Prix
+RUS,40.0,0 days 00:01:46.275000,5.0,HARD,5.0,,,1264,False,2024 Qatar Grand Prix
+RUS,41.0,0 days 00:02:14.121000,5.0,HARD,6.0,,,4,False,2024 Qatar Grand Prix
+RUS,42.0,0 days 00:02:24.716000,5.0,HARD,7.0,,,41,False,2024 Qatar Grand Prix
+RUS,43.0,0 days 00:01:26.371000,5.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+RUS,44.0,0 days 00:01:24.644000,5.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+RUS,45.0,0 days 00:01:24.010000,5.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+RUS,46.0,0 days 00:01:23.614000,5.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+RUS,47.0,0 days 00:01:23.889000,5.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+RUS,48.0,0 days 00:01:23.796000,5.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+RUS,49.0,0 days 00:01:23.744000,5.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+RUS,50.0,0 days 00:01:23.355000,5.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+RUS,51.0,0 days 00:01:23.495000,5.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+RUS,52.0,0 days 00:01:23.549000,5.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+RUS,53.0,0 days 00:01:23.681000,5.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+RUS,54.0,0 days 00:01:23.560000,5.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+RUS,55.0,0 days 00:01:23.361000,5.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+RUS,56.0,0 days 00:01:23.366000,5.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+RUS,57.0,0 days 00:01:23.477000,5.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+BOT,1.0,0 days 00:02:12.082000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+BOT,2.0,0 days 00:02:24.412000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+BOT,3.0,0 days 00:02:18.818000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+BOT,4.0,0 days 00:02:12.447000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+BOT,5.0,0 days 00:01:32.024000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+BOT,6.0,0 days 00:01:29.400000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+BOT,7.0,0 days 00:01:28.250000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+BOT,8.0,0 days 00:01:28.501000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+BOT,9.0,0 days 00:01:27.855000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+BOT,10.0,0 days 00:01:27.717000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+BOT,11.0,0 days 00:01:28.141000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+BOT,12.0,0 days 00:01:27.842000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+BOT,13.0,0 days 00:01:27.753000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+BOT,14.0,0 days 00:01:27.790000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+BOT,15.0,0 days 00:01:28.029000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+BOT,16.0,0 days 00:01:27.960000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+BOT,17.0,0 days 00:01:27.339000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+BOT,18.0,0 days 00:01:27.489000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+BOT,19.0,0 days 00:01:27.160000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+BOT,20.0,0 days 00:01:26.295000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+BOT,21.0,0 days 00:01:26.958000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+BOT,22.0,0 days 00:01:26.843000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+BOT,23.0,0 days 00:01:26.299000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+BOT,24.0,0 days 00:01:30.542000,1.0,MEDIUM,24.0,0 days 01:33:14.078000,,1,False,2024 Qatar Grand Prix
+BOT,25.0,0 days 00:01:51.494000,2.0,HARD,1.0,,0 days 01:33:43.038000,1,False,2024 Qatar Grand Prix
+BOT,26.0,0 days 00:01:27.079000,2.0,HARD,2.0,,,1,True,2024 Qatar Grand Prix
+BOT,27.0,0 days 00:01:26.690000,2.0,HARD,3.0,,,1,True,2024 Qatar Grand Prix
+BOT,28.0,0 days 00:01:29.406000,2.0,HARD,4.0,,,1,True,2024 Qatar Grand Prix
+BOT,29.0,0 days 00:01:26.930000,2.0,HARD,5.0,,,12,True,2024 Qatar Grand Prix
+BOT,30.0,0 days 00:01:26.461000,2.0,HARD,6.0,,,1,True,2024 Qatar Grand Prix
+BOT,31.0,0 days 00:01:26.288000,2.0,HARD,7.0,,,1,True,2024 Qatar Grand Prix
+BOT,32.0,0 days 00:01:28.647000,2.0,HARD,8.0,,,1,True,2024 Qatar Grand Prix
+BOT,33.0,0 days 00:01:28.461000,2.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+BOT,34.0,0 days 00:01:37.515000,2.0,HARD,10.0,,,14,False,2024 Qatar Grand Prix
+BOT,35.0,0 days 00:02:30.130000,2.0,HARD,11.0,0 days 01:50:53.168000,,4,False,2024 Qatar Grand Prix
+BOT,36.0,0 days 00:02:51.060000,3.0,MEDIUM,9.0,0 days 01:53:43.053000,0 days 01:51:22.081000,4,False,2024 Qatar Grand Prix
+BOT,37.0,0 days 00:02:00.033000,4.0,MEDIUM,10.0,,0 days 01:54:11.232000,4,False,2024 Qatar Grand Prix
+BOT,38.0,0 days 00:01:28.199000,4.0,MEDIUM,11.0,,,4,False,2024 Qatar Grand Prix
+BOT,39.0,0 days 00:01:29.792000,4.0,MEDIUM,12.0,,,41,False,2024 Qatar Grand Prix
+BOT,40.0,0 days 00:01:57.286000,4.0,MEDIUM,13.0,,,1264,False,2024 Qatar Grand Prix
+BOT,41.0,0 days 00:02:12.721000,4.0,MEDIUM,14.0,,,4,False,2024 Qatar Grand Prix
+BOT,42.0,0 days 00:02:13.244000,4.0,MEDIUM,15.0,,,41,False,2024 Qatar Grand Prix
+BOT,43.0,0 days 00:01:28.386000,4.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+BOT,44.0,0 days 00:01:26.779000,4.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+BOT,45.0,0 days 00:01:26.296000,4.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+BOT,46.0,0 days 00:01:26.979000,4.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+BOT,47.0,0 days 00:01:25.920000,4.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+BOT,48.0,0 days 00:01:25.548000,4.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+BOT,49.0,0 days 00:01:25.639000,4.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+BOT,50.0,0 days 00:01:25.881000,4.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+BOT,51.0,0 days 00:01:26.352000,4.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+BOT,52.0,0 days 00:01:26.927000,4.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+BOT,53.0,0 days 00:01:25.533000,4.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+BOT,54.0,0 days 00:01:26.568000,4.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+BOT,55.0,0 days 00:01:26.051000,4.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+BOT,56.0,0 days 00:01:26.311000,4.0,MEDIUM,29.0,,,1,True,2024 Qatar Grand Prix
+BOT,57.0,0 days 00:01:27.014000,4.0,MEDIUM,30.0,,,1,True,2024 Qatar Grand Prix
+PIA,1.0,0 days 00:01:58.513000,1.0,MEDIUM,1.0,,,124,False,2024 Qatar Grand Prix
+PIA,2.0,0 days 00:02:22.913000,1.0,MEDIUM,2.0,,,4,False,2024 Qatar Grand Prix
+PIA,3.0,0 days 00:02:17.707000,1.0,MEDIUM,3.0,,,4,False,2024 Qatar Grand Prix
+PIA,4.0,0 days 00:02:25.626000,1.0,MEDIUM,4.0,,,41,False,2024 Qatar Grand Prix
+PIA,5.0,0 days 00:01:27.603000,1.0,MEDIUM,5.0,,,12,True,2024 Qatar Grand Prix
+PIA,6.0,0 days 00:01:27.020000,1.0,MEDIUM,6.0,,,1,True,2024 Qatar Grand Prix
+PIA,7.0,0 days 00:01:26.851000,1.0,MEDIUM,7.0,,,1,True,2024 Qatar Grand Prix
+PIA,8.0,0 days 00:01:26.322000,1.0,MEDIUM,8.0,,,1,True,2024 Qatar Grand Prix
+PIA,9.0,0 days 00:01:26.464000,1.0,MEDIUM,9.0,,,1,True,2024 Qatar Grand Prix
+PIA,10.0,0 days 00:01:26.169000,1.0,MEDIUM,10.0,,,1,True,2024 Qatar Grand Prix
+PIA,11.0,0 days 00:01:26.382000,1.0,MEDIUM,11.0,,,1,True,2024 Qatar Grand Prix
+PIA,12.0,0 days 00:01:26.288000,1.0,MEDIUM,12.0,,,1,True,2024 Qatar Grand Prix
+PIA,13.0,0 days 00:01:26.035000,1.0,MEDIUM,13.0,,,1,True,2024 Qatar Grand Prix
+PIA,14.0,0 days 00:01:26.056000,1.0,MEDIUM,14.0,,,1,True,2024 Qatar Grand Prix
+PIA,15.0,0 days 00:01:25.803000,1.0,MEDIUM,15.0,,,1,True,2024 Qatar Grand Prix
+PIA,16.0,0 days 00:01:26.474000,1.0,MEDIUM,16.0,,,1,True,2024 Qatar Grand Prix
+PIA,17.0,0 days 00:01:26.031000,1.0,MEDIUM,17.0,,,1,True,2024 Qatar Grand Prix
+PIA,18.0,0 days 00:01:25.703000,1.0,MEDIUM,18.0,,,1,True,2024 Qatar Grand Prix
+PIA,19.0,0 days 00:01:25.494000,1.0,MEDIUM,19.0,,,1,True,2024 Qatar Grand Prix
+PIA,20.0,0 days 00:01:25.517000,1.0,MEDIUM,20.0,,,1,True,2024 Qatar Grand Prix
+PIA,21.0,0 days 00:01:25.366000,1.0,MEDIUM,21.0,,,1,True,2024 Qatar Grand Prix
+PIA,22.0,0 days 00:01:25.218000,1.0,MEDIUM,22.0,,,1,True,2024 Qatar Grand Prix
+PIA,23.0,0 days 00:01:25.634000,1.0,MEDIUM,23.0,,,1,True,2024 Qatar Grand Prix
+PIA,24.0,0 days 00:01:24.750000,1.0,MEDIUM,24.0,,,1,True,2024 Qatar Grand Prix
+PIA,25.0,0 days 00:01:24.897000,1.0,MEDIUM,25.0,,,1,True,2024 Qatar Grand Prix
+PIA,26.0,0 days 00:01:24.898000,1.0,MEDIUM,26.0,,,1,True,2024 Qatar Grand Prix
+PIA,27.0,0 days 00:01:24.727000,1.0,MEDIUM,27.0,,,1,True,2024 Qatar Grand Prix
+PIA,28.0,0 days 00:01:24.710000,1.0,MEDIUM,28.0,,,1,True,2024 Qatar Grand Prix
+PIA,29.0,0 days 00:01:24.761000,1.0,MEDIUM,29.0,,,12,True,2024 Qatar Grand Prix
+PIA,30.0,0 days 00:01:25.129000,1.0,MEDIUM,30.0,,,21,True,2024 Qatar Grand Prix
+PIA,31.0,0 days 00:01:24.883000,1.0,MEDIUM,31.0,,,1,True,2024 Qatar Grand Prix
+PIA,32.0,0 days 00:01:24.894000,1.0,MEDIUM,32.0,,,1,True,2024 Qatar Grand Prix
+PIA,33.0,0 days 00:01:25.284000,1.0,MEDIUM,33.0,,,1,True,2024 Qatar Grand Prix
+PIA,34.0,0 days 00:01:29.340000,1.0,MEDIUM,34.0,0 days 01:46:45.634000,,1,False,2024 Qatar Grand Prix
+PIA,35.0,0 days 00:02:07.624000,2.0,HARD,1.0,,0 days 01:47:13.307000,14,False,2024 Qatar Grand Prix
+PIA,36.0,0 days 00:02:08.140000,2.0,HARD,2.0,0 days 01:51:01.345000,,4,False,2024 Qatar Grand Prix
+PIA,37.0,0 days 00:02:45.540000,3.0,HARD,3.0,0 days 01:53:46.174000,0 days 01:51:24.232000,4,False,2024 Qatar Grand Prix
+PIA,38.0,0 days 00:02:28.280000,4.0,HARD,4.0,,0 days 01:54:15.396000,4,False,2024 Qatar Grand Prix
+PIA,39.0,0 days 00:02:21.872000,4.0,HARD,5.0,,,41,False,2024 Qatar Grand Prix
+PIA,40.0,0 days 00:01:43.378000,4.0,HARD,6.0,,,1264,False,2024 Qatar Grand Prix
+PIA,41.0,0 days 00:02:15.810000,4.0,HARD,7.0,,,4,False,2024 Qatar Grand Prix
+PIA,42.0,0 days 00:02:25.878000,4.0,HARD,8.0,,,41,False,2024 Qatar Grand Prix
+PIA,43.0,0 days 00:01:26.116000,4.0,HARD,9.0,,,1,True,2024 Qatar Grand Prix
+PIA,44.0,0 days 00:01:24.301000,4.0,HARD,10.0,,,1,True,2024 Qatar Grand Prix
+PIA,45.0,0 days 00:01:23.980000,4.0,HARD,11.0,,,1,True,2024 Qatar Grand Prix
+PIA,46.0,0 days 00:01:23.909000,4.0,HARD,12.0,,,1,True,2024 Qatar Grand Prix
+PIA,47.0,0 days 00:01:23.568000,4.0,HARD,13.0,,,1,True,2024 Qatar Grand Prix
+PIA,48.0,0 days 00:01:23.624000,4.0,HARD,14.0,,,1,True,2024 Qatar Grand Prix
+PIA,49.0,0 days 00:01:23.623000,4.0,HARD,15.0,,,1,True,2024 Qatar Grand Prix
+PIA,50.0,0 days 00:01:23.625000,4.0,HARD,16.0,,,1,True,2024 Qatar Grand Prix
+PIA,51.0,0 days 00:01:23.218000,4.0,HARD,17.0,,,1,True,2024 Qatar Grand Prix
+PIA,52.0,0 days 00:01:23.478000,4.0,HARD,18.0,,,1,True,2024 Qatar Grand Prix
+PIA,53.0,0 days 00:01:23.523000,4.0,HARD,19.0,,,1,True,2024 Qatar Grand Prix
+PIA,54.0,0 days 00:01:23.370000,4.0,HARD,20.0,,,1,True,2024 Qatar Grand Prix
+PIA,55.0,0 days 00:01:23.269000,4.0,HARD,21.0,,,1,True,2024 Qatar Grand Prix
+PIA,56.0,0 days 00:01:23.313000,4.0,HARD,22.0,,,1,True,2024 Qatar Grand Prix
+PIA,57.0,0 days 00:01:23.241000,4.0,HARD,23.0,,,1,True,2024 Qatar Grand Prix

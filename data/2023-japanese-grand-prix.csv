@@ -1,0 +1,881 @@
+Driver,LapNumber,LapTime,Stint,Compound,TyreLife,PitInTime,PitOutTime,TrackStatus,IsAccurate,Race
+VER,1.0,0 days 00:02:00.179000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+VER,2.0,0 days 00:02:44.317000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+VER,3.0,0 days 00:02:45.364000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+VER,4.0,0 days 00:02:55.732000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+VER,5.0,0 days 00:01:36.748000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+VER,6.0,0 days 00:01:37.837000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+VER,7.0,0 days 00:01:38.033000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+VER,8.0,0 days 00:01:38.148000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+VER,9.0,0 days 00:01:38.241000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+VER,10.0,0 days 00:01:38.301000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+VER,11.0,0 days 00:01:38.519000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+VER,12.0,0 days 00:01:38.651000,1.0,MEDIUM,12.0,,,12,True,2023 Japanese Grand Prix
+VER,13.0,0 days 00:01:38.689000,1.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+VER,14.0,0 days 00:01:59.754000,1.0,MEDIUM,14.0,,,167,False,2023 Japanese Grand Prix
+VER,15.0,0 days 00:01:38.373000,1.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+VER,16.0,0 days 00:01:41.172000,1.0,MEDIUM,16.0,0 days 01:33:30.843000,,1,False,2023 Japanese Grand Prix
+VER,17.0,0 days 00:01:58.025000,2.0,MEDIUM,1.0,,0 days 01:33:55.140000,1,False,2023 Japanese Grand Prix
+VER,18.0,0 days 00:01:37.399000,2.0,MEDIUM,2.0,,,1,True,2023 Japanese Grand Prix
+VER,19.0,0 days 00:01:37.769000,2.0,MEDIUM,3.0,,,1,True,2023 Japanese Grand Prix
+VER,20.0,0 days 00:01:37.344000,2.0,MEDIUM,4.0,,,1,True,2023 Japanese Grand Prix
+VER,21.0,0 days 00:01:37.565000,2.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+VER,22.0,0 days 00:01:37.592000,2.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+VER,23.0,0 days 00:01:37.722000,2.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+VER,24.0,0 days 00:01:37.714000,2.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+VER,25.0,0 days 00:01:37.946000,2.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+VER,26.0,0 days 00:01:37.903000,2.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+VER,27.0,0 days 00:01:37.865000,2.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+VER,28.0,0 days 00:01:37.558000,2.0,MEDIUM,12.0,,,1,True,2023 Japanese Grand Prix
+VER,29.0,0 days 00:01:37.424000,2.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+VER,30.0,0 days 00:01:37.599000,2.0,MEDIUM,14.0,,,1,True,2023 Japanese Grand Prix
+VER,31.0,0 days 00:01:37.599000,2.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+VER,32.0,0 days 00:01:37.920000,2.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+VER,33.0,0 days 00:01:37.655000,2.0,MEDIUM,17.0,,,1,True,2023 Japanese Grand Prix
+VER,34.0,0 days 00:01:37.733000,2.0,MEDIUM,18.0,,,1,True,2023 Japanese Grand Prix
+VER,35.0,0 days 00:01:37.788000,2.0,MEDIUM,19.0,,,1,True,2023 Japanese Grand Prix
+VER,36.0,0 days 00:01:37.820000,2.0,MEDIUM,20.0,,,1,True,2023 Japanese Grand Prix
+VER,37.0,0 days 00:01:40.264000,2.0,MEDIUM,21.0,0 days 02:08:05.056000,,1,False,2023 Japanese Grand Prix
+VER,38.0,0 days 00:01:56.078000,3.0,HARD,1.0,,0 days 02:08:28.728000,1,False,2023 Japanese Grand Prix
+VER,39.0,0 days 00:01:34.183000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+VER,40.0,0 days 00:01:35.914000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+VER,41.0,0 days 00:01:35.433000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+VER,42.0,0 days 00:01:35.248000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+VER,43.0,0 days 00:01:35.969000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+VER,44.0,0 days 00:01:35.462000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+VER,45.0,0 days 00:01:35.915000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+VER,46.0,0 days 00:01:35.983000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+VER,47.0,0 days 00:01:36.220000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+VER,48.0,0 days 00:01:36.198000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+VER,49.0,0 days 00:01:36.689000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+VER,50.0,0 days 00:01:36.877000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+VER,51.0,0 days 00:01:36.640000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+VER,52.0,0 days 00:01:37.050000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+VER,53.0,0 days 00:01:36.300000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+NOR,1.0,0 days 00:02:03.324000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+NOR,2.0,0 days 00:02:43.423000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+NOR,3.0,0 days 00:02:45.029000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+NOR,4.0,0 days 00:02:54.571000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+NOR,5.0,0 days 00:01:37.660000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+NOR,6.0,0 days 00:01:38.158000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+NOR,7.0,0 days 00:01:38.394000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+NOR,8.0,0 days 00:01:38.506000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+NOR,9.0,0 days 00:01:38.578000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+NOR,10.0,0 days 00:01:39.012000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+NOR,11.0,0 days 00:01:39.069000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+NOR,12.0,0 days 00:01:39.213000,1.0,MEDIUM,12.0,,,12,True,2023 Japanese Grand Prix
+NOR,13.0,0 days 00:01:39.156000,1.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+NOR,14.0,0 days 00:02:03.597000,1.0,MEDIUM,14.0,,,167,False,2023 Japanese Grand Prix
+NOR,15.0,0 days 00:01:39.107000,1.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+NOR,16.0,0 days 00:01:39.226000,1.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+NOR,17.0,0 days 00:01:41.240000,1.0,MEDIUM,17.0,0 days 01:35:19.966000,,1,False,2023 Japanese Grand Prix
+NOR,18.0,0 days 00:01:58.123000,2.0,HARD,1.0,,0 days 01:35:43.497000,1,False,2023 Japanese Grand Prix
+NOR,19.0,0 days 00:01:36.689000,2.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+NOR,20.0,0 days 00:01:37.776000,2.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+NOR,21.0,0 days 00:01:37.553000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+NOR,22.0,0 days 00:01:37.646000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+NOR,23.0,0 days 00:01:38.064000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+NOR,24.0,0 days 00:01:38.137000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+NOR,25.0,0 days 00:01:38.372000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+NOR,26.0,0 days 00:01:38.793000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+NOR,27.0,0 days 00:01:37.402000,2.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+NOR,28.0,0 days 00:01:38.019000,2.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+NOR,29.0,0 days 00:01:37.757000,2.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+NOR,30.0,0 days 00:01:38.037000,2.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+NOR,31.0,0 days 00:01:37.700000,2.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+NOR,32.0,0 days 00:01:38.445000,2.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+NOR,33.0,0 days 00:01:37.952000,2.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+NOR,34.0,0 days 00:01:38.003000,2.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+NOR,35.0,0 days 00:01:37.860000,2.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+NOR,36.0,0 days 00:01:40.106000,2.0,HARD,19.0,0 days 02:06:42.402000,,1,False,2023 Japanese Grand Prix
+NOR,37.0,0 days 00:01:56.781000,3.0,HARD,1.0,,0 days 02:07:05.604000,1,False,2023 Japanese Grand Prix
+NOR,38.0,0 days 00:01:36.003000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+NOR,39.0,0 days 00:01:35.972000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+NOR,40.0,0 days 00:01:35.247000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+NOR,41.0,0 days 00:01:35.823000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+NOR,42.0,0 days 00:01:35.844000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+NOR,43.0,0 days 00:01:36.052000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+NOR,44.0,0 days 00:01:36.059000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+NOR,45.0,0 days 00:01:36.078000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+NOR,46.0,0 days 00:01:36.378000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+NOR,47.0,0 days 00:01:36.411000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+NOR,48.0,0 days 00:01:36.587000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+NOR,49.0,0 days 00:01:37.728000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+NOR,50.0,0 days 00:01:36.942000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+NOR,51.0,0 days 00:01:36.741000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+NOR,52.0,0 days 00:01:36.710000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+NOR,53.0,0 days 00:01:36.755000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+PIA,1.0,0 days 00:02:04.940000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+PIA,2.0,0 days 00:02:43.301000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+PIA,3.0,0 days 00:02:45.532000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+PIA,4.0,0 days 00:02:53.187000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+PIA,5.0,0 days 00:01:38.676000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+PIA,6.0,0 days 00:01:38.820000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+PIA,7.0,0 days 00:01:38.787000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+PIA,8.0,0 days 00:01:38.876000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+PIA,9.0,0 days 00:01:39.150000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+PIA,10.0,0 days 00:01:39.231000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+PIA,11.0,0 days 00:01:39.333000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+PIA,12.0,0 days 00:01:39.715000,1.0,MEDIUM,12.0,,,12,True,2023 Japanese Grand Prix
+PIA,13.0,0 days 00:01:41.400000,1.0,MEDIUM,13.0,0 days 01:28:23.755000,,1,False,2023 Japanese Grand Prix
+PIA,14.0,0 days 00:02:13.847000,2.0,HARD,1.0,,0 days 01:28:48.129000,167,False,2023 Japanese Grand Prix
+PIA,15.0,0 days 00:01:38.405000,2.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+PIA,16.0,0 days 00:01:38.440000,2.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+PIA,17.0,0 days 00:01:38.669000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+PIA,18.0,0 days 00:01:38.622000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+PIA,19.0,0 days 00:01:38.574000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+PIA,20.0,0 days 00:01:38.706000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+PIA,21.0,0 days 00:01:38.263000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+PIA,22.0,0 days 00:01:38.265000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+PIA,23.0,0 days 00:01:38.732000,2.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+PIA,24.0,0 days 00:01:39.112000,2.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+PIA,25.0,0 days 00:01:38.541000,2.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+PIA,26.0,0 days 00:01:38.935000,2.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+PIA,27.0,0 days 00:01:39.779000,2.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+PIA,28.0,0 days 00:01:38.697000,2.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+PIA,29.0,0 days 00:01:38.698000,2.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+PIA,30.0,0 days 00:01:38.557000,2.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+PIA,31.0,0 days 00:01:38.621000,2.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+PIA,32.0,0 days 00:01:38.458000,2.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+PIA,33.0,0 days 00:01:38.506000,2.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+PIA,34.0,0 days 00:01:38.117000,2.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+PIA,35.0,0 days 00:01:40.575000,2.0,HARD,22.0,0 days 02:05:10.888000,,1,False,2023 Japanese Grand Prix
+PIA,36.0,0 days 00:01:57.096000,3.0,HARD,1.0,,0 days 02:05:33.981000,1,False,2023 Japanese Grand Prix
+PIA,37.0,0 days 00:01:36.632000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+PIA,38.0,0 days 00:01:36.328000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+PIA,39.0,0 days 00:01:36.597000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+PIA,40.0,0 days 00:01:36.741000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+PIA,41.0,0 days 00:01:37.882000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+PIA,42.0,0 days 00:01:36.848000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+PIA,43.0,0 days 00:01:37.251000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+PIA,44.0,0 days 00:01:37.843000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+PIA,45.0,0 days 00:01:37.296000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+PIA,46.0,0 days 00:01:36.459000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+PIA,47.0,0 days 00:01:36.704000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+PIA,48.0,0 days 00:01:36.880000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+PIA,49.0,0 days 00:01:37.117000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+PIA,50.0,0 days 00:01:37.131000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+PIA,51.0,0 days 00:01:37.231000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+PIA,52.0,0 days 00:01:37.795000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+PIA,53.0,0 days 00:01:37.017000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+LEC,1.0,0 days 00:02:06.863000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+LEC,2.0,0 days 00:02:42.850000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+LEC,3.0,0 days 00:02:46.326000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+LEC,4.0,0 days 00:02:51.405000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+LEC,5.0,0 days 00:01:38.805000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+LEC,6.0,0 days 00:01:38.924000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+LEC,7.0,0 days 00:01:39.093000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+LEC,8.0,0 days 00:01:39.086000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+LEC,9.0,0 days 00:01:39.083000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+LEC,10.0,0 days 00:01:39.310000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+LEC,11.0,0 days 00:01:39.562000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+LEC,12.0,0 days 00:01:39.641000,1.0,MEDIUM,12.0,,,12,True,2023 Japanese Grand Prix
+LEC,13.0,0 days 00:01:39.375000,1.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+LEC,14.0,0 days 00:01:58.712000,1.0,MEDIUM,14.0,,,167,False,2023 Japanese Grand Prix
+LEC,15.0,0 days 00:01:39.479000,1.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+LEC,16.0,0 days 00:01:39.648000,1.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+LEC,17.0,0 days 00:01:41.825000,1.0,MEDIUM,17.0,0 days 01:35:22.841000,,1,False,2023 Japanese Grand Prix
+LEC,18.0,0 days 00:01:57.256000,2.0,MEDIUM,1.0,,0 days 01:35:45.903000,1,False,2023 Japanese Grand Prix
+LEC,19.0,0 days 00:01:38.574000,2.0,MEDIUM,2.0,,,1,True,2023 Japanese Grand Prix
+LEC,20.0,0 days 00:01:38.169000,2.0,MEDIUM,3.0,,,1,True,2023 Japanese Grand Prix
+LEC,21.0,0 days 00:01:38.166000,2.0,MEDIUM,4.0,,,1,True,2023 Japanese Grand Prix
+LEC,22.0,0 days 00:01:37.945000,2.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+LEC,23.0,0 days 00:01:38.005000,2.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+LEC,24.0,0 days 00:01:37.880000,2.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+LEC,25.0,0 days 00:01:38.120000,2.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+LEC,26.0,0 days 00:01:38.385000,2.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+LEC,27.0,0 days 00:01:39.317000,2.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+LEC,28.0,0 days 00:01:38.586000,2.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+LEC,29.0,0 days 00:01:38.523000,2.0,MEDIUM,12.0,,,1,True,2023 Japanese Grand Prix
+LEC,30.0,0 days 00:01:38.476000,2.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+LEC,31.0,0 days 00:01:38.889000,2.0,MEDIUM,14.0,,,1,True,2023 Japanese Grand Prix
+LEC,32.0,0 days 00:01:38.661000,2.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+LEC,33.0,0 days 00:01:38.703000,2.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+LEC,34.0,0 days 00:01:41.129000,2.0,MEDIUM,17.0,0 days 02:03:37.577000,,1,False,2023 Japanese Grand Prix
+LEC,35.0,0 days 00:01:55.831000,3.0,HARD,1.0,,0 days 02:04:00.404000,1,False,2023 Japanese Grand Prix
+LEC,36.0,0 days 00:01:36.781000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+LEC,37.0,0 days 00:01:36.891000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+LEC,38.0,0 days 00:01:36.493000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+LEC,39.0,0 days 00:01:36.672000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+LEC,40.0,0 days 00:01:36.362000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+LEC,41.0,0 days 00:01:36.921000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+LEC,42.0,0 days 00:01:37.355000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+LEC,43.0,0 days 00:01:38.056000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+LEC,44.0,0 days 00:01:38.401000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+LEC,45.0,0 days 00:01:37.234000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+LEC,46.0,0 days 00:01:37.196000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+LEC,47.0,0 days 00:01:37.340000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+LEC,48.0,0 days 00:01:37.518000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+LEC,49.0,0 days 00:01:37.608000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+LEC,50.0,0 days 00:01:37.604000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+LEC,51.0,0 days 00:01:37.563000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+LEC,52.0,0 days 00:01:37.773000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+LEC,53.0,0 days 00:01:38.049000,3.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+HAM,1.0,0 days 00:02:11.543000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+HAM,2.0,0 days 00:02:41.424000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+HAM,3.0,0 days 00:02:48.338000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+HAM,4.0,0 days 00:02:47.596000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+HAM,5.0,0 days 00:01:40.176000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+HAM,6.0,0 days 00:01:38.786000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+HAM,7.0,0 days 00:01:39.274000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+HAM,8.0,0 days 00:01:39.077000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+HAM,9.0,0 days 00:01:39.706000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+HAM,10.0,0 days 00:01:39.952000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+HAM,11.0,0 days 00:01:39.650000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+HAM,12.0,0 days 00:01:39.129000,1.0,MEDIUM,12.0,,,12,True,2023 Japanese Grand Prix
+HAM,13.0,0 days 00:01:39.532000,1.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+HAM,14.0,0 days 00:01:58.763000,1.0,MEDIUM,14.0,,,167,False,2023 Japanese Grand Prix
+HAM,15.0,0 days 00:01:39.055000,1.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+HAM,16.0,0 days 00:01:43.793000,1.0,MEDIUM,16.0,0 days 01:33:48.546000,,1,False,2023 Japanese Grand Prix
+HAM,17.0,0 days 00:01:59.054000,2.0,HARD,1.0,,0 days 01:34:13.374000,1,False,2023 Japanese Grand Prix
+HAM,18.0,0 days 00:01:37.489000,2.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+HAM,19.0,0 days 00:01:37.878000,2.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+HAM,20.0,0 days 00:01:38.519000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+HAM,21.0,0 days 00:01:39.752000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+HAM,22.0,0 days 00:01:38.120000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+HAM,23.0,0 days 00:01:38.568000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+HAM,24.0,0 days 00:01:38.225000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+HAM,25.0,0 days 00:01:37.905000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+HAM,26.0,0 days 00:01:38.296000,2.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+HAM,27.0,0 days 00:01:38.337000,2.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+HAM,28.0,0 days 00:01:38.665000,2.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+HAM,29.0,0 days 00:01:38.542000,2.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+HAM,30.0,0 days 00:01:38.333000,2.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+HAM,31.0,0 days 00:01:38.866000,2.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+HAM,32.0,0 days 00:01:38.605000,2.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+HAM,33.0,0 days 00:01:38.377000,2.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+HAM,34.0,0 days 00:01:40.853000,2.0,HARD,18.0,0 days 02:03:42.967000,,1,False,2023 Japanese Grand Prix
+HAM,35.0,0 days 00:01:55.716000,3.0,HARD,1.0,,0 days 02:04:06.514000,1,False,2023 Japanese Grand Prix
+HAM,36.0,0 days 00:01:35.611000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+HAM,37.0,0 days 00:01:36.182000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+HAM,38.0,0 days 00:01:36.736000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+HAM,39.0,0 days 00:01:36.509000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+HAM,40.0,0 days 00:01:37.118000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+HAM,41.0,0 days 00:01:37.243000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+HAM,42.0,0 days 00:01:37.470000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+HAM,43.0,0 days 00:01:37.293000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+HAM,44.0,0 days 00:01:37.265000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+HAM,45.0,0 days 00:01:37.217000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+HAM,46.0,0 days 00:01:37.999000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+HAM,47.0,0 days 00:01:38.451000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+HAM,48.0,0 days 00:01:38.416000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+HAM,49.0,0 days 00:01:38.740000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+HAM,50.0,0 days 00:01:37.417000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+HAM,51.0,0 days 00:01:37.531000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+HAM,52.0,0 days 00:01:37.352000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+HAM,53.0,0 days 00:01:37.353000,3.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+SAI,1.0,0 days 00:02:07.963000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+SAI,2.0,0 days 00:02:43.193000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+SAI,3.0,0 days 00:02:46.440000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+SAI,4.0,0 days 00:02:50.286000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+SAI,5.0,0 days 00:01:38.962000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+SAI,6.0,0 days 00:01:39.170000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+SAI,7.0,0 days 00:01:39.189000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+SAI,8.0,0 days 00:01:39.108000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+SAI,9.0,0 days 00:01:39.168000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+SAI,10.0,0 days 00:01:39.441000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+SAI,11.0,0 days 00:01:39.677000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+SAI,12.0,0 days 00:01:39.614000,1.0,MEDIUM,12.0,,,12,True,2023 Japanese Grand Prix
+SAI,13.0,0 days 00:01:39.579000,1.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+SAI,14.0,0 days 00:01:58.683000,1.0,MEDIUM,14.0,,,167,False,2023 Japanese Grand Prix
+SAI,15.0,0 days 00:01:39.398000,1.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+SAI,16.0,0 days 00:01:39.513000,1.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+SAI,17.0,0 days 00:01:39.548000,1.0,MEDIUM,17.0,,,1,True,2023 Japanese Grand Prix
+SAI,18.0,0 days 00:01:41.804000,1.0,MEDIUM,18.0,0 days 01:37:03.574000,,1,False,2023 Japanese Grand Prix
+SAI,19.0,0 days 00:01:57.366000,2.0,MEDIUM,1.0,,0 days 01:37:26.526000,1,False,2023 Japanese Grand Prix
+SAI,20.0,0 days 00:01:39.188000,2.0,MEDIUM,2.0,,,1,True,2023 Japanese Grand Prix
+SAI,21.0,0 days 00:01:37.987000,2.0,MEDIUM,3.0,,,1,True,2023 Japanese Grand Prix
+SAI,22.0,0 days 00:01:37.879000,2.0,MEDIUM,4.0,,,1,True,2023 Japanese Grand Prix
+SAI,23.0,0 days 00:01:37.859000,2.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+SAI,24.0,0 days 00:01:37.889000,2.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+SAI,25.0,0 days 00:01:37.753000,2.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+SAI,26.0,0 days 00:01:38.177000,2.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+SAI,27.0,0 days 00:01:38.819000,2.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+SAI,28.0,0 days 00:01:38.681000,2.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+SAI,29.0,0 days 00:01:38.537000,2.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+SAI,30.0,0 days 00:01:38.715000,2.0,MEDIUM,12.0,,,1,True,2023 Japanese Grand Prix
+SAI,31.0,0 days 00:01:38.716000,2.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+SAI,32.0,0 days 00:01:38.726000,2.0,MEDIUM,14.0,,,1,True,2023 Japanese Grand Prix
+SAI,33.0,0 days 00:01:38.634000,2.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+SAI,34.0,0 days 00:01:38.588000,2.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+SAI,35.0,0 days 00:01:38.702000,2.0,MEDIUM,17.0,,,1,True,2023 Japanese Grand Prix
+SAI,36.0,0 days 00:01:38.452000,2.0,MEDIUM,18.0,,,1,True,2023 Japanese Grand Prix
+SAI,37.0,0 days 00:01:39.098000,2.0,MEDIUM,19.0,,,1,True,2023 Japanese Grand Prix
+SAI,38.0,0 days 00:01:41.420000,2.0,MEDIUM,20.0,0 days 02:10:14.757000,,1,False,2023 Japanese Grand Prix
+SAI,39.0,0 days 00:01:56.164000,3.0,HARD,1.0,,0 days 02:10:38.038000,1,False,2023 Japanese Grand Prix
+SAI,40.0,0 days 00:01:36.187000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+SAI,41.0,0 days 00:01:36.364000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+SAI,42.0,0 days 00:01:36.378000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+SAI,43.0,0 days 00:01:36.677000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+SAI,44.0,0 days 00:01:36.724000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+SAI,45.0,0 days 00:01:36.798000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+SAI,46.0,0 days 00:01:36.783000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+SAI,47.0,0 days 00:01:37.516000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+SAI,48.0,0 days 00:01:38.346000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+SAI,49.0,0 days 00:01:39.668000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+SAI,50.0,0 days 00:01:37.349000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+SAI,51.0,0 days 00:01:37.118000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+SAI,52.0,0 days 00:01:37.389000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+SAI,53.0,0 days 00:01:37.259000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+RUS,1.0,0 days 00:02:14.167000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+RUS,2.0,0 days 00:02:40.658000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+RUS,3.0,0 days 00:02:47.594000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+RUS,4.0,0 days 00:02:47.047000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+RUS,5.0,0 days 00:01:39.465000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+RUS,6.0,0 days 00:01:39.518000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+RUS,7.0,0 days 00:01:39.582000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+RUS,8.0,0 days 00:01:39.672000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+RUS,9.0,0 days 00:01:39.767000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+RUS,10.0,0 days 00:01:39.894000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+RUS,11.0,0 days 00:01:40.012000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+RUS,12.0,0 days 00:01:39.236000,1.0,MEDIUM,12.0,,,12,True,2023 Japanese Grand Prix
+RUS,13.0,0 days 00:01:39.213000,1.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+RUS,14.0,0 days 00:01:58.599000,1.0,MEDIUM,14.0,,,167,False,2023 Japanese Grand Prix
+RUS,15.0,0 days 00:01:38.768000,1.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+RUS,16.0,0 days 00:01:40.500000,1.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+RUS,17.0,0 days 00:01:39.130000,1.0,MEDIUM,17.0,,,1,True,2023 Japanese Grand Prix
+RUS,18.0,0 days 00:01:39.553000,1.0,MEDIUM,18.0,,,1,True,2023 Japanese Grand Prix
+RUS,19.0,0 days 00:01:40.016000,1.0,MEDIUM,19.0,,,1,True,2023 Japanese Grand Prix
+RUS,20.0,0 days 00:01:39.419000,1.0,MEDIUM,20.0,,,1,True,2023 Japanese Grand Prix
+RUS,21.0,0 days 00:01:39.559000,1.0,MEDIUM,21.0,,,1,True,2023 Japanese Grand Prix
+RUS,22.0,0 days 00:01:39.565000,1.0,MEDIUM,22.0,,,1,True,2023 Japanese Grand Prix
+RUS,23.0,0 days 00:01:39.439000,1.0,MEDIUM,23.0,,,1,True,2023 Japanese Grand Prix
+RUS,24.0,0 days 00:01:41.402000,1.0,MEDIUM,24.0,0 days 01:47:04.641000,,1,False,2023 Japanese Grand Prix
+RUS,25.0,0 days 00:01:58.114000,2.0,HARD,1.0,,0 days 01:47:28.563000,1,False,2023 Japanese Grand Prix
+RUS,26.0,0 days 00:01:38.014000,2.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+RUS,27.0,0 days 00:01:37.653000,2.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+RUS,28.0,0 days 00:01:37.678000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+RUS,29.0,0 days 00:01:37.841000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+RUS,30.0,0 days 00:01:37.951000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+RUS,31.0,0 days 00:01:38.002000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+RUS,32.0,0 days 00:01:38.196000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+RUS,33.0,0 days 00:01:38.129000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+RUS,34.0,0 days 00:01:38.097000,2.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+RUS,35.0,0 days 00:01:38.197000,2.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+RUS,36.0,0 days 00:01:37.997000,2.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+RUS,37.0,0 days 00:01:38.480000,2.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+RUS,38.0,0 days 00:01:39.043000,2.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+RUS,39.0,0 days 00:01:38.016000,2.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+RUS,40.0,0 days 00:01:37.692000,2.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+RUS,41.0,0 days 00:01:38.022000,2.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+RUS,42.0,0 days 00:01:38.579000,2.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+RUS,43.0,0 days 00:01:38.100000,2.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+RUS,44.0,0 days 00:01:38.454000,2.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+RUS,45.0,0 days 00:01:39.238000,2.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+RUS,46.0,0 days 00:01:38.440000,2.0,HARD,22.0,,,1,True,2023 Japanese Grand Prix
+RUS,47.0,0 days 00:01:38.739000,2.0,HARD,23.0,,,1,True,2023 Japanese Grand Prix
+RUS,48.0,0 days 00:01:38.356000,2.0,HARD,24.0,,,1,True,2023 Japanese Grand Prix
+RUS,49.0,0 days 00:01:40.592000,2.0,HARD,25.0,,,1,True,2023 Japanese Grand Prix
+RUS,50.0,0 days 00:01:39.679000,2.0,HARD,26.0,,,1,True,2023 Japanese Grand Prix
+RUS,51.0,0 days 00:01:39.071000,2.0,HARD,27.0,,,1,True,2023 Japanese Grand Prix
+RUS,52.0,0 days 00:01:39.055000,2.0,HARD,28.0,,,1,True,2023 Japanese Grand Prix
+RUS,53.0,0 days 00:01:38.880000,2.0,HARD,29.0,,,1,True,2023 Japanese Grand Prix
+ALO,1.0,0 days 00:02:09.194000,1.0,SOFT,4.0,,,124,False,2023 Japanese Grand Prix
+ALO,2.0,0 days 00:02:42.981000,1.0,SOFT,5.0,,,4,False,2023 Japanese Grand Prix
+ALO,3.0,0 days 00:02:46.946000,1.0,SOFT,6.0,,,4,False,2023 Japanese Grand Prix
+ALO,4.0,0 days 00:02:48.972000,1.0,SOFT,7.0,,,41,False,2023 Japanese Grand Prix
+ALO,5.0,0 days 00:01:39.508000,1.0,SOFT,8.0,,,1,True,2023 Japanese Grand Prix
+ALO,6.0,0 days 00:01:39.488000,1.0,SOFT,9.0,,,1,True,2023 Japanese Grand Prix
+ALO,7.0,0 days 00:01:39.138000,1.0,SOFT,10.0,,,1,True,2023 Japanese Grand Prix
+ALO,8.0,0 days 00:01:39.150000,1.0,SOFT,11.0,,,1,True,2023 Japanese Grand Prix
+ALO,9.0,0 days 00:01:39.884000,1.0,SOFT,12.0,,,1,True,2023 Japanese Grand Prix
+ALO,10.0,0 days 00:01:39.697000,1.0,SOFT,13.0,,,1,True,2023 Japanese Grand Prix
+ALO,11.0,0 days 00:01:42.320000,1.0,SOFT,14.0,0 days 01:25:10.086000,,1,False,2023 Japanese Grand Prix
+ALO,12.0,0 days 00:01:58.522000,2.0,HARD,1.0,,0 days 01:25:34.102000,12,False,2023 Japanese Grand Prix
+ALO,13.0,0 days 00:01:44.729000,2.0,HARD,2.0,,,16,False,2023 Japanese Grand Prix
+ALO,14.0,0 days 00:01:52.044000,2.0,HARD,3.0,,,671,False,2023 Japanese Grand Prix
+ALO,15.0,0 days 00:01:38.126000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+ALO,16.0,0 days 00:01:38.651000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+ALO,17.0,0 days 00:01:38.412000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+ALO,18.0,0 days 00:01:39.263000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+ALO,19.0,0 days 00:01:40.092000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+ALO,20.0,0 days 00:01:41.133000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+ALO,21.0,0 days 00:01:41.105000,2.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+ALO,22.0,0 days 00:01:40.041000,2.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+ALO,23.0,0 days 00:01:41.023000,2.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+ALO,24.0,0 days 00:01:39.754000,2.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+ALO,25.0,0 days 00:01:43.680000,2.0,HARD,14.0,0 days 01:49:06.717000,,1,False,2023 Japanese Grand Prix
+ALO,26.0,0 days 00:01:56.635000,3.0,HARD,1.0,,0 days 01:49:30.857000,1,False,2023 Japanese Grand Prix
+ALO,27.0,0 days 00:01:37.308000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+ALO,28.0,0 days 00:01:37.203000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+ALO,29.0,0 days 00:01:38.749000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+ALO,30.0,0 days 00:01:37.273000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+ALO,31.0,0 days 00:01:37.582000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+ALO,32.0,0 days 00:01:37.628000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+ALO,33.0,0 days 00:01:37.335000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+ALO,34.0,0 days 00:01:37.461000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+ALO,35.0,0 days 00:01:38.270000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+ALO,36.0,0 days 00:01:38.009000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+ALO,37.0,0 days 00:01:38.139000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+ALO,38.0,0 days 00:01:38.000000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+ALO,39.0,0 days 00:01:38.036000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+ALO,40.0,0 days 00:01:38.059000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+ALO,41.0,0 days 00:01:38.182000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+ALO,42.0,0 days 00:01:38.357000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+ALO,43.0,0 days 00:01:38.413000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+ALO,44.0,0 days 00:01:38.699000,3.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+ALO,45.0,0 days 00:01:38.432000,3.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+ALO,46.0,0 days 00:01:38.413000,3.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+ALO,47.0,0 days 00:01:38.637000,3.0,HARD,22.0,,,1,True,2023 Japanese Grand Prix
+ALO,48.0,0 days 00:01:38.406000,3.0,HARD,23.0,,,1,True,2023 Japanese Grand Prix
+ALO,49.0,0 days 00:01:38.809000,3.0,HARD,24.0,,,1,True,2023 Japanese Grand Prix
+ALO,50.0,0 days 00:01:39.155000,3.0,HARD,25.0,,,1,True,2023 Japanese Grand Prix
+ALO,51.0,0 days 00:01:39.221000,3.0,HARD,26.0,,,1,True,2023 Japanese Grand Prix
+ALO,52.0,0 days 00:01:39.232000,3.0,HARD,27.0,,,1,True,2023 Japanese Grand Prix
+ALO,53.0,0 days 00:01:39.650000,3.0,HARD,28.0,,,1,True,2023 Japanese Grand Prix
+OCO,1.0,0 days 00:02:41.813000,1.0,MEDIUM,1.0,0 days 01:05:44.560000,,124,False,2023 Japanese Grand Prix
+OCO,2.0,0 days 00:02:24.519000,2.0,HARD,1.0,,0 days 01:06:11.528000,4,False,2023 Japanese Grand Prix
+OCO,3.0,0 days 00:02:49.053000,2.0,HARD,2.0,,,4,False,2023 Japanese Grand Prix
+OCO,4.0,0 days 00:02:38.072000,2.0,HARD,3.0,,,41,False,2023 Japanese Grand Prix
+OCO,5.0,0 days 00:01:40.016000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+OCO,6.0,0 days 00:01:40.478000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+OCO,7.0,0 days 00:01:40.535000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+OCO,8.0,0 days 00:01:40.401000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+OCO,9.0,0 days 00:01:40.497000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+OCO,10.0,0 days 00:01:40.689000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+OCO,11.0,0 days 00:01:39.825000,2.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+OCO,12.0,0 days 00:01:40.552000,2.0,HARD,11.0,,,12,True,2023 Japanese Grand Prix
+OCO,13.0,0 days 00:01:47.894000,2.0,HARD,12.0,,,16,False,2023 Japanese Grand Prix
+OCO,14.0,0 days 00:01:51.462000,2.0,HARD,13.0,,,671,False,2023 Japanese Grand Prix
+OCO,15.0,0 days 00:01:39.631000,2.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+OCO,16.0,0 days 00:01:40.029000,2.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+OCO,17.0,0 days 00:01:39.924000,2.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+OCO,18.0,0 days 00:01:40.746000,2.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+OCO,19.0,0 days 00:01:40.621000,2.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+OCO,20.0,0 days 00:01:40.417000,2.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+OCO,21.0,0 days 00:01:40.916000,2.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+OCO,22.0,0 days 00:01:40.942000,2.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+OCO,23.0,0 days 00:01:40.263000,2.0,HARD,22.0,,,1,True,2023 Japanese Grand Prix
+OCO,24.0,0 days 00:01:40.477000,2.0,HARD,23.0,,,1,True,2023 Japanese Grand Prix
+OCO,25.0,0 days 00:01:41.252000,2.0,HARD,24.0,,,1,True,2023 Japanese Grand Prix
+OCO,26.0,0 days 00:01:40.552000,2.0,HARD,25.0,,,1,True,2023 Japanese Grand Prix
+OCO,27.0,0 days 00:01:40.489000,2.0,HARD,26.0,,,1,True,2023 Japanese Grand Prix
+OCO,28.0,0 days 00:01:42.901000,2.0,HARD,27.0,0 days 01:54:07.774000,,1,False,2023 Japanese Grand Prix
+OCO,29.0,0 days 00:01:57.871000,3.0,HARD,1.0,,0 days 01:54:31.493000,1,False,2023 Japanese Grand Prix
+OCO,30.0,0 days 00:01:37.572000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+OCO,31.0,0 days 00:01:37.978000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+OCO,32.0,0 days 00:01:37.833000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+OCO,33.0,0 days 00:01:37.853000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+OCO,34.0,0 days 00:01:37.398000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+OCO,35.0,0 days 00:01:37.848000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+OCO,36.0,0 days 00:01:37.616000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+OCO,37.0,0 days 00:01:38.094000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+OCO,38.0,0 days 00:01:37.880000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+OCO,39.0,0 days 00:01:38.026000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+OCO,40.0,0 days 00:01:37.904000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+OCO,41.0,0 days 00:01:37.773000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+OCO,42.0,0 days 00:01:37.820000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+OCO,43.0,0 days 00:01:37.793000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+OCO,44.0,0 days 00:01:38.316000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+OCO,45.0,0 days 00:01:38.198000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+OCO,46.0,0 days 00:01:40.776000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+OCO,47.0,0 days 00:01:38.758000,3.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+OCO,48.0,0 days 00:01:38.392000,3.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+OCO,49.0,0 days 00:01:38.381000,3.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+OCO,50.0,0 days 00:01:38.330000,3.0,HARD,22.0,,,1,True,2023 Japanese Grand Prix
+OCO,51.0,0 days 00:01:38.386000,3.0,HARD,23.0,,,1,True,2023 Japanese Grand Prix
+OCO,52.0,0 days 00:01:38.045000,3.0,HARD,24.0,,,1,True,2023 Japanese Grand Prix
+OCO,53.0,0 days 00:01:38.292000,3.0,HARD,25.0,,,1,True,2023 Japanese Grand Prix
+GAS,1.0,0 days 00:02:22.428000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+GAS,2.0,0 days 00:02:41.986000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+GAS,3.0,0 days 00:02:48.462000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+GAS,4.0,0 days 00:02:39.244000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+GAS,5.0,0 days 00:01:40.270000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+GAS,6.0,0 days 00:01:40.284000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+GAS,7.0,0 days 00:01:40.154000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+GAS,8.0,0 days 00:01:40.256000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+GAS,9.0,0 days 00:01:39.960000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+GAS,10.0,0 days 00:01:40.248000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+GAS,11.0,0 days 00:01:40.283000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+GAS,12.0,0 days 00:01:40.335000,1.0,MEDIUM,12.0,,,12,True,2023 Japanese Grand Prix
+GAS,13.0,0 days 00:01:43.153000,1.0,MEDIUM,13.0,,,16,False,2023 Japanese Grand Prix
+GAS,14.0,0 days 00:01:55.777000,1.0,MEDIUM,14.0,,,671,False,2023 Japanese Grand Prix
+GAS,15.0,0 days 00:01:40.886000,1.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+GAS,16.0,0 days 00:01:40.451000,1.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+GAS,17.0,0 days 00:01:40.032000,1.0,MEDIUM,17.0,,,1,True,2023 Japanese Grand Prix
+GAS,18.0,0 days 00:01:42.948000,1.0,MEDIUM,18.0,0 days 01:37:19.997000,,1,False,2023 Japanese Grand Prix
+GAS,19.0,0 days 00:01:59.628000,2.0,HARD,1.0,,0 days 01:37:44.370000,1,False,2023 Japanese Grand Prix
+GAS,20.0,0 days 00:01:37.279000,2.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+GAS,21.0,0 days 00:01:40.098000,2.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+GAS,22.0,0 days 00:01:38.181000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+GAS,23.0,0 days 00:01:38.656000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+GAS,24.0,0 days 00:01:38.243000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+GAS,25.0,0 days 00:01:39.012000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+GAS,26.0,0 days 00:01:38.692000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+GAS,27.0,0 days 00:01:38.607000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+GAS,28.0,0 days 00:01:38.858000,2.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+GAS,29.0,0 days 00:01:39.041000,2.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+GAS,30.0,0 days 00:01:38.819000,2.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+GAS,31.0,0 days 00:01:38.826000,2.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+GAS,32.0,0 days 00:01:38.894000,2.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+GAS,33.0,0 days 00:01:38.849000,2.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+GAS,34.0,0 days 00:01:41.378000,2.0,HARD,16.0,0 days 02:04:03.029000,,1,False,2023 Japanese Grand Prix
+GAS,35.0,0 days 00:01:58.774000,3.0,HARD,1.0,,0 days 02:04:27.607000,1,False,2023 Japanese Grand Prix
+GAS,36.0,0 days 00:01:36.371000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+GAS,37.0,0 days 00:01:37.000000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+GAS,38.0,0 days 00:01:37.203000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+GAS,39.0,0 days 00:01:36.980000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+GAS,40.0,0 days 00:01:36.960000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+GAS,41.0,0 days 00:01:37.249000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+GAS,42.0,0 days 00:01:37.200000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+GAS,43.0,0 days 00:01:37.551000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+GAS,44.0,0 days 00:01:37.733000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+GAS,45.0,0 days 00:01:37.792000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+GAS,46.0,0 days 00:01:37.761000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+GAS,47.0,0 days 00:01:38.066000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+GAS,48.0,0 days 00:01:38.134000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+GAS,49.0,0 days 00:01:37.977000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+GAS,50.0,0 days 00:01:38.149000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+GAS,51.0,0 days 00:01:37.949000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+GAS,52.0,0 days 00:01:38.242000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+GAS,53.0,0 days 00:01:44.267000,3.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+LAW,1.0,0 days 00:02:16.700000,1.0,SOFT,1.0,,,124,False,2023 Japanese Grand Prix
+LAW,2.0,0 days 00:02:40.450000,1.0,SOFT,2.0,,,4,False,2023 Japanese Grand Prix
+LAW,3.0,0 days 00:02:47.744000,1.0,SOFT,3.0,,,4,False,2023 Japanese Grand Prix
+LAW,4.0,0 days 00:02:45.060000,1.0,SOFT,4.0,,,41,False,2023 Japanese Grand Prix
+LAW,5.0,0 days 00:01:39.472000,1.0,SOFT,5.0,,,1,True,2023 Japanese Grand Prix
+LAW,6.0,0 days 00:01:39.925000,1.0,SOFT,6.0,,,1,True,2023 Japanese Grand Prix
+LAW,7.0,0 days 00:01:39.949000,1.0,SOFT,7.0,,,1,True,2023 Japanese Grand Prix
+LAW,8.0,0 days 00:01:39.811000,1.0,SOFT,8.0,,,1,True,2023 Japanese Grand Prix
+LAW,9.0,0 days 00:01:40.245000,1.0,SOFT,9.0,,,1,True,2023 Japanese Grand Prix
+LAW,10.0,0 days 00:01:42.431000,1.0,SOFT,10.0,0 days 01:23:34.604000,,1,False,2023 Japanese Grand Prix
+LAW,11.0,0 days 00:01:58.568000,2.0,MEDIUM,1.0,,0 days 01:23:57.635000,1,False,2023 Japanese Grand Prix
+LAW,12.0,0 days 00:01:39.212000,2.0,MEDIUM,2.0,,,12,True,2023 Japanese Grand Prix
+LAW,13.0,0 days 00:01:48.962000,2.0,MEDIUM,3.0,,,16,False,2023 Japanese Grand Prix
+LAW,14.0,0 days 00:01:50.559000,2.0,MEDIUM,4.0,,,671,False,2023 Japanese Grand Prix
+LAW,15.0,0 days 00:01:39.871000,2.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+LAW,16.0,0 days 00:01:39.715000,2.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+LAW,17.0,0 days 00:01:40.392000,2.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+LAW,18.0,0 days 00:01:40.279000,2.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+LAW,19.0,0 days 00:01:40.178000,2.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+LAW,20.0,0 days 00:01:40.586000,2.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+LAW,21.0,0 days 00:01:41.015000,2.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+LAW,22.0,0 days 00:01:40.809000,2.0,MEDIUM,12.0,,,1,True,2023 Japanese Grand Prix
+LAW,23.0,0 days 00:01:41.565000,2.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+LAW,24.0,0 days 00:01:40.596000,2.0,MEDIUM,14.0,,,1,True,2023 Japanese Grand Prix
+LAW,25.0,0 days 00:01:42.855000,2.0,MEDIUM,15.0,0 days 01:49:19.779000,,1,False,2023 Japanese Grand Prix
+LAW,26.0,0 days 00:01:58.827000,3.0,HARD,1.0,,0 days 01:49:43.357000,1,False,2023 Japanese Grand Prix
+LAW,27.0,0 days 00:01:38.667000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+LAW,28.0,0 days 00:01:38.832000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+LAW,29.0,0 days 00:01:39.124000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+LAW,30.0,0 days 00:01:38.819000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+LAW,31.0,0 days 00:01:39.327000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+LAW,32.0,0 days 00:01:38.802000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+LAW,33.0,0 days 00:01:38.642000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+LAW,34.0,0 days 00:01:38.397000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+LAW,35.0,0 days 00:01:38.369000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+LAW,36.0,0 days 00:01:38.268000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+LAW,37.0,0 days 00:01:38.489000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+LAW,38.0,0 days 00:01:38.343000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+LAW,39.0,0 days 00:01:38.478000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+LAW,40.0,0 days 00:01:38.423000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+LAW,41.0,0 days 00:01:38.512000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+LAW,42.0,0 days 00:01:38.643000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+LAW,43.0,0 days 00:01:38.696000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+LAW,44.0,0 days 00:01:38.800000,3.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+LAW,45.0,0 days 00:01:38.583000,3.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+LAW,46.0,0 days 00:01:38.663000,3.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+LAW,47.0,0 days 00:01:38.665000,3.0,HARD,22.0,,,1,True,2023 Japanese Grand Prix
+LAW,48.0,0 days 00:01:38.673000,3.0,HARD,23.0,,,1,True,2023 Japanese Grand Prix
+LAW,49.0,0 days 00:01:38.348000,3.0,HARD,24.0,,,1,True,2023 Japanese Grand Prix
+LAW,50.0,0 days 00:01:38.267000,3.0,HARD,25.0,,,1,True,2023 Japanese Grand Prix
+LAW,51.0,0 days 00:01:38.515000,3.0,HARD,26.0,,,1,True,2023 Japanese Grand Prix
+LAW,52.0,0 days 00:01:40.389000,3.0,HARD,27.0,,,1,True,2023 Japanese Grand Prix
+TSU,1.0,0 days 00:02:18.243000,1.0,SOFT,4.0,,,124,False,2023 Japanese Grand Prix
+TSU,2.0,0 days 00:02:41.764000,1.0,SOFT,5.0,,,4,False,2023 Japanese Grand Prix
+TSU,3.0,0 days 00:02:47.198000,1.0,SOFT,6.0,,,4,False,2023 Japanese Grand Prix
+TSU,4.0,0 days 00:02:43.237000,1.0,SOFT,7.0,,,41,False,2023 Japanese Grand Prix
+TSU,5.0,0 days 00:01:40.385000,1.0,SOFT,8.0,,,1,True,2023 Japanese Grand Prix
+TSU,6.0,0 days 00:01:39.966000,1.0,SOFT,9.0,,,1,True,2023 Japanese Grand Prix
+TSU,7.0,0 days 00:01:39.941000,1.0,SOFT,10.0,,,1,True,2023 Japanese Grand Prix
+TSU,8.0,0 days 00:01:40.115000,1.0,SOFT,11.0,,,1,True,2023 Japanese Grand Prix
+TSU,9.0,0 days 00:01:42.396000,1.0,SOFT,12.0,0 days 01:21:56.152000,,1,False,2023 Japanese Grand Prix
+TSU,10.0,0 days 00:01:57.380000,2.0,MEDIUM,1.0,,0 days 01:22:18.949000,1,False,2023 Japanese Grand Prix
+TSU,11.0,0 days 00:01:38.737000,2.0,MEDIUM,2.0,,,1,True,2023 Japanese Grand Prix
+TSU,12.0,0 days 00:01:39.473000,2.0,MEDIUM,3.0,,,12,True,2023 Japanese Grand Prix
+TSU,13.0,0 days 00:01:47.276000,2.0,MEDIUM,4.0,,,16,False,2023 Japanese Grand Prix
+TSU,14.0,0 days 00:01:51.573000,2.0,MEDIUM,5.0,,,671,False,2023 Japanese Grand Prix
+TSU,15.0,0 days 00:01:39.684000,2.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+TSU,16.0,0 days 00:01:39.874000,2.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+TSU,17.0,0 days 00:01:40.664000,2.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+TSU,18.0,0 days 00:01:40.142000,2.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+TSU,19.0,0 days 00:01:40.216000,2.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+TSU,20.0,0 days 00:01:40.487000,2.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+TSU,21.0,0 days 00:01:40.492000,2.0,MEDIUM,12.0,,,1,True,2023 Japanese Grand Prix
+TSU,22.0,0 days 00:01:40.651000,2.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+TSU,23.0,0 days 00:01:40.761000,2.0,MEDIUM,14.0,,,1,True,2023 Japanese Grand Prix
+TSU,24.0,0 days 00:01:41.239000,2.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+TSU,25.0,0 days 00:01:40.349000,2.0,MEDIUM,16.0,,,1,True,2023 Japanese Grand Prix
+TSU,26.0,0 days 00:01:40.672000,2.0,MEDIUM,17.0,,,1,True,2023 Japanese Grand Prix
+TSU,27.0,0 days 00:01:40.486000,2.0,MEDIUM,18.0,,,1,True,2023 Japanese Grand Prix
+TSU,28.0,0 days 00:01:40.578000,2.0,MEDIUM,19.0,,,1,True,2023 Japanese Grand Prix
+TSU,29.0,0 days 00:01:41.219000,2.0,MEDIUM,20.0,,,1,True,2023 Japanese Grand Prix
+TSU,30.0,0 days 00:01:42.697000,2.0,MEDIUM,21.0,0 days 01:57:40.708000,,1,False,2023 Japanese Grand Prix
+TSU,31.0,0 days 00:01:58.908000,3.0,HARD,1.0,,0 days 01:58:03.973000,1,False,2023 Japanese Grand Prix
+TSU,32.0,0 days 00:01:37.853000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+TSU,33.0,0 days 00:01:38.093000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+TSU,34.0,0 days 00:01:37.898000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+TSU,35.0,0 days 00:01:37.977000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+TSU,36.0,0 days 00:01:37.768000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+TSU,37.0,0 days 00:01:38.013000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+TSU,38.0,0 days 00:01:37.816000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+TSU,39.0,0 days 00:01:38.097000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+TSU,40.0,0 days 00:01:37.920000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+TSU,41.0,0 days 00:01:38.218000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+TSU,42.0,0 days 00:01:38.419000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+TSU,43.0,0 days 00:01:38.768000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+TSU,44.0,0 days 00:01:38.510000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+TSU,45.0,0 days 00:01:38.538000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+TSU,46.0,0 days 00:01:38.683000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+TSU,47.0,0 days 00:01:38.604000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+TSU,48.0,0 days 00:01:38.687000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+TSU,49.0,0 days 00:01:38.499000,3.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+TSU,50.0,0 days 00:01:38.264000,3.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+TSU,51.0,0 days 00:01:39.867000,3.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+TSU,52.0,0 days 00:01:39.100000,3.0,HARD,22.0,,,1,True,2023 Japanese Grand Prix
+ZHO,1.0,0 days 00:02:30.466000,1.0,SOFT,1.0,0 days 01:05:33.248000,,124,False,2023 Japanese Grand Prix
+ZHO,2.0,0 days 00:02:39.696000,2.0,SOFT,1.0,,0 days 01:06:14.200000,4,False,2023 Japanese Grand Prix
+ZHO,3.0,0 days 00:02:46.608000,2.0,SOFT,2.0,,,4,False,2023 Japanese Grand Prix
+ZHO,4.0,0 days 00:02:36.814000,2.0,SOFT,3.0,,,41,False,2023 Japanese Grand Prix
+ZHO,5.0,0 days 00:01:40.207000,2.0,SOFT,4.0,,,1,True,2023 Japanese Grand Prix
+ZHO,6.0,0 days 00:01:41.337000,2.0,SOFT,5.0,,,1,True,2023 Japanese Grand Prix
+ZHO,7.0,0 days 00:01:41.028000,2.0,SOFT,6.0,,,1,True,2023 Japanese Grand Prix
+ZHO,8.0,0 days 00:01:40.729000,2.0,SOFT,7.0,,,1,True,2023 Japanese Grand Prix
+ZHO,9.0,0 days 00:01:40.915000,2.0,SOFT,8.0,,,1,True,2023 Japanese Grand Prix
+ZHO,10.0,0 days 00:01:43.013000,2.0,SOFT,9.0,0 days 01:23:43.604000,,1,False,2023 Japanese Grand Prix
+ZHO,11.0,0 days 00:01:58.220000,3.0,SOFT,1.0,,0 days 01:24:07.681000,1,False,2023 Japanese Grand Prix
+ZHO,12.0,0 days 00:01:39.205000,3.0,SOFT,2.0,,,12,True,2023 Japanese Grand Prix
+ZHO,13.0,0 days 00:01:50.341000,3.0,SOFT,3.0,,,16,False,2023 Japanese Grand Prix
+ZHO,14.0,0 days 00:01:48.905000,3.0,SOFT,4.0,,,671,False,2023 Japanese Grand Prix
+ZHO,15.0,0 days 00:01:39.106000,3.0,SOFT,5.0,,,1,True,2023 Japanese Grand Prix
+ZHO,16.0,0 days 00:01:40.159000,3.0,SOFT,6.0,,,1,True,2023 Japanese Grand Prix
+ZHO,17.0,0 days 00:01:39.867000,3.0,SOFT,7.0,,,1,True,2023 Japanese Grand Prix
+ZHO,18.0,0 days 00:01:40.016000,3.0,SOFT,8.0,,,1,True,2023 Japanese Grand Prix
+ZHO,19.0,0 days 00:01:39.809000,3.0,SOFT,9.0,,,1,True,2023 Japanese Grand Prix
+ZHO,20.0,0 days 00:01:40.741000,3.0,SOFT,10.0,,,1,True,2023 Japanese Grand Prix
+ZHO,21.0,0 days 00:01:40.625000,3.0,SOFT,11.0,,,1,True,2023 Japanese Grand Prix
+ZHO,22.0,0 days 00:01:40.415000,3.0,SOFT,12.0,,,1,True,2023 Japanese Grand Prix
+ZHO,23.0,0 days 00:01:40.134000,3.0,SOFT,13.0,,,1,True,2023 Japanese Grand Prix
+ZHO,24.0,0 days 00:01:39.971000,3.0,SOFT,14.0,,,1,True,2023 Japanese Grand Prix
+ZHO,25.0,0 days 00:01:39.999000,3.0,SOFT,15.0,,,1,True,2023 Japanese Grand Prix
+ZHO,26.0,0 days 00:01:40.423000,3.0,SOFT,16.0,,,1,True,2023 Japanese Grand Prix
+ZHO,27.0,0 days 00:01:40.822000,3.0,SOFT,17.0,,,1,True,2023 Japanese Grand Prix
+ZHO,28.0,0 days 00:01:40.264000,3.0,SOFT,18.0,,,1,True,2023 Japanese Grand Prix
+ZHO,29.0,0 days 00:01:42.733000,3.0,SOFT,19.0,0 days 01:56:05.382000,,1,False,2023 Japanese Grand Prix
+ZHO,30.0,0 days 00:01:58.128000,4.0,HARD,1.0,,0 days 01:56:29.428000,1,False,2023 Japanese Grand Prix
+ZHO,31.0,0 days 00:01:38.278000,4.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+ZHO,32.0,0 days 00:01:38.465000,4.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+ZHO,33.0,0 days 00:01:38.643000,4.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+ZHO,34.0,0 days 00:01:38.649000,4.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+ZHO,35.0,0 days 00:01:38.641000,4.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+ZHO,36.0,0 days 00:01:38.255000,4.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+ZHO,37.0,0 days 00:01:38.430000,4.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+ZHO,38.0,0 days 00:01:38.211000,4.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+ZHO,39.0,0 days 00:01:37.992000,4.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+ZHO,40.0,0 days 00:01:38.332000,4.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+ZHO,41.0,0 days 00:01:38.191000,4.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+ZHO,42.0,0 days 00:01:37.906000,4.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+ZHO,43.0,0 days 00:01:38.213000,4.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+ZHO,44.0,0 days 00:01:38.202000,4.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+ZHO,45.0,0 days 00:01:37.791000,4.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+ZHO,46.0,0 days 00:01:38.264000,4.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+ZHO,47.0,0 days 00:01:38.232000,4.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+ZHO,48.0,0 days 00:01:38.585000,4.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+ZHO,49.0,0 days 00:01:39.730000,4.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+ZHO,50.0,0 days 00:01:38.098000,4.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+ZHO,51.0,0 days 00:01:38.444000,4.0,HARD,22.0,,,1,True,2023 Japanese Grand Prix
+ZHO,52.0,0 days 00:01:38.513000,4.0,HARD,23.0,,,1,True,2023 Japanese Grand Prix
+HUL,1.0,0 days 00:02:21.615000,1.0,SOFT,1.0,,,124,False,2023 Japanese Grand Prix
+HUL,2.0,0 days 00:02:41.615000,1.0,SOFT,2.0,,,4,False,2023 Japanese Grand Prix
+HUL,3.0,0 days 00:02:48.300000,1.0,SOFT,3.0,,,4,False,2023 Japanese Grand Prix
+HUL,4.0,0 days 00:02:39.836000,1.0,SOFT,4.0,,,41,False,2023 Japanese Grand Prix
+HUL,5.0,0 days 00:01:40.552000,1.0,SOFT,5.0,,,1,True,2023 Japanese Grand Prix
+HUL,6.0,0 days 00:01:40.114000,1.0,SOFT,6.0,,,1,True,2023 Japanese Grand Prix
+HUL,7.0,0 days 00:01:40.209000,1.0,SOFT,7.0,,,1,True,2023 Japanese Grand Prix
+HUL,8.0,0 days 00:01:42.501000,1.0,SOFT,8.0,0 days 01:20:17.498000,,1,False,2023 Japanese Grand Prix
+HUL,9.0,0 days 00:01:59.085000,2.0,MEDIUM,1.0,,0 days 01:20:40.982000,1,False,2023 Japanese Grand Prix
+HUL,10.0,0 days 00:01:38.724000,2.0,MEDIUM,2.0,,,1,True,2023 Japanese Grand Prix
+HUL,11.0,0 days 00:01:39.849000,2.0,MEDIUM,3.0,,,1,True,2023 Japanese Grand Prix
+HUL,12.0,0 days 00:01:40.196000,2.0,MEDIUM,4.0,,,12,True,2023 Japanese Grand Prix
+HUL,13.0,0 days 00:01:48.186000,2.0,MEDIUM,5.0,,,16,False,2023 Japanese Grand Prix
+HUL,14.0,0 days 00:01:50.866000,2.0,MEDIUM,6.0,,,671,False,2023 Japanese Grand Prix
+HUL,15.0,0 days 00:01:39.628000,2.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+HUL,16.0,0 days 00:01:39.635000,2.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+HUL,17.0,0 days 00:01:40.133000,2.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+HUL,18.0,0 days 00:01:41.398000,2.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+HUL,19.0,0 days 00:01:40.325000,2.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+HUL,20.0,0 days 00:01:40.577000,2.0,MEDIUM,12.0,,,1,True,2023 Japanese Grand Prix
+HUL,21.0,0 days 00:01:42.637000,2.0,MEDIUM,13.0,0 days 01:42:38.802000,,1,False,2023 Japanese Grand Prix
+HUL,22.0,0 days 00:02:00.084000,3.0,HARD,1.0,,0 days 01:43:02.364000,1,False,2023 Japanese Grand Prix
+HUL,23.0,0 days 00:01:39.327000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+HUL,24.0,0 days 00:01:38.328000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+HUL,25.0,0 days 00:01:38.587000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+HUL,26.0,0 days 00:01:38.418000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+HUL,27.0,0 days 00:01:38.322000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+HUL,28.0,0 days 00:01:38.809000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+HUL,29.0,0 days 00:01:38.541000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+HUL,30.0,0 days 00:01:38.623000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+HUL,31.0,0 days 00:01:39.032000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+HUL,32.0,0 days 00:01:38.492000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+HUL,33.0,0 days 00:01:38.550000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+HUL,34.0,0 days 00:01:38.661000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+HUL,35.0,0 days 00:01:39.028000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+HUL,36.0,0 days 00:01:39.961000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+HUL,37.0,0 days 00:01:41.420000,3.0,HARD,16.0,0 days 02:09:22.883000,,1,False,2023 Japanese Grand Prix
+HUL,38.0,0 days 00:01:58.934000,4.0,MEDIUM,1.0,,0 days 02:09:46.226000,1,False,2023 Japanese Grand Prix
+HUL,39.0,0 days 00:01:38.390000,4.0,MEDIUM,2.0,,,1,True,2023 Japanese Grand Prix
+HUL,40.0,0 days 00:01:37.656000,4.0,MEDIUM,3.0,,,1,True,2023 Japanese Grand Prix
+HUL,41.0,0 days 00:01:37.395000,4.0,MEDIUM,4.0,,,1,True,2023 Japanese Grand Prix
+HUL,42.0,0 days 00:01:37.309000,4.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+HUL,43.0,0 days 00:01:37.445000,4.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+HUL,44.0,0 days 00:01:37.250000,4.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+HUL,45.0,0 days 00:01:39.136000,4.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+HUL,46.0,0 days 00:01:37.811000,4.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+HUL,47.0,0 days 00:01:37.628000,4.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+HUL,48.0,0 days 00:01:37.860000,4.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+HUL,49.0,0 days 00:01:37.713000,4.0,MEDIUM,12.0,,,1,True,2023 Japanese Grand Prix
+HUL,50.0,0 days 00:01:37.655000,4.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+HUL,51.0,0 days 00:01:37.744000,4.0,MEDIUM,14.0,,,1,True,2023 Japanese Grand Prix
+HUL,52.0,0 days 00:01:37.929000,4.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+MAG,1.0,0 days 00:02:23.466000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+MAG,2.0,0 days 00:02:41.863000,1.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+MAG,3.0,0 days 00:02:49.127000,1.0,MEDIUM,3.0,,,4,False,2023 Japanese Grand Prix
+MAG,4.0,0 days 00:02:38.209000,1.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+MAG,5.0,0 days 00:01:40.348000,1.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+MAG,6.0,0 days 00:01:40.367000,1.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+MAG,7.0,0 days 00:01:40.571000,1.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+MAG,8.0,0 days 00:01:40.534000,1.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+MAG,9.0,0 days 00:01:40.318000,1.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+MAG,10.0,0 days 00:01:40.956000,1.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+MAG,11.0,0 days 00:01:41.042000,1.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+MAG,12.0,0 days 00:02:02.936000,1.0,MEDIUM,12.0,0 days 01:27:22.568000,,12,False,2023 Japanese Grand Prix
+MAG,13.0,0 days 00:02:18.051000,2.0,HARD,1.0,,0 days 01:27:46.302000,167,False,2023 Japanese Grand Prix
+MAG,14.0,0 days 00:01:40.560000,2.0,HARD,2.0,,,71,False,2023 Japanese Grand Prix
+MAG,15.0,0 days 00:01:38.373000,2.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+MAG,16.0,0 days 00:01:39.064000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+MAG,17.0,0 days 00:01:39.208000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+MAG,18.0,0 days 00:01:39.285000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+MAG,19.0,0 days 00:01:39.437000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+MAG,20.0,0 days 00:01:39.268000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+MAG,21.0,0 days 00:01:39.634000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+MAG,22.0,0 days 00:01:39.755000,2.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+MAG,23.0,0 days 00:01:39.530000,2.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+MAG,24.0,0 days 00:01:39.841000,2.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+MAG,25.0,0 days 00:01:39.501000,2.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+MAG,26.0,0 days 00:01:40.681000,2.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+MAG,27.0,0 days 00:01:39.656000,2.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+MAG,28.0,0 days 00:01:40.279000,2.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+MAG,29.0,0 days 00:01:40.344000,2.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+MAG,30.0,0 days 00:01:41.122000,2.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+MAG,31.0,0 days 00:01:42.504000,2.0,HARD,19.0,0 days 01:59:38.659000,,1,False,2023 Japanese Grand Prix
+MAG,32.0,0 days 00:01:58.476000,3.0,HARD,1.0,,0 days 02:00:02.424000,1,False,2023 Japanese Grand Prix
+MAG,33.0,0 days 00:01:38.277000,3.0,HARD,2.0,,,1,True,2023 Japanese Grand Prix
+MAG,34.0,0 days 00:01:38.264000,3.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+MAG,35.0,0 days 00:01:38.677000,3.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+MAG,36.0,0 days 00:01:38.018000,3.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+MAG,37.0,0 days 00:01:38.172000,3.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+MAG,38.0,0 days 00:01:38.221000,3.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+MAG,39.0,0 days 00:01:38.005000,3.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+MAG,40.0,0 days 00:01:37.958000,3.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+MAG,41.0,0 days 00:01:37.842000,3.0,HARD,10.0,,,1,True,2023 Japanese Grand Prix
+MAG,42.0,0 days 00:01:39.229000,3.0,HARD,11.0,,,1,True,2023 Japanese Grand Prix
+MAG,43.0,0 days 00:01:38.206000,3.0,HARD,12.0,,,1,True,2023 Japanese Grand Prix
+MAG,44.0,0 days 00:01:38.066000,3.0,HARD,13.0,,,1,True,2023 Japanese Grand Prix
+MAG,45.0,0 days 00:01:38.507000,3.0,HARD,14.0,,,1,True,2023 Japanese Grand Prix
+MAG,46.0,0 days 00:01:38.898000,3.0,HARD,15.0,,,1,True,2023 Japanese Grand Prix
+MAG,47.0,0 days 00:01:38.802000,3.0,HARD,16.0,,,1,True,2023 Japanese Grand Prix
+MAG,48.0,0 days 00:01:42.684000,3.0,HARD,17.0,,,1,True,2023 Japanese Grand Prix
+MAG,49.0,0 days 00:01:39.439000,3.0,HARD,18.0,,,1,True,2023 Japanese Grand Prix
+MAG,50.0,0 days 00:01:38.900000,3.0,HARD,19.0,,,1,True,2023 Japanese Grand Prix
+MAG,51.0,0 days 00:01:38.892000,3.0,HARD,20.0,,,1,True,2023 Japanese Grand Prix
+MAG,52.0,0 days 00:01:38.628000,3.0,HARD,21.0,,,1,True,2023 Japanese Grand Prix
+ALB,1.0,0 days 00:02:25.855000,1.0,MEDIUM,1.0,0 days 01:05:28.529000,,124,False,2023 Japanese Grand Prix
+ALB,2.0,0 days 00:02:46.932000,2.0,MEDIUM,1.0,,0 days 01:06:18.497000,4,False,2023 Japanese Grand Prix
+ALB,3.0,0 days 00:02:45.092000,2.0,MEDIUM,2.0,,,4,False,2023 Japanese Grand Prix
+ALB,4.0,0 days 00:02:36.307000,2.0,MEDIUM,3.0,,,41,False,2023 Japanese Grand Prix
+ALB,5.0,0 days 00:01:41.436000,2.0,MEDIUM,4.0,,,1,True,2023 Japanese Grand Prix
+ALB,6.0,0 days 00:01:41.273000,2.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+ALB,7.0,0 days 00:01:40.904000,2.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+ALB,8.0,0 days 00:01:41.168000,2.0,MEDIUM,7.0,,,1,True,2023 Japanese Grand Prix
+ALB,9.0,0 days 00:01:40.764000,2.0,MEDIUM,8.0,,,1,True,2023 Japanese Grand Prix
+ALB,10.0,0 days 00:01:40.450000,2.0,MEDIUM,9.0,,,1,True,2023 Japanese Grand Prix
+ALB,11.0,0 days 00:01:41.140000,2.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+ALB,12.0,0 days 00:01:42.280000,2.0,MEDIUM,11.0,,,12,True,2023 Japanese Grand Prix
+ALB,13.0,0 days 00:01:50.904000,2.0,MEDIUM,12.0,0 days 01:28:57.332000,,16,False,2023 Japanese Grand Prix
+ALB,14.0,0 days 00:02:28.318000,3.0,SOFT,1.0,,0 days 01:29:49.441000,671,False,2023 Japanese Grand Prix
+ALB,15.0,0 days 00:01:39.185000,3.0,SOFT,2.0,,,1,True,2023 Japanese Grand Prix
+ALB,16.0,0 days 00:01:39.549000,3.0,SOFT,3.0,,,1,True,2023 Japanese Grand Prix
+ALB,17.0,0 days 00:01:39.930000,3.0,SOFT,4.0,,,1,True,2023 Japanese Grand Prix
+ALB,18.0,0 days 00:01:40.339000,3.0,SOFT,5.0,,,1,True,2023 Japanese Grand Prix
+ALB,19.0,0 days 00:01:39.872000,3.0,SOFT,6.0,,,1,True,2023 Japanese Grand Prix
+ALB,20.0,0 days 00:01:40.098000,3.0,SOFT,7.0,,,1,True,2023 Japanese Grand Prix
+ALB,21.0,0 days 00:01:40.421000,3.0,SOFT,8.0,,,1,True,2023 Japanese Grand Prix
+ALB,22.0,0 days 00:01:40.071000,3.0,SOFT,9.0,,,1,True,2023 Japanese Grand Prix
+ALB,23.0,0 days 00:01:39.919000,3.0,SOFT,10.0,,,1,True,2023 Japanese Grand Prix
+ALB,24.0,0 days 00:01:40.147000,3.0,SOFT,11.0,,,1,True,2023 Japanese Grand Prix
+ALB,25.0,0 days 00:01:40.286000,3.0,SOFT,12.0,,,1,True,2023 Japanese Grand Prix
+ALB,26.0,0 days 00:01:48.437000,3.0,SOFT,13.0,0 days 01:51:33.840000,,1,False,2023 Japanese Grand Prix
+SAR,1.0,0 days 00:02:24.824000,1.0,MEDIUM,1.0,,0 days 01:03:12.844000,124,False,2023 Japanese Grand Prix
+SAR,2.0,0 days 00:02:42.662000,1.0,MEDIUM,2.0,0 days 01:08:10.292000,,4,False,2023 Japanese Grand Prix
+SAR,3.0,0 days 00:02:52.882000,2.0,MEDIUM,3.0,,0 days 01:08:42.948000,4,False,2023 Japanese Grand Prix
+SAR,4.0,0 days 00:02:35.090000,2.0,MEDIUM,4.0,,,41,False,2023 Japanese Grand Prix
+SAR,5.0,0 days 00:01:44.961000,2.0,MEDIUM,5.0,0 days 01:15:23.222000,,1,False,2023 Japanese Grand Prix
+SAR,6.0,0 days 00:02:19.442000,3.0,MEDIUM,1.0,,0 days 01:16:07.018000,1,False,2023 Japanese Grand Prix
+SAR,7.0,0 days 00:01:38.848000,3.0,MEDIUM,2.0,,,1,True,2023 Japanese Grand Prix
+SAR,8.0,0 days 00:01:39.721000,3.0,MEDIUM,3.0,,,1,True,2023 Japanese Grand Prix
+SAR,9.0,0 days 00:01:40.317000,3.0,MEDIUM,4.0,,,1,True,2023 Japanese Grand Prix
+SAR,10.0,0 days 00:01:40.619000,3.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+SAR,11.0,0 days 00:01:41.063000,3.0,MEDIUM,6.0,,,1,True,2023 Japanese Grand Prix
+SAR,12.0,0 days 00:01:40.716000,3.0,MEDIUM,7.0,,,12,True,2023 Japanese Grand Prix
+SAR,13.0,0 days 00:01:59.577000,3.0,MEDIUM,8.0,,,167,False,2023 Japanese Grand Prix
+SAR,14.0,0 days 00:01:44.171000,3.0,MEDIUM,9.0,,,71,False,2023 Japanese Grand Prix
+SAR,15.0,0 days 00:01:40.853000,3.0,MEDIUM,10.0,,,1,True,2023 Japanese Grand Prix
+SAR,16.0,0 days 00:01:40.472000,3.0,MEDIUM,11.0,,,1,True,2023 Japanese Grand Prix
+SAR,17.0,0 days 00:01:40.746000,3.0,MEDIUM,12.0,,,1,True,2023 Japanese Grand Prix
+SAR,18.0,0 days 00:01:40.568000,3.0,MEDIUM,13.0,,,1,True,2023 Japanese Grand Prix
+SAR,19.0,0 days 00:01:40.463000,3.0,MEDIUM,14.0,,,1,True,2023 Japanese Grand Prix
+SAR,20.0,0 days 00:01:41.168000,3.0,MEDIUM,15.0,,,1,True,2023 Japanese Grand Prix
+SAR,21.0,0 days 00:01:43.371000,3.0,MEDIUM,16.0,0 days 01:43:15.364000,,1,False,2023 Japanese Grand Prix
+SAR,22.0,0 days 00:02:17.039000,4.0,HARD,1.0,0 days 01:45:32.408000,0 days 01:43:50.457000,1,False,2023 Japanese Grand Prix
+STR,1.0,0 days 00:02:19.493000,1.0,SOFT,1.0,,,124,False,2023 Japanese Grand Prix
+STR,2.0,0 days 00:02:41.776000,1.0,SOFT,2.0,,,4,False,2023 Japanese Grand Prix
+STR,3.0,0 days 00:02:48.543000,1.0,SOFT,3.0,,,4,False,2023 Japanese Grand Prix
+STR,4.0,0 days 00:02:41.256000,1.0,SOFT,4.0,,,41,False,2023 Japanese Grand Prix
+STR,5.0,0 days 00:01:40.379000,1.0,SOFT,5.0,,,1,True,2023 Japanese Grand Prix
+STR,6.0,0 days 00:01:39.849000,1.0,SOFT,6.0,,,1,True,2023 Japanese Grand Prix
+STR,7.0,0 days 00:01:40.052000,1.0,SOFT,7.0,,,1,True,2023 Japanese Grand Prix
+STR,8.0,0 days 00:01:40.141000,1.0,SOFT,8.0,,,1,True,2023 Japanese Grand Prix
+STR,9.0,0 days 00:01:40.376000,1.0,SOFT,9.0,,,1,True,2023 Japanese Grand Prix
+STR,10.0,0 days 00:01:39.829000,1.0,SOFT,10.0,,,1,True,2023 Japanese Grand Prix
+STR,11.0,0 days 00:01:40.151000,1.0,SOFT,11.0,,,1,True,2023 Japanese Grand Prix
+STR,12.0,0 days 00:01:40.350000,1.0,SOFT,12.0,,,12,True,2023 Japanese Grand Prix
+STR,13.0,0 days 00:01:40.757000,1.0,SOFT,13.0,,,16,False,2023 Japanese Grand Prix
+STR,14.0,0 days 00:02:01.131000,1.0,SOFT,14.0,0 days 01:30:36.877000,,671,False,2023 Japanese Grand Prix
+STR,15.0,0 days 00:01:58.130000,2.0,MEDIUM,1.0,,0 days 01:31:00.268000,1,False,2023 Japanese Grand Prix
+STR,16.0,0 days 00:01:39.050000,2.0,MEDIUM,2.0,,,1,True,2023 Japanese Grand Prix
+STR,17.0,0 days 00:01:40.082000,2.0,MEDIUM,3.0,,,1,True,2023 Japanese Grand Prix
+STR,18.0,0 days 00:01:39.112000,2.0,MEDIUM,4.0,,,1,True,2023 Japanese Grand Prix
+STR,19.0,0 days 00:01:39.551000,2.0,MEDIUM,5.0,,,1,True,2023 Japanese Grand Prix
+STR,20.0,0 days 00:01:43.295000,2.0,MEDIUM,6.0,0 days 01:40:56.117000,,1,False,2023 Japanese Grand Prix
+PER,1.0,0 days 00:02:10.824000,1.0,MEDIUM,1.0,,,124,False,2023 Japanese Grand Prix
+PER,2.0,0 days 00:02:41.609000,1.0,MEDIUM,2.0,0 days 01:07:55.230000,,4,False,2023 Japanese Grand Prix
+PER,3.0,0 days 00:03:06.858000,2.0,HARD,1.0,,0 days 01:08:27.604000,4,False,2023 Japanese Grand Prix
+PER,4.0,0 days 00:02:35.525000,2.0,HARD,2.0,,,41,False,2023 Japanese Grand Prix
+PER,5.0,0 days 00:01:39.985000,2.0,HARD,3.0,,,1,True,2023 Japanese Grand Prix
+PER,6.0,0 days 00:01:40.759000,2.0,HARD,4.0,,,1,True,2023 Japanese Grand Prix
+PER,7.0,0 days 00:01:40.134000,2.0,HARD,5.0,,,1,True,2023 Japanese Grand Prix
+PER,8.0,0 days 00:01:39.704000,2.0,HARD,6.0,,,1,True,2023 Japanese Grand Prix
+PER,9.0,0 days 00:01:40.466000,2.0,HARD,7.0,,,1,True,2023 Japanese Grand Prix
+PER,10.0,0 days 00:01:40.744000,2.0,HARD,8.0,,,1,True,2023 Japanese Grand Prix
+PER,11.0,0 days 00:01:40.896000,2.0,HARD,9.0,,,1,True,2023 Japanese Grand Prix
+PER,12.0,0 days 00:02:01.045000,2.0,HARD,10.0,0 days 01:27:21.350000,,12,False,2023 Japanese Grand Prix
+PER,13.0,0 days 00:03:28.286000,3.0,SOFT,4.0,0 days 01:30:49.377000,0 days 01:28:02.755000,167,False,2023 Japanese Grand Prix
+PER,14.0,0 days 00:43:08.523000,4.0,SOFT,4.0,0 days 02:13:58.191000,0 days 02:12:15.286000,1,False,2023 Japanese Grand Prix
+PER,15.0,0 days 00:02:12.535000,5.0,SOFT,7.0,0 days 02:16:10.704000,0 days 02:14:28.784000,1,False,2023 Japanese Grand Prix
+BOT,1.0,0 days 00:02:54.634000,1.0,SOFT,1.0,0 days 01:05:57.419000,,124,False,2023 Japanese Grand Prix
+BOT,2.0,0 days 00:02:47.576000,2.0,SOFT,1.0,,0 days 01:06:53.153000,4,False,2023 Japanese Grand Prix
+BOT,3.0,0 days 00:02:20.615000,2.0,SOFT,2.0,,,4,False,2023 Japanese Grand Prix
+BOT,4.0,0 days 00:02:32.824000,2.0,SOFT,3.0,,,41,False,2023 Japanese Grand Prix
+BOT,5.0,0 days 00:02:02.755000,2.0,SOFT,4.0,,,1,True,2023 Japanese Grand Prix
+BOT,6.0,0 days 00:01:46.852000,2.0,SOFT,5.0,0 days 01:17:28.063000,,1,False,2023 Japanese Grand Prix
+BOT,7.0,0 days 00:02:38.277000,3.0,HARD,1.0,0 days 01:20:06.436000,0 days 01:18:21.484000,1,False,2023 Japanese Grand Prix

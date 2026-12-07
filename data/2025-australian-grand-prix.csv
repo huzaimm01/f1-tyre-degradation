@@ -1,0 +1,928 @@
+Driver,LapNumber,LapTime,Stint,Compound,TyreLife,PitInTime,PitOutTime,TrackStatus,IsAccurate,Race
+VER,1.0,0 days 00:01:59.392000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+VER,2.0,0 days 00:02:49.322000,1.0,INTERMEDIATE,2.0,0 days 01:15:38.205000,,4,False,2025 Australian Grand Prix
+VER,3.0,0 days 00:02:42.145000,2.0,INTERMEDIATE,3.0,0 days 01:18:20.223000,0 days 01:15:51.658000,4,False,2025 Australian Grand Prix
+VER,4.0,0 days 00:02:35.775000,3.0,INTERMEDIATE,4.0,0 days 01:20:56.543000,0 days 01:18:34.029000,4,False,2025 Australian Grand Prix
+VER,5.0,0 days 00:02:23.609000,4.0,INTERMEDIATE,5.0,,0 days 01:21:09.534000,4,False,2025 Australian Grand Prix
+VER,6.0,0 days 00:02:19.654000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+VER,7.0,0 days 00:02:16.447000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+VER,8.0,0 days 00:01:36.830000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+VER,9.0,0 days 00:01:34.315000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+VER,10.0,0 days 00:01:32.650000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+VER,11.0,0 days 00:01:32.453000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+VER,12.0,0 days 00:01:31.591000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+VER,13.0,0 days 00:01:31.271000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+VER,14.0,0 days 00:01:30.639000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+VER,15.0,0 days 00:01:30.328000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+VER,16.0,0 days 00:01:30.592000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+VER,17.0,0 days 00:01:33.392000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+VER,18.0,0 days 00:01:32.169000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+VER,19.0,0 days 00:01:31.939000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+VER,20.0,0 days 00:01:31.598000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+VER,21.0,0 days 00:01:31.177000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+VER,22.0,0 days 00:01:31.040000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+VER,23.0,0 days 00:01:30.686000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+VER,24.0,0 days 00:01:30.978000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+VER,25.0,0 days 00:01:30.845000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+VER,26.0,0 days 00:01:30.293000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+VER,27.0,0 days 00:01:29.731000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+VER,28.0,0 days 00:01:29.411000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+VER,29.0,0 days 00:01:29.043000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+VER,30.0,0 days 00:01:28.237000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+VER,31.0,0 days 00:01:28.127000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+VER,32.0,0 days 00:01:28.208000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+VER,33.0,0 days 00:01:28.046000,4.0,INTERMEDIATE,33.0,,,12,True,2025 Australian Grand Prix
+VER,34.0,0 days 00:02:08.598000,4.0,INTERMEDIATE,34.0,0 days 02:09:24.559000,,24,False,2025 Australian Grand Prix
+VER,35.0,0 days 00:02:04.508000,5.0,MEDIUM,1.0,,0 days 02:09:43.218000,4,False,2025 Australian Grand Prix
+VER,36.0,0 days 00:01:56.334000,5.0,MEDIUM,2.0,,,4,False,2025 Australian Grand Prix
+VER,37.0,0 days 00:02:42.876000,5.0,MEDIUM,3.0,,,4,False,2025 Australian Grand Prix
+VER,38.0,0 days 00:02:17.910000,5.0,MEDIUM,4.0,,,4,False,2025 Australian Grand Prix
+VER,39.0,0 days 00:02:12.714000,5.0,MEDIUM,5.0,,,4,False,2025 Australian Grand Prix
+VER,40.0,0 days 00:02:11.498000,5.0,MEDIUM,6.0,,,4,False,2025 Australian Grand Prix
+VER,41.0,0 days 00:02:12.004000,5.0,MEDIUM,7.0,,,41,False,2025 Australian Grand Prix
+VER,42.0,0 days 00:01:25.317000,5.0,MEDIUM,8.0,,,1,True,2025 Australian Grand Prix
+VER,43.0,0 days 00:01:23.081000,5.0,MEDIUM,9.0,,,1,True,2025 Australian Grand Prix
+VER,44.0,0 days 00:01:26.789000,5.0,MEDIUM,10.0,,,12,True,2025 Australian Grand Prix
+VER,45.0,0 days 00:01:32.874000,5.0,MEDIUM,11.0,,,21,True,2025 Australian Grand Prix
+VER,46.0,0 days 00:01:52.606000,5.0,MEDIUM,12.0,0 days 02:32:42.968000,,1,False,2025 Australian Grand Prix
+VER,47.0,0 days 00:02:07.213000,6.0,INTERMEDIATE,1.0,,0 days 02:33:01.788000,124,False,2025 Australian Grand Prix
+VER,48.0,0 days 00:02:02.406000,6.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+VER,49.0,0 days 00:02:24.892000,6.0,INTERMEDIATE,3.0,,,4,False,2025 Australian Grand Prix
+VER,50.0,0 days 00:02:22.085000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+VER,51.0,0 days 00:02:13.879000,6.0,INTERMEDIATE,5.0,,,41,False,2025 Australian Grand Prix
+VER,52.0,0 days 00:01:33.864000,6.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+VER,53.0,0 days 00:01:30.859000,6.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+VER,54.0,0 days 00:01:29.100000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+VER,55.0,0 days 00:01:28.538000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+VER,56.0,0 days 00:01:27.921000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+VER,57.0,0 days 00:01:27.400000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+GAS,1.0,0 days 00:02:14.132000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+GAS,2.0,0 days 00:02:51.310000,1.0,INTERMEDIATE,2.0,0 days 01:15:53.611000,,4,False,2025 Australian Grand Prix
+GAS,3.0,0 days 00:02:42.892000,2.0,INTERMEDIATE,3.0,0 days 01:18:36.076000,0 days 01:16:08.591000,4,False,2025 Australian Grand Prix
+GAS,4.0,0 days 00:02:34.589000,3.0,INTERMEDIATE,4.0,0 days 01:21:12.398000,0 days 01:18:51.914000,4,False,2025 Australian Grand Prix
+GAS,5.0,0 days 00:02:21.360000,4.0,INTERMEDIATE,5.0,,0 days 01:21:27.130000,4,False,2025 Australian Grand Prix
+GAS,6.0,0 days 00:02:19.952000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+GAS,7.0,0 days 00:02:06.733000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+GAS,8.0,0 days 00:01:38.441000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+GAS,9.0,0 days 00:01:36.062000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+GAS,10.0,0 days 00:01:35.527000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+GAS,11.0,0 days 00:01:34.702000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+GAS,12.0,0 days 00:01:34.227000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+GAS,13.0,0 days 00:01:33.275000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+GAS,14.0,0 days 00:01:32.859000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+GAS,15.0,0 days 00:01:32.744000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+GAS,16.0,0 days 00:01:32.445000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+GAS,17.0,0 days 00:01:32.795000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+GAS,18.0,0 days 00:01:33.124000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+GAS,19.0,0 days 00:01:32.462000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+GAS,20.0,0 days 00:01:32.327000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+GAS,21.0,0 days 00:01:32.323000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+GAS,22.0,0 days 00:01:32.355000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+GAS,23.0,0 days 00:01:32.438000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+GAS,24.0,0 days 00:01:32.035000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+GAS,25.0,0 days 00:01:31.622000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+GAS,26.0,0 days 00:01:30.928000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+GAS,27.0,0 days 00:01:30.635000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+GAS,28.0,0 days 00:01:30.382000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+GAS,29.0,0 days 00:01:30.051000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+GAS,30.0,0 days 00:01:30.124000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+GAS,31.0,0 days 00:01:29.299000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+GAS,32.0,0 days 00:01:29.383000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+GAS,33.0,0 days 00:01:51.300000,4.0,INTERMEDIATE,33.0,0 days 02:08:17.990000,,124,False,2025 Australian Grand Prix
+GAS,34.0,0 days 00:02:25.049000,5.0,HARD,1.0,,0 days 02:08:37.599000,4,False,2025 Australian Grand Prix
+GAS,35.0,0 days 00:01:45.531000,5.0,HARD,2.0,,,4,False,2025 Australian Grand Prix
+GAS,36.0,0 days 00:01:41.620000,5.0,HARD,3.0,,,4,False,2025 Australian Grand Prix
+GAS,37.0,0 days 00:02:07.218000,5.0,HARD,4.0,,,4,False,2025 Australian Grand Prix
+GAS,38.0,0 days 00:02:19.376000,5.0,HARD,5.0,,,4,False,2025 Australian Grand Prix
+GAS,39.0,0 days 00:02:11.226000,5.0,HARD,6.0,,,4,False,2025 Australian Grand Prix
+GAS,40.0,0 days 00:02:10.476000,5.0,HARD,7.0,,,4,False,2025 Australian Grand Prix
+GAS,41.0,0 days 00:02:06.368000,5.0,HARD,8.0,,,41,False,2025 Australian Grand Prix
+GAS,42.0,0 days 00:01:27.942000,5.0,HARD,9.0,,,1,True,2025 Australian Grand Prix
+GAS,43.0,0 days 00:01:25.020000,5.0,HARD,10.0,,,1,True,2025 Australian Grand Prix
+GAS,44.0,0 days 00:01:28.332000,5.0,HARD,11.0,,,12,True,2025 Australian Grand Prix
+GAS,45.0,0 days 00:01:32.969000,5.0,HARD,12.0,,,21,True,2025 Australian Grand Prix
+GAS,46.0,0 days 00:01:56.069000,5.0,HARD,13.0,0 days 02:32:55.194000,,1,False,2025 Australian Grand Prix
+GAS,47.0,0 days 00:02:06.740000,6.0,INTERMEDIATE,1.0,,0 days 02:33:14.929000,124,False,2025 Australian Grand Prix
+GAS,48.0,0 days 00:02:01.785000,6.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+GAS,49.0,0 days 00:02:24.669000,6.0,INTERMEDIATE,3.0,,,4,False,2025 Australian Grand Prix
+GAS,50.0,0 days 00:02:17.754000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+GAS,51.0,0 days 00:02:11.745000,6.0,INTERMEDIATE,5.0,,,41,False,2025 Australian Grand Prix
+GAS,52.0,0 days 00:01:36.326000,6.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+GAS,53.0,0 days 00:01:32.297000,6.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+GAS,54.0,0 days 00:01:34.967000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+GAS,55.0,0 days 00:01:32.316000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+GAS,56.0,0 days 00:01:30.866000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+GAS,57.0,0 days 00:01:31.312000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+ANT,1.0,0 days 00:02:22.352000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+ANT,2.0,0 days 00:02:49.800000,1.0,INTERMEDIATE,2.0,0 days 01:16:01.429000,,4,False,2025 Australian Grand Prix
+ANT,3.0,0 days 00:02:44.755000,2.0,INTERMEDIATE,3.0,0 days 01:18:43.529000,0 days 01:16:16.265000,4,False,2025 Australian Grand Prix
+ANT,4.0,0 days 00:02:34.598000,3.0,INTERMEDIATE,4.0,0 days 01:21:21.148000,0 days 01:18:59.964000,4,False,2025 Australian Grand Prix
+ANT,5.0,0 days 00:02:19.163000,4.0,INTERMEDIATE,5.0,,0 days 01:21:35.283000,4,False,2025 Australian Grand Prix
+ANT,6.0,0 days 00:02:21.111000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+ANT,7.0,0 days 00:02:03.412000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+ANT,8.0,0 days 00:01:38.729000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+ANT,9.0,0 days 00:01:36.312000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+ANT,10.0,0 days 00:01:35.270000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+ANT,11.0,0 days 00:01:34.678000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+ANT,12.0,0 days 00:01:35.385000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+ANT,13.0,0 days 00:01:33.697000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+ANT,14.0,0 days 00:01:33.802000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+ANT,15.0,0 days 00:01:32.212000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+ANT,16.0,0 days 00:01:37.326000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+ANT,17.0,0 days 00:01:32.312000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+ANT,18.0,0 days 00:01:32.181000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+ANT,19.0,0 days 00:01:31.942000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+ANT,20.0,0 days 00:01:31.319000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+ANT,21.0,0 days 00:01:31.042000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+ANT,22.0,0 days 00:01:31.887000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+ANT,23.0,0 days 00:01:31.324000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+ANT,24.0,0 days 00:01:30.822000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+ANT,25.0,0 days 00:01:30.706000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+ANT,26.0,0 days 00:01:31.299000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+ANT,27.0,0 days 00:01:30.463000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+ANT,28.0,0 days 00:01:30.716000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+ANT,29.0,0 days 00:01:29.919000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+ANT,30.0,0 days 00:01:29.794000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+ANT,31.0,0 days 00:01:29.245000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+ANT,32.0,0 days 00:01:29.032000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+ANT,33.0,0 days 00:01:52.635000,4.0,INTERMEDIATE,33.0,0 days 02:08:23.095000,,124,False,2025 Australian Grand Prix
+ANT,34.0,0 days 00:02:22.596000,5.0,HARD,1.0,,0 days 02:08:42.155000,4,False,2025 Australian Grand Prix
+ANT,35.0,0 days 00:01:44.670000,5.0,HARD,2.0,,,4,False,2025 Australian Grand Prix
+ANT,36.0,0 days 00:01:41.655000,5.0,HARD,3.0,,,4,False,2025 Australian Grand Prix
+ANT,37.0,0 days 00:02:07.298000,5.0,HARD,4.0,,,4,False,2025 Australian Grand Prix
+ANT,38.0,0 days 00:02:19.681000,5.0,HARD,5.0,,,4,False,2025 Australian Grand Prix
+ANT,39.0,0 days 00:02:11.642000,5.0,HARD,6.0,,,4,False,2025 Australian Grand Prix
+ANT,40.0,0 days 00:02:09.615000,5.0,HARD,7.0,,,4,False,2025 Australian Grand Prix
+ANT,41.0,0 days 00:02:06.220000,5.0,HARD,8.0,,,41,False,2025 Australian Grand Prix
+ANT,42.0,0 days 00:01:27.505000,5.0,HARD,9.0,,,1,True,2025 Australian Grand Prix
+ANT,43.0,0 days 00:01:24.901000,5.0,HARD,10.0,,,1,True,2025 Australian Grand Prix
+ANT,44.0,0 days 00:01:48.276000,5.0,HARD,11.0,0 days 02:29:44.044000,,12,False,2025 Australian Grand Prix
+ANT,45.0,0 days 00:01:35.593000,6.0,INTERMEDIATE,1.0,,0 days 02:30:06.012000,21,False,2025 Australian Grand Prix
+ANT,46.0,0 days 00:01:30.780000,6.0,INTERMEDIATE,2.0,,,1,True,2025 Australian Grand Prix
+ANT,47.0,0 days 00:02:05.750000,6.0,INTERMEDIATE,3.0,,,124,False,2025 Australian Grand Prix
+ANT,48.0,0 days 00:01:58.429000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+ANT,49.0,0 days 00:02:24.964000,6.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+ANT,50.0,0 days 00:02:20.284000,6.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+ANT,51.0,0 days 00:02:12.971000,6.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+ANT,52.0,0 days 00:01:35.008000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+ANT,53.0,0 days 00:01:31.398000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+ANT,54.0,0 days 00:01:30.562000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+ANT,55.0,0 days 00:01:30.602000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+ANT,56.0,0 days 00:01:28.149000,6.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+ANT,57.0,0 days 00:01:28.650000,6.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+ALO,1.0,0 days 00:02:17.178000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+ALO,2.0,0 days 00:02:49.408000,1.0,INTERMEDIATE,2.0,0 days 01:15:54.830000,,4,False,2025 Australian Grand Prix
+ALO,3.0,0 days 00:02:43.345000,2.0,INTERMEDIATE,3.0,0 days 01:18:37.191000,0 days 01:16:10.400000,4,False,2025 Australian Grand Prix
+ALO,4.0,0 days 00:02:34.706000,3.0,INTERMEDIATE,4.0,0 days 01:21:13.968000,0 days 01:18:53.529000,4,False,2025 Australian Grand Prix
+ALO,5.0,0 days 00:02:22.181000,4.0,INTERMEDIATE,5.0,,0 days 01:21:29.030000,4,False,2025 Australian Grand Prix
+ALO,6.0,0 days 00:02:19.493000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+ALO,7.0,0 days 00:02:05.594000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+ALO,8.0,0 days 00:01:38.354000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+ALO,9.0,0 days 00:01:36.267000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+ALO,10.0,0 days 00:01:35.569000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+ALO,11.0,0 days 00:01:35.300000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+ALO,12.0,0 days 00:01:34.076000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+ALO,13.0,0 days 00:01:33.515000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+ALO,14.0,0 days 00:01:32.664000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+ALO,15.0,0 days 00:01:32.324000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+ALO,16.0,0 days 00:01:32.521000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+ALO,17.0,0 days 00:01:32.966000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+ALO,18.0,0 days 00:01:32.698000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+ALO,19.0,0 days 00:01:32.280000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+ALO,20.0,0 days 00:01:32.610000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+ALO,21.0,0 days 00:01:32.545000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+ALO,22.0,0 days 00:01:33.282000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+ALO,23.0,0 days 00:01:32.510000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+ALO,24.0,0 days 00:01:31.665000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+ALO,25.0,0 days 00:01:31.761000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+ALO,26.0,0 days 00:01:31.343000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+ALO,27.0,0 days 00:01:30.895000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+ALO,28.0,0 days 00:01:30.652000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+ALO,29.0,0 days 00:01:29.718000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+ALO,30.0,0 days 00:01:29.374000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+ALO,31.0,0 days 00:01:28.850000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+ALO,32.0,0 days 00:01:28.819000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+ALO,33.0,,4.0,INTERMEDIATE,33.0,,,124,False,2025 Australian Grand Prix
+LEC,1.0,0 days 00:02:08.480000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+LEC,2.0,0 days 00:02:47.233000,1.0,INTERMEDIATE,2.0,0 days 01:15:44.366000,,4,False,2025 Australian Grand Prix
+LEC,3.0,0 days 00:02:42.161000,2.0,INTERMEDIATE,3.0,0 days 01:18:26.003000,0 days 01:15:58.544000,4,False,2025 Australian Grand Prix
+LEC,4.0,0 days 00:02:35.802000,3.0,INTERMEDIATE,4.0,0 days 01:21:02.246000,0 days 01:18:40.624000,4,False,2025 Australian Grand Prix
+LEC,5.0,0 days 00:02:22.597000,4.0,INTERMEDIATE,5.0,,0 days 01:21:16.471000,4,False,2025 Australian Grand Prix
+LEC,6.0,0 days 00:02:18.850000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+LEC,7.0,0 days 00:02:13.209000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+LEC,8.0,0 days 00:01:38.190000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+LEC,9.0,0 days 00:01:34.933000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+LEC,10.0,0 days 00:01:33.539000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+LEC,11.0,0 days 00:01:34.251000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+LEC,12.0,0 days 00:01:33.536000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+LEC,13.0,0 days 00:01:32.198000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+LEC,14.0,0 days 00:01:32.448000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+LEC,15.0,0 days 00:01:31.846000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+LEC,16.0,0 days 00:01:31.832000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+LEC,17.0,0 days 00:01:32.502000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+LEC,18.0,0 days 00:01:32.614000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+LEC,19.0,0 days 00:01:31.861000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+LEC,20.0,0 days 00:01:31.756000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+LEC,21.0,0 days 00:01:31.159000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+LEC,22.0,0 days 00:01:30.695000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+LEC,23.0,0 days 00:01:31.551000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+LEC,24.0,0 days 00:01:30.732000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+LEC,25.0,0 days 00:01:30.251000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+LEC,26.0,0 days 00:01:30.340000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+LEC,27.0,0 days 00:01:30.563000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+LEC,28.0,0 days 00:01:29.723000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+LEC,29.0,0 days 00:01:29.492000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+LEC,30.0,0 days 00:01:29.367000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+LEC,31.0,0 days 00:01:29.546000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+LEC,32.0,0 days 00:01:29.337000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+LEC,33.0,0 days 00:01:33.966000,4.0,INTERMEDIATE,33.0,,,124,False,2025 Australian Grand Prix
+LEC,34.0,0 days 00:02:13.905000,4.0,INTERMEDIATE,34.0,0 days 02:09:55.018000,,4,False,2025 Australian Grand Prix
+LEC,35.0,0 days 00:02:06.872000,5.0,HARD,2.0,,0 days 02:10:13.161000,4,False,2025 Australian Grand Prix
+LEC,36.0,0 days 00:01:42.406000,5.0,HARD,3.0,,,4,False,2025 Australian Grand Prix
+LEC,37.0,0 days 00:02:28.223000,5.0,HARD,4.0,,,4,False,2025 Australian Grand Prix
+LEC,38.0,0 days 00:02:19.475000,5.0,HARD,5.0,,,4,False,2025 Australian Grand Prix
+LEC,39.0,0 days 00:02:11.723000,5.0,HARD,6.0,,,4,False,2025 Australian Grand Prix
+LEC,40.0,0 days 00:02:11.985000,5.0,HARD,7.0,,,4,False,2025 Australian Grand Prix
+LEC,41.0,0 days 00:02:08.829000,5.0,HARD,8.0,,,41,False,2025 Australian Grand Prix
+LEC,42.0,0 days 00:01:26.831000,5.0,HARD,9.0,,,1,True,2025 Australian Grand Prix
+LEC,43.0,0 days 00:01:25.271000,5.0,HARD,10.0,,,1,True,2025 Australian Grand Prix
+LEC,44.0,0 days 00:01:36.363000,5.0,HARD,11.0,,,12,True,2025 Australian Grand Prix
+LEC,45.0,0 days 00:01:31.269000,5.0,HARD,12.0,,,21,True,2025 Australian Grand Prix
+LEC,46.0,0 days 00:01:36.429000,5.0,HARD,13.0,,,1,True,2025 Australian Grand Prix
+LEC,47.0,0 days 00:02:32.457000,5.0,HARD,14.0,0 days 02:35:06.901000,,124,False,2025 Australian Grand Prix
+LEC,48.0,0 days 00:01:56.044000,6.0,INTERMEDIATE,1.0,,0 days 02:35:31.368000,4,False,2025 Australian Grand Prix
+LEC,49.0,0 days 00:02:22.777000,6.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+LEC,50.0,0 days 00:02:19.782000,6.0,INTERMEDIATE,3.0,,,4,False,2025 Australian Grand Prix
+LEC,51.0,0 days 00:02:07.996000,6.0,INTERMEDIATE,4.0,,,41,False,2025 Australian Grand Prix
+LEC,52.0,0 days 00:01:36.380000,6.0,INTERMEDIATE,5.0,,,1,True,2025 Australian Grand Prix
+LEC,53.0,0 days 00:01:32.731000,6.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+LEC,54.0,0 days 00:01:31.082000,6.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+LEC,55.0,0 days 00:01:29.975000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+LEC,56.0,0 days 00:01:29.801000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+LEC,57.0,0 days 00:01:30.964000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+STR,1.0,0 days 00:02:19.485000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+STR,2.0,0 days 00:02:49.481000,1.0,INTERMEDIATE,2.0,0 days 01:15:57.307000,,4,False,2025 Australian Grand Prix
+STR,3.0,0 days 00:02:43.938000,2.0,INTERMEDIATE,1.0,0 days 01:18:40.020000,0 days 01:16:13.028000,4,False,2025 Australian Grand Prix
+STR,4.0,0 days 00:02:34.871000,3.0,INTERMEDIATE,1.0,0 days 01:21:17.105000,0 days 01:18:56.155000,4,False,2025 Australian Grand Prix
+STR,5.0,0 days 00:02:20.409000,4.0,INTERMEDIATE,1.0,,0 days 01:21:31.574000,4,False,2025 Australian Grand Prix
+STR,6.0,0 days 00:02:20.973000,4.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+STR,7.0,0 days 00:02:04.687000,4.0,INTERMEDIATE,3.0,,,41,False,2025 Australian Grand Prix
+STR,8.0,0 days 00:01:38.664000,4.0,INTERMEDIATE,4.0,,,1,True,2025 Australian Grand Prix
+STR,9.0,0 days 00:01:36.253000,4.0,INTERMEDIATE,5.0,,,1,True,2025 Australian Grand Prix
+STR,10.0,0 days 00:01:35.140000,4.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+STR,11.0,0 days 00:01:34.972000,4.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+STR,12.0,0 days 00:01:34.426000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+STR,13.0,0 days 00:01:33.899000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+STR,14.0,0 days 00:01:33.097000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+STR,15.0,0 days 00:01:32.382000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+STR,16.0,0 days 00:01:32.554000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+STR,17.0,0 days 00:01:33.388000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+STR,18.0,0 days 00:01:33.631000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+STR,19.0,0 days 00:01:32.684000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+STR,20.0,0 days 00:01:32.580000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+STR,21.0,0 days 00:01:32.429000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+STR,22.0,0 days 00:01:34.269000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+STR,23.0,0 days 00:01:32.643000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+STR,24.0,0 days 00:01:32.102000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+STR,25.0,0 days 00:01:32.092000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+STR,26.0,0 days 00:01:31.547000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+STR,27.0,0 days 00:01:31.408000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+STR,28.0,0 days 00:01:30.725000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+STR,29.0,0 days 00:01:30.935000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+STR,30.0,0 days 00:01:30.853000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+STR,31.0,0 days 00:01:31.077000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+STR,32.0,0 days 00:01:30.657000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+STR,33.0,0 days 00:02:02.766000,4.0,INTERMEDIATE,29.0,0 days 02:08:44.912000,,124,False,2025 Australian Grand Prix
+STR,34.0,0 days 00:02:04.993000,5.0,HARD,2.0,,0 days 02:09:03.663000,4,False,2025 Australian Grand Prix
+STR,35.0,0 days 00:01:45.462000,5.0,HARD,3.0,,,4,False,2025 Australian Grand Prix
+STR,36.0,0 days 00:01:39.850000,5.0,HARD,4.0,,,4,False,2025 Australian Grand Prix
+STR,37.0,0 days 00:02:06.301000,5.0,HARD,5.0,,,4,False,2025 Australian Grand Prix
+STR,38.0,0 days 00:02:20.070000,5.0,HARD,6.0,,,4,False,2025 Australian Grand Prix
+STR,39.0,0 days 00:02:11.900000,5.0,HARD,7.0,,,4,False,2025 Australian Grand Prix
+STR,40.0,0 days 00:02:09.900000,5.0,HARD,8.0,,,4,False,2025 Australian Grand Prix
+STR,41.0,0 days 00:02:04.101000,5.0,HARD,9.0,,,41,False,2025 Australian Grand Prix
+STR,42.0,0 days 00:01:27.301000,5.0,HARD,10.0,,,1,True,2025 Australian Grand Prix
+STR,43.0,0 days 00:01:25.538000,5.0,HARD,11.0,,,1,True,2025 Australian Grand Prix
+STR,44.0,0 days 00:01:44.738000,5.0,HARD,12.0,0 days 02:29:44.983000,,12,False,2025 Australian Grand Prix
+STR,45.0,0 days 00:01:37.256000,6.0,INTERMEDIATE,1.0,,0 days 02:30:03.907000,21,False,2025 Australian Grand Prix
+STR,46.0,0 days 00:01:32.361000,6.0,INTERMEDIATE,2.0,,,1,True,2025 Australian Grand Prix
+STR,47.0,0 days 00:02:05.678000,6.0,INTERMEDIATE,3.0,,,124,False,2025 Australian Grand Prix
+STR,48.0,0 days 00:01:59.297000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+STR,49.0,0 days 00:02:25.123000,6.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+STR,50.0,0 days 00:02:19.570000,6.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+STR,51.0,0 days 00:02:13.847000,6.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+STR,52.0,0 days 00:01:35.395000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+STR,53.0,0 days 00:01:31.558000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+STR,54.0,0 days 00:01:30.794000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+STR,55.0,0 days 00:01:30.387000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+STR,56.0,0 days 00:01:30.323000,6.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+STR,57.0,0 days 00:01:30.957000,6.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+TSU,1.0,0 days 00:02:10.655000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+TSU,2.0,0 days 00:02:48.219000,1.0,INTERMEDIATE,2.0,0 days 01:15:46.618000,,4,False,2025 Australian Grand Prix
+TSU,3.0,0 days 00:02:42.920000,2.0,INTERMEDIATE,3.0,0 days 01:18:29.345000,0 days 01:16:01.530000,4,False,2025 Australian Grand Prix
+TSU,4.0,0 days 00:02:35.195000,3.0,INTERMEDIATE,4.0,0 days 01:21:06.137000,0 days 01:18:44.490000,4,False,2025 Australian Grand Prix
+TSU,5.0,0 days 00:02:21.441000,4.0,INTERMEDIATE,5.0,,0 days 01:21:19.691000,4,False,2025 Australian Grand Prix
+TSU,6.0,0 days 00:02:19.381000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+TSU,7.0,0 days 00:02:11.451000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+TSU,8.0,0 days 00:01:38.464000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+TSU,9.0,0 days 00:01:35.409000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+TSU,10.0,0 days 00:01:34.433000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+TSU,11.0,0 days 00:01:34.136000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+TSU,12.0,0 days 00:01:33.273000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+TSU,13.0,0 days 00:01:32.762000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+TSU,14.0,0 days 00:01:32.434000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+TSU,15.0,0 days 00:01:32.545000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+TSU,16.0,0 days 00:01:32.133000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+TSU,17.0,0 days 00:01:32.645000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+TSU,18.0,0 days 00:01:33.444000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+TSU,19.0,0 days 00:01:33.496000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+TSU,20.0,0 days 00:01:32.549000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+TSU,21.0,0 days 00:01:32.012000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+TSU,22.0,0 days 00:01:31.567000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+TSU,23.0,0 days 00:01:31.793000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+TSU,24.0,0 days 00:01:31.380000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+TSU,25.0,0 days 00:01:31.380000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+TSU,26.0,0 days 00:01:31.205000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+TSU,27.0,0 days 00:01:31.066000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+TSU,28.0,0 days 00:01:30.709000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+TSU,29.0,0 days 00:01:30.031000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+TSU,30.0,0 days 00:01:30.184000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+TSU,31.0,0 days 00:01:30.082000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+TSU,32.0,0 days 00:01:30.492000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+TSU,33.0,0 days 00:01:50.651000,4.0,INTERMEDIATE,33.0,0 days 02:08:13.310000,,124,False,2025 Australian Grand Prix
+TSU,34.0,0 days 00:02:26.811000,5.0,MEDIUM,1.0,,0 days 02:08:32.258000,4,False,2025 Australian Grand Prix
+TSU,35.0,0 days 00:01:42.362000,5.0,MEDIUM,2.0,,,4,False,2025 Australian Grand Prix
+TSU,36.0,0 days 00:01:39.366000,5.0,MEDIUM,3.0,,,4,False,2025 Australian Grand Prix
+TSU,37.0,0 days 00:02:11.741000,5.0,MEDIUM,4.0,,,4,False,2025 Australian Grand Prix
+TSU,38.0,0 days 00:02:19.231000,5.0,MEDIUM,5.0,,,4,False,2025 Australian Grand Prix
+TSU,39.0,0 days 00:02:11.980000,5.0,MEDIUM,6.0,,,4,False,2025 Australian Grand Prix
+TSU,40.0,0 days 00:02:11.829000,5.0,MEDIUM,7.0,,,4,False,2025 Australian Grand Prix
+TSU,41.0,0 days 00:02:07.526000,5.0,MEDIUM,8.0,,,41,False,2025 Australian Grand Prix
+TSU,42.0,0 days 00:01:27.146000,5.0,MEDIUM,9.0,,,1,True,2025 Australian Grand Prix
+TSU,43.0,0 days 00:01:24.194000,5.0,MEDIUM,10.0,,,1,True,2025 Australian Grand Prix
+TSU,44.0,0 days 00:01:28.252000,5.0,MEDIUM,11.0,,,12,True,2025 Australian Grand Prix
+TSU,45.0,0 days 00:01:35.983000,5.0,MEDIUM,12.0,,,21,True,2025 Australian Grand Prix
+TSU,46.0,0 days 00:01:40.978000,5.0,MEDIUM,13.0,,,1,True,2025 Australian Grand Prix
+TSU,47.0,0 days 00:02:33.312000,5.0,MEDIUM,14.0,0 days 02:35:13.664000,,124,False,2025 Australian Grand Prix
+TSU,48.0,0 days 00:01:56.286000,6.0,INTERMEDIATE,1.0,,0 days 02:35:32.932000,4,False,2025 Australian Grand Prix
+TSU,49.0,0 days 00:02:22.564000,6.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+TSU,50.0,0 days 00:02:20.101000,6.0,INTERMEDIATE,3.0,,,4,False,2025 Australian Grand Prix
+TSU,51.0,0 days 00:02:07.055000,6.0,INTERMEDIATE,4.0,,,41,False,2025 Australian Grand Prix
+TSU,52.0,0 days 00:01:37.809000,6.0,INTERMEDIATE,5.0,,,1,True,2025 Australian Grand Prix
+TSU,53.0,0 days 00:01:34.836000,6.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+TSU,54.0,0 days 00:01:32.363000,6.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+TSU,55.0,0 days 00:01:31.891000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+TSU,56.0,0 days 00:01:31.524000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+TSU,57.0,0 days 00:01:31.511000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+ALB,1.0,0 days 00:02:12.195000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+ALB,2.0,0 days 00:02:48.864000,1.0,INTERMEDIATE,2.0,0 days 01:15:48.835000,,4,False,2025 Australian Grand Prix
+ALB,3.0,0 days 00:02:43.623000,2.0,INTERMEDIATE,1.0,0 days 01:18:31.238000,0 days 01:16:03.745000,4,False,2025 Australian Grand Prix
+ALB,4.0,0 days 00:02:34.281000,3.0,INTERMEDIATE,2.0,0 days 01:21:07.775000,0 days 01:18:48.304000,4,False,2025 Australian Grand Prix
+ALB,5.0,0 days 00:02:22.084000,4.0,INTERMEDIATE,3.0,,0 days 01:21:22.068000,4,False,2025 Australian Grand Prix
+ALB,6.0,0 days 00:02:19.612000,4.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+ALB,7.0,0 days 00:02:09.065000,4.0,INTERMEDIATE,5.0,,,41,False,2025 Australian Grand Prix
+ALB,8.0,0 days 00:01:38.281000,4.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+ALB,9.0,0 days 00:01:36.300000,4.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+ALB,10.0,0 days 00:01:34.494000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+ALB,11.0,0 days 00:01:34.206000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+ALB,12.0,0 days 00:01:33.713000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+ALB,13.0,0 days 00:01:33.153000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+ALB,14.0,0 days 00:01:32.717000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+ALB,15.0,0 days 00:01:32.733000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+ALB,16.0,0 days 00:01:32.464000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+ALB,17.0,0 days 00:01:33.088000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+ALB,18.0,0 days 00:01:32.981000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+ALB,19.0,0 days 00:01:33.051000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+ALB,20.0,0 days 00:01:32.356000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+ALB,21.0,0 days 00:01:32.036000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+ALB,22.0,0 days 00:01:32.053000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+ALB,23.0,0 days 00:01:31.750000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+ALB,24.0,0 days 00:01:31.868000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+ALB,25.0,0 days 00:01:31.014000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+ALB,26.0,0 days 00:01:31.309000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+ALB,27.0,0 days 00:01:30.452000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+ALB,28.0,0 days 00:01:30.332000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+ALB,29.0,0 days 00:01:30.023000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+ALB,30.0,0 days 00:01:29.628000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+ALB,31.0,0 days 00:01:30.053000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+ALB,32.0,0 days 00:01:30.186000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+ALB,33.0,0 days 00:01:50.179000,4.0,INTERMEDIATE,31.0,0 days 02:08:14.228000,,124,False,2025 Australian Grand Prix
+ALB,34.0,0 days 00:02:27.472000,5.0,MEDIUM,1.0,,0 days 02:08:32.903000,4,False,2025 Australian Grand Prix
+ALB,35.0,0 days 00:01:42.979000,5.0,MEDIUM,2.0,,,4,False,2025 Australian Grand Prix
+ALB,36.0,0 days 00:01:42.745000,5.0,MEDIUM,3.0,,,4,False,2025 Australian Grand Prix
+ALB,37.0,0 days 00:02:07.286000,5.0,MEDIUM,4.0,,,4,False,2025 Australian Grand Prix
+ALB,38.0,0 days 00:02:19.137000,5.0,MEDIUM,5.0,,,4,False,2025 Australian Grand Prix
+ALB,39.0,0 days 00:02:12.043000,5.0,MEDIUM,6.0,,,4,False,2025 Australian Grand Prix
+ALB,40.0,0 days 00:02:11.839000,5.0,MEDIUM,7.0,,,4,False,2025 Australian Grand Prix
+ALB,41.0,0 days 00:02:07.143000,5.0,MEDIUM,8.0,,,41,False,2025 Australian Grand Prix
+ALB,42.0,0 days 00:01:27.127000,5.0,MEDIUM,9.0,,,1,True,2025 Australian Grand Prix
+ALB,43.0,0 days 00:01:24.597000,5.0,MEDIUM,10.0,,,1,True,2025 Australian Grand Prix
+ALB,44.0,0 days 00:01:45.335000,5.0,MEDIUM,11.0,0 days 02:29:41.637000,,12,False,2025 Australian Grand Prix
+ALB,45.0,0 days 00:01:36.573000,6.0,INTERMEDIATE,1.0,,0 days 02:30:00.469000,21,False,2025 Australian Grand Prix
+ALB,46.0,0 days 00:01:32.795000,6.0,INTERMEDIATE,2.0,,,1,True,2025 Australian Grand Prix
+ALB,47.0,0 days 00:02:05.490000,6.0,INTERMEDIATE,3.0,,,124,False,2025 Australian Grand Prix
+ALB,48.0,0 days 00:01:59.008000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+ALB,49.0,0 days 00:02:24.662000,6.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+ALB,50.0,0 days 00:02:21.482000,6.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+ALB,51.0,0 days 00:02:13.177000,6.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+ALB,52.0,0 days 00:01:34.996000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+ALB,53.0,0 days 00:01:31.917000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+ALB,54.0,0 days 00:01:30.587000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+ALB,55.0,0 days 00:01:30.301000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+ALB,56.0,0 days 00:01:30.298000,6.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+ALB,57.0,0 days 00:01:29.944000,6.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+HUL,1.0,0 days 00:02:21.221000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+HUL,2.0,0 days 00:02:49.398000,1.0,INTERMEDIATE,2.0,0 days 01:15:59.421000,,4,False,2025 Australian Grand Prix
+HUL,3.0,0 days 00:02:44.223000,2.0,INTERMEDIATE,3.0,0 days 01:18:41.760000,0 days 01:16:14.730000,4,False,2025 Australian Grand Prix
+HUL,4.0,0 days 00:02:35.137000,3.0,INTERMEDIATE,4.0,0 days 01:21:19.330000,0 days 01:18:57.772000,4,False,2025 Australian Grand Prix
+HUL,5.0,0 days 00:02:19.058000,4.0,INTERMEDIATE,5.0,,0 days 01:21:33.532000,4,False,2025 Australian Grand Prix
+HUL,6.0,0 days 00:02:21.111000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+HUL,7.0,0 days 00:02:04.116000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+HUL,8.0,0 days 00:01:38.959000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+HUL,9.0,0 days 00:01:36.510000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+HUL,10.0,0 days 00:01:35.044000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+HUL,11.0,0 days 00:01:34.990000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+HUL,12.0,0 days 00:01:34.989000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+HUL,13.0,0 days 00:01:34.064000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+HUL,14.0,0 days 00:01:35.018000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+HUL,15.0,0 days 00:01:33.611000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+HUL,16.0,0 days 00:01:33.856000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+HUL,17.0,0 days 00:01:34.817000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+HUL,18.0,0 days 00:01:33.796000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+HUL,19.0,0 days 00:01:33.520000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+HUL,20.0,0 days 00:01:33.867000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+HUL,21.0,0 days 00:01:33.220000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+HUL,22.0,0 days 00:01:33.185000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+HUL,23.0,0 days 00:01:32.765000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+HUL,24.0,0 days 00:01:32.469000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+HUL,25.0,0 days 00:01:31.975000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+HUL,26.0,0 days 00:01:31.810000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+HUL,27.0,0 days 00:01:31.118000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+HUL,28.0,0 days 00:01:30.801000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+HUL,29.0,0 days 00:01:30.378000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+HUL,30.0,0 days 00:01:30.691000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+HUL,31.0,0 days 00:01:30.071000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+HUL,32.0,0 days 00:01:30.109000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+HUL,33.0,0 days 00:02:05.643000,4.0,INTERMEDIATE,33.0,0 days 02:08:53.146000,,124,False,2025 Australian Grand Prix
+HUL,34.0,0 days 00:02:04.547000,5.0,MEDIUM,1.0,,0 days 02:09:14.269000,4,False,2025 Australian Grand Prix
+HUL,35.0,0 days 00:01:43.738000,5.0,MEDIUM,2.0,,,4,False,2025 Australian Grand Prix
+HUL,36.0,0 days 00:01:39.268000,5.0,MEDIUM,3.0,,,4,False,2025 Australian Grand Prix
+HUL,37.0,0 days 00:02:00.019000,5.0,MEDIUM,4.0,,,4,False,2025 Australian Grand Prix
+HUL,38.0,0 days 00:02:19.971000,5.0,MEDIUM,5.0,,,4,False,2025 Australian Grand Prix
+HUL,39.0,0 days 00:02:11.714000,5.0,MEDIUM,6.0,,,4,False,2025 Australian Grand Prix
+HUL,40.0,0 days 00:02:10.024000,5.0,MEDIUM,7.0,,,4,False,2025 Australian Grand Prix
+HUL,41.0,0 days 00:02:03.528000,5.0,MEDIUM,8.0,,,41,False,2025 Australian Grand Prix
+HUL,42.0,0 days 00:01:27.472000,5.0,MEDIUM,9.0,,,1,True,2025 Australian Grand Prix
+HUL,43.0,0 days 00:01:25.243000,5.0,MEDIUM,10.0,,,1,True,2025 Australian Grand Prix
+HUL,44.0,0 days 00:01:46.696000,5.0,MEDIUM,11.0,0 days 02:29:46.305000,,12,False,2025 Australian Grand Prix
+HUL,45.0,0 days 00:01:37.137000,6.0,INTERMEDIATE,1.0,,0 days 02:30:06.468000,21,False,2025 Australian Grand Prix
+HUL,46.0,0 days 00:01:31.210000,6.0,INTERMEDIATE,2.0,,,1,True,2025 Australian Grand Prix
+HUL,47.0,0 days 00:02:05.179000,6.0,INTERMEDIATE,3.0,,,124,False,2025 Australian Grand Prix
+HUL,48.0,0 days 00:02:00.075000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+HUL,49.0,0 days 00:02:24.804000,6.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+HUL,50.0,0 days 00:02:19.444000,6.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+HUL,51.0,0 days 00:02:12.717000,6.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+HUL,52.0,0 days 00:01:35.935000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+HUL,53.0,0 days 00:01:31.815000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+HUL,54.0,0 days 00:01:30.994000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+HUL,55.0,0 days 00:01:30.437000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+HUL,56.0,0 days 00:01:30.360000,6.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+HUL,57.0,0 days 00:01:30.860000,6.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+LAW,1.0,0 days 00:02:28.795000,1.0,INTERMEDIATE,1.0,,0 days 01:11:10.858000,124,False,2025 Australian Grand Prix
+LAW,2.0,0 days 00:02:49.299000,1.0,INTERMEDIATE,2.0,0 days 01:16:07.402000,,4,False,2025 Australian Grand Prix
+LAW,3.0,0 days 00:02:45.341000,2.0,INTERMEDIATE,3.0,0 days 01:18:50.242000,0 days 01:16:22.171000,4,False,2025 Australian Grand Prix
+LAW,4.0,0 days 00:02:40.393000,3.0,INTERMEDIATE,1.0,0 days 01:21:27.905000,0 days 01:19:06.403000,4,False,2025 Australian Grand Prix
+LAW,5.0,0 days 00:02:11.293000,4.0,INTERMEDIATE,4.0,,0 days 01:21:46.674000,4,False,2025 Australian Grand Prix
+LAW,6.0,0 days 00:02:21.609000,4.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+LAW,7.0,0 days 00:02:02.216000,4.0,INTERMEDIATE,6.0,,,41,False,2025 Australian Grand Prix
+LAW,8.0,0 days 00:01:40.582000,4.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+LAW,9.0,0 days 00:01:38.439000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+LAW,10.0,0 days 00:01:36.614000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+LAW,11.0,0 days 00:01:35.174000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+LAW,12.0,0 days 00:01:34.064000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+LAW,13.0,0 days 00:01:34.316000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+LAW,14.0,0 days 00:01:33.617000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+LAW,15.0,0 days 00:01:33.502000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+LAW,16.0,0 days 00:01:33.915000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+LAW,17.0,0 days 00:01:34.575000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+LAW,18.0,0 days 00:01:35.002000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+LAW,19.0,0 days 00:01:34.695000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+LAW,20.0,0 days 00:01:33.497000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+LAW,21.0,0 days 00:01:32.883000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+LAW,22.0,0 days 00:01:32.080000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+LAW,23.0,0 days 00:01:32.622000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+LAW,24.0,0 days 00:01:32.155000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+LAW,25.0,0 days 00:01:31.959000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+LAW,26.0,0 days 00:01:31.129000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+LAW,27.0,0 days 00:01:31.094000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+LAW,28.0,0 days 00:01:31.084000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+LAW,29.0,0 days 00:01:30.803000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+LAW,30.0,0 days 00:01:31.312000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+LAW,31.0,0 days 00:01:31.649000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+LAW,32.0,0 days 00:01:33.760000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+LAW,33.0,0 days 00:02:08.342000,4.0,INTERMEDIATE,32.0,0 days 02:09:10.507000,,124,False,2025 Australian Grand Prix
+LAW,34.0,0 days 00:02:04.275000,5.0,MEDIUM,1.0,,0 days 02:09:30.536000,4,False,2025 Australian Grand Prix
+LAW,35.0,0 days 00:02:08.710000,5.0,MEDIUM,2.0,,,4,False,2025 Australian Grand Prix
+LAW,36.0,0 days 00:02:41.811000,5.0,MEDIUM,3.0,,,4,False,2025 Australian Grand Prix
+LAW,37.0,0 days 00:02:17.760000,5.0,MEDIUM,4.0,,,4,False,2025 Australian Grand Prix
+LAW,38.0,0 days 00:02:13.353000,5.0,MEDIUM,5.0,,,4,False,2025 Australian Grand Prix
+LAW,39.0,0 days 00:01:48.534000,5.0,MEDIUM,6.0,,,4,False,2025 Australian Grand Prix
+LAW,40.0,0 days 00:01:31.050000,5.0,MEDIUM,7.0,,,4,False,2025 Australian Grand Prix
+LAW,41.0,0 days 00:01:26.446000,5.0,MEDIUM,8.0,,,41,False,2025 Australian Grand Prix
+LAW,42.0,0 days 00:01:24.098000,5.0,MEDIUM,9.0,,,1,True,2025 Australian Grand Prix
+LAW,43.0,0 days 00:01:22.970000,5.0,MEDIUM,10.0,,,1,True,2025 Australian Grand Prix
+LAW,44.0,0 days 00:01:26.332000,5.0,MEDIUM,11.0,,,12,True,2025 Australian Grand Prix
+LAW,45.0,0 days 00:01:37.844000,5.0,MEDIUM,12.0,,,21,True,2025 Australian Grand Prix
+LAW,46.0,0 days 00:01:39.457000,5.0,MEDIUM,13.0,,,1,True,2025 Australian Grand Prix
+LAW,47.0,,5.0,MEDIUM,14.0,,,124,False,2025 Australian Grand Prix
+OCO,1.0,0 days 00:02:25.769000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+OCO,2.0,0 days 00:02:49.919000,1.0,INTERMEDIATE,2.0,0 days 01:16:05.054000,,4,False,2025 Australian Grand Prix
+OCO,3.0,0 days 00:02:45.071000,2.0,INTERMEDIATE,3.0,0 days 01:18:47.469000,0 days 01:16:19.513000,4,False,2025 Australian Grand Prix
+OCO,4.0,0 days 00:02:42.192000,3.0,INTERMEDIATE,4.0,0 days 01:21:25.943000,0 days 01:19:04.029000,4,False,2025 Australian Grand Prix
+OCO,5.0,0 days 00:02:10.528000,4.0,INTERMEDIATE,1.0,,0 days 01:21:45.607000,4,False,2025 Australian Grand Prix
+OCO,6.0,0 days 00:02:20.986000,4.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+OCO,7.0,0 days 00:02:03.018000,4.0,INTERMEDIATE,3.0,,,41,False,2025 Australian Grand Prix
+OCO,8.0,0 days 00:01:40.522000,4.0,INTERMEDIATE,4.0,,,1,True,2025 Australian Grand Prix
+OCO,9.0,0 days 00:01:38.049000,4.0,INTERMEDIATE,5.0,,,1,True,2025 Australian Grand Prix
+OCO,10.0,0 days 00:01:36.474000,4.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+OCO,11.0,0 days 00:01:35.696000,4.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+OCO,12.0,0 days 00:01:34.577000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+OCO,13.0,0 days 00:01:33.936000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+OCO,14.0,0 days 00:01:33.526000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+OCO,15.0,0 days 00:01:33.703000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+OCO,16.0,0 days 00:01:33.951000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+OCO,17.0,0 days 00:01:34.737000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+OCO,18.0,0 days 00:01:35.309000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+OCO,19.0,0 days 00:01:36.266000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+OCO,20.0,0 days 00:01:34.392000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+OCO,21.0,0 days 00:01:33.391000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+OCO,22.0,0 days 00:01:33.533000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+OCO,23.0,0 days 00:01:33.338000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+OCO,24.0,0 days 00:01:33.048000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+OCO,25.0,0 days 00:01:32.538000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+OCO,26.0,0 days 00:01:32.540000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+OCO,27.0,0 days 00:01:32.302000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+OCO,28.0,0 days 00:01:32.210000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+OCO,29.0,0 days 00:01:33.743000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+OCO,30.0,0 days 00:01:31.501000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+OCO,31.0,0 days 00:01:31.624000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+OCO,32.0,0 days 00:01:31.155000,4.0,INTERMEDIATE,28.0,,,12,True,2025 Australian Grand Prix
+OCO,33.0,0 days 00:01:55.932000,4.0,INTERMEDIATE,29.0,,,24,False,2025 Australian Grand Prix
+OCO,34.0,0 days 00:02:00.551000,4.0,INTERMEDIATE,30.0,,,4,False,2025 Australian Grand Prix
+OCO,35.0,0 days 00:02:12.165000,4.0,INTERMEDIATE,31.0,,,4,False,2025 Australian Grand Prix
+OCO,36.0,0 days 00:02:38.302000,4.0,INTERMEDIATE,32.0,,,4,False,2025 Australian Grand Prix
+OCO,37.0,0 days 00:02:20.137000,4.0,INTERMEDIATE,33.0,,,4,False,2025 Australian Grand Prix
+OCO,38.0,0 days 00:02:12.933000,4.0,INTERMEDIATE,34.0,,,4,False,2025 Australian Grand Prix
+OCO,39.0,0 days 00:02:04.201000,4.0,INTERMEDIATE,35.0,0 days 02:22:37.662000,,4,False,2025 Australian Grand Prix
+OCO,40.0,0 days 00:01:42.035000,5.0,MEDIUM,1.0,,0 days 02:22:56.609000,4,False,2025 Australian Grand Prix
+OCO,41.0,0 days 00:01:29.339000,5.0,MEDIUM,2.0,,,41,False,2025 Australian Grand Prix
+OCO,42.0,0 days 00:01:26.764000,5.0,MEDIUM,3.0,,,1,True,2025 Australian Grand Prix
+OCO,43.0,0 days 00:01:28.505000,5.0,MEDIUM,4.0,,,1,True,2025 Australian Grand Prix
+OCO,44.0,0 days 00:01:33.574000,5.0,MEDIUM,5.0,,,12,True,2025 Australian Grand Prix
+OCO,45.0,0 days 00:01:36.259000,5.0,MEDIUM,6.0,,,21,True,2025 Australian Grand Prix
+OCO,46.0,0 days 00:02:21.745000,5.0,MEDIUM,7.0,0 days 02:34:14.801000,,124,False,2025 Australian Grand Prix
+OCO,47.0,0 days 00:02:07.226000,6.0,INTERMEDIATE,1.0,,0 days 02:34:34.762000,4,False,2025 Australian Grand Prix
+OCO,48.0,0 days 00:01:46.416000,6.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+OCO,49.0,0 days 00:01:41.743000,6.0,INTERMEDIATE,3.0,,,4,False,2025 Australian Grand Prix
+OCO,50.0,0 days 00:02:02.853000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+OCO,51.0,0 days 00:02:07.663000,6.0,INTERMEDIATE,5.0,,,41,False,2025 Australian Grand Prix
+OCO,52.0,0 days 00:01:38.747000,6.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+OCO,53.0,0 days 00:01:34.582000,6.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+OCO,54.0,0 days 00:01:33.152000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+OCO,55.0,0 days 00:01:32.260000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+OCO,56.0,0 days 00:01:31.913000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+OCO,57.0,0 days 00:01:30.924000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+NOR,1.0,0 days 00:01:57.099000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+NOR,2.0,0 days 00:02:49.888000,1.0,INTERMEDIATE,2.0,0 days 01:15:36.644000,,4,False,2025 Australian Grand Prix
+NOR,3.0,0 days 00:02:41.723000,2.0,INTERMEDIATE,3.0,0 days 01:18:18.691000,0 days 01:15:50.143000,4,False,2025 Australian Grand Prix
+NOR,4.0,0 days 00:02:36.053000,3.0,INTERMEDIATE,4.0,0 days 01:20:54.690000,0 days 01:18:31.544000,4,False,2025 Australian Grand Prix
+NOR,5.0,0 days 00:02:23.648000,4.0,INTERMEDIATE,5.0,,0 days 01:21:07.473000,4,False,2025 Australian Grand Prix
+NOR,6.0,0 days 00:02:20.423000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+NOR,7.0,0 days 00:02:17.108000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+NOR,8.0,0 days 00:01:36.278000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+NOR,9.0,0 days 00:01:34.638000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+NOR,10.0,0 days 00:01:32.130000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+NOR,11.0,0 days 00:01:32.189000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+NOR,12.0,0 days 00:01:31.778000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+NOR,13.0,0 days 00:01:31.318000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+NOR,14.0,0 days 00:01:30.795000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+NOR,15.0,0 days 00:01:30.226000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+NOR,16.0,0 days 00:01:29.952000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+NOR,17.0,0 days 00:01:30.264000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+NOR,18.0,0 days 00:01:30.146000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+NOR,19.0,0 days 00:01:30.551000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+NOR,20.0,0 days 00:01:30.710000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+NOR,21.0,0 days 00:01:30.234000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+NOR,22.0,0 days 00:01:30.300000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+NOR,23.0,0 days 00:01:29.922000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+NOR,24.0,0 days 00:01:29.687000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+NOR,25.0,0 days 00:01:29.601000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+NOR,26.0,0 days 00:01:29.160000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+NOR,27.0,0 days 00:01:29.250000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+NOR,28.0,0 days 00:01:29.097000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+NOR,29.0,0 days 00:01:28.357000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+NOR,30.0,0 days 00:01:28.032000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+NOR,31.0,0 days 00:01:27.695000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+NOR,32.0,0 days 00:01:27.800000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+NOR,33.0,0 days 00:01:27.495000,4.0,INTERMEDIATE,33.0,,,1,True,2025 Australian Grand Prix
+NOR,34.0,0 days 00:02:02.273000,4.0,INTERMEDIATE,34.0,0 days 02:09:00.096000,,124,False,2025 Australian Grand Prix
+NOR,35.0,0 days 00:02:03.448000,5.0,HARD,2.0,,0 days 02:09:18.613000,4,False,2025 Australian Grand Prix
+NOR,36.0,0 days 00:02:16.883000,5.0,HARD,3.0,,,4,False,2025 Australian Grand Prix
+NOR,37.0,0 days 00:02:36.940000,5.0,HARD,4.0,,,4,False,2025 Australian Grand Prix
+NOR,38.0,0 days 00:02:21.020000,5.0,HARD,5.0,,,4,False,2025 Australian Grand Prix
+NOR,39.0,0 days 00:02:13.694000,5.0,HARD,6.0,,,4,False,2025 Australian Grand Prix
+NOR,40.0,0 days 00:02:15.337000,5.0,HARD,7.0,,,4,False,2025 Australian Grand Prix
+NOR,41.0,0 days 00:02:13.937000,5.0,HARD,8.0,,,41,False,2025 Australian Grand Prix
+NOR,42.0,0 days 00:01:23.797000,5.0,HARD,9.0,,,1,True,2025 Australian Grand Prix
+NOR,43.0,0 days 00:01:22.167000,5.0,HARD,10.0,,,1,True,2025 Australian Grand Prix
+NOR,44.0,0 days 00:01:45.587000,5.0,HARD,11.0,0 days 02:29:33.442000,,12,False,2025 Australian Grand Prix
+NOR,45.0,0 days 00:01:36.407000,6.0,INTERMEDIATE,1.0,,0 days 02:29:51.347000,21,False,2025 Australian Grand Prix
+NOR,46.0,0 days 00:01:31.567000,6.0,INTERMEDIATE,2.0,,,1,True,2025 Australian Grand Prix
+NOR,47.0,0 days 00:01:53.728000,6.0,INTERMEDIATE,3.0,,,124,False,2025 Australian Grand Prix
+NOR,48.0,0 days 00:02:16.995000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+NOR,49.0,0 days 00:02:24.979000,6.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+NOR,50.0,0 days 00:02:22.395000,6.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+NOR,51.0,0 days 00:02:14.178000,6.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+NOR,52.0,0 days 00:01:33.198000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+NOR,53.0,0 days 00:01:30.482000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+NOR,54.0,0 days 00:01:29.428000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+NOR,55.0,0 days 00:01:29.195000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+NOR,56.0,0 days 00:01:27.996000,6.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+NOR,57.0,0 days 00:01:27.126000,6.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+HAM,1.0,0 days 00:02:12.883000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+HAM,2.0,0 days 00:02:49.908000,1.0,INTERMEDIATE,2.0,0 days 01:15:51.246000,,4,False,2025 Australian Grand Prix
+HAM,3.0,0 days 00:02:43.813000,2.0,INTERMEDIATE,3.0,0 days 01:18:33.930000,0 days 01:16:05.978000,4,False,2025 Australian Grand Prix
+HAM,4.0,0 days 00:02:34.100000,3.0,INTERMEDIATE,4.0,0 days 01:21:09.633000,0 days 01:18:50.272000,4,False,2025 Australian Grand Prix
+HAM,5.0,0 days 00:02:21.772000,4.0,INTERMEDIATE,5.0,,0 days 01:21:24.483000,4,False,2025 Australian Grand Prix
+HAM,6.0,0 days 00:02:20.418000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+HAM,7.0,0 days 00:02:07.498000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+HAM,8.0,0 days 00:01:38.311000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+HAM,9.0,0 days 00:01:36.242000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+HAM,10.0,0 days 00:01:35.107000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+HAM,11.0,0 days 00:01:34.299000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+HAM,12.0,0 days 00:01:33.255000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+HAM,13.0,0 days 00:01:33.017000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+HAM,14.0,0 days 00:01:32.992000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+HAM,15.0,0 days 00:01:32.763000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+HAM,16.0,0 days 00:01:32.749000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+HAM,17.0,0 days 00:01:32.830000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+HAM,18.0,0 days 00:01:32.877000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+HAM,19.0,0 days 00:01:32.914000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+HAM,20.0,0 days 00:01:32.341000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+HAM,21.0,0 days 00:01:32.079000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+HAM,22.0,0 days 00:01:32.041000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+HAM,23.0,0 days 00:01:31.771000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+HAM,24.0,0 days 00:01:31.852000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+HAM,25.0,0 days 00:01:30.860000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+HAM,26.0,0 days 00:01:31.302000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+HAM,27.0,0 days 00:01:30.755000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+HAM,28.0,0 days 00:01:30.143000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+HAM,29.0,0 days 00:01:30.127000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+HAM,30.0,0 days 00:01:29.737000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+HAM,31.0,0 days 00:01:30.422000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+HAM,32.0,0 days 00:01:30.234000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+HAM,33.0,0 days 00:01:50.479000,4.0,INTERMEDIATE,33.0,0 days 02:08:16.061000,,124,False,2025 Australian Grand Prix
+HAM,34.0,0 days 00:02:26.885000,5.0,HARD,2.0,,0 days 02:08:34.670000,4,False,2025 Australian Grand Prix
+HAM,35.0,0 days 00:01:43.401000,5.0,HARD,3.0,,,4,False,2025 Australian Grand Prix
+HAM,36.0,0 days 00:01:42.431000,5.0,HARD,4.0,,,4,False,2025 Australian Grand Prix
+HAM,37.0,0 days 00:02:08.079000,5.0,HARD,5.0,,,4,False,2025 Australian Grand Prix
+HAM,38.0,0 days 00:02:18.415000,5.0,HARD,6.0,,,4,False,2025 Australian Grand Prix
+HAM,39.0,0 days 00:02:12.085000,5.0,HARD,7.0,,,4,False,2025 Australian Grand Prix
+HAM,40.0,0 days 00:02:11.407000,5.0,HARD,8.0,,,4,False,2025 Australian Grand Prix
+HAM,41.0,0 days 00:02:06.607000,5.0,HARD,9.0,,,41,False,2025 Australian Grand Prix
+HAM,42.0,0 days 00:01:27.508000,5.0,HARD,10.0,,,1,True,2025 Australian Grand Prix
+HAM,43.0,0 days 00:01:24.218000,5.0,HARD,11.0,,,1,True,2025 Australian Grand Prix
+HAM,44.0,0 days 00:01:29.454000,5.0,HARD,12.0,,,12,True,2025 Australian Grand Prix
+HAM,45.0,0 days 00:01:33.045000,5.0,HARD,13.0,,,21,True,2025 Australian Grand Prix
+HAM,46.0,0 days 00:01:36.714000,5.0,HARD,14.0,,,1,True,2025 Australian Grand Prix
+HAM,47.0,0 days 00:02:30.695000,5.0,HARD,15.0,0 days 02:35:04.708000,,124,False,2025 Australian Grand Prix
+HAM,48.0,0 days 00:01:59.219000,6.0,INTERMEDIATE,1.0,,0 days 02:35:25.627000,4,False,2025 Australian Grand Prix
+HAM,49.0,0 days 00:02:24.575000,6.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+HAM,50.0,0 days 00:02:17.095000,6.0,INTERMEDIATE,3.0,,,4,False,2025 Australian Grand Prix
+HAM,51.0,0 days 00:02:11.311000,6.0,INTERMEDIATE,4.0,,,41,False,2025 Australian Grand Prix
+HAM,52.0,0 days 00:01:37.051000,6.0,INTERMEDIATE,5.0,,,1,True,2025 Australian Grand Prix
+HAM,53.0,0 days 00:01:33.039000,6.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+HAM,54.0,0 days 00:01:31.265000,6.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+HAM,55.0,0 days 00:01:29.874000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+HAM,56.0,0 days 00:01:30.095000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+HAM,57.0,0 days 00:01:32.418000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+BOR,1.0,0 days 00:02:24.063000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+BOR,2.0,0 days 00:02:49.572000,1.0,INTERMEDIATE,2.0,0 days 01:16:03.063000,,4,False,2025 Australian Grand Prix
+BOR,3.0,0 days 00:02:45.217000,2.0,INTERMEDIATE,3.0,0 days 01:18:45.520000,0 days 01:16:17.705000,4,False,2025 Australian Grand Prix
+BOR,4.0,0 days 00:02:34.822000,3.0,INTERMEDIATE,4.0,0 days 01:21:23.257000,0 days 01:19:01.883000,4,False,2025 Australian Grand Prix
+BOR,5.0,0 days 00:02:18.316000,4.0,INTERMEDIATE,5.0,,0 days 01:21:37.664000,4,False,2025 Australian Grand Prix
+BOR,6.0,0 days 00:02:20.976000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+BOR,7.0,0 days 00:02:03.467000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+BOR,8.0,0 days 00:01:40.265000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+BOR,9.0,0 days 00:01:36.663000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+BOR,10.0,0 days 00:01:35.625000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+BOR,11.0,0 days 00:01:34.655000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+BOR,12.0,0 days 00:01:34.382000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+BOR,13.0,0 days 00:01:34.383000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+BOR,14.0,0 days 00:01:34.102000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+BOR,15.0,0 days 00:01:33.692000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+BOR,16.0,0 days 00:01:34.111000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+BOR,17.0,0 days 00:01:34.756000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+BOR,18.0,0 days 00:01:33.892000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+BOR,19.0,0 days 00:01:33.906000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+BOR,20.0,0 days 00:01:33.328000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+BOR,21.0,0 days 00:01:33.350000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+BOR,22.0,0 days 00:01:32.734000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+BOR,23.0,0 days 00:01:32.966000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+BOR,24.0,0 days 00:01:32.369000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+BOR,25.0,0 days 00:01:32.235000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+BOR,26.0,0 days 00:01:31.425000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+BOR,27.0,0 days 00:01:31.406000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+BOR,28.0,0 days 00:01:30.755000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+BOR,29.0,0 days 00:01:31.329000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+BOR,30.0,0 days 00:01:31.146000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+BOR,31.0,0 days 00:01:30.446000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+BOR,32.0,0 days 00:01:29.830000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+BOR,33.0,0 days 00:02:10.326000,4.0,INTERMEDIATE,33.0,0 days 02:08:59.204000,,124,False,2025 Australian Grand Prix
+BOR,34.0,0 days 00:02:04.556000,5.0,MEDIUM,1.0,,0 days 02:09:23.220000,4,False,2025 Australian Grand Prix
+BOR,35.0,0 days 00:02:12.146000,5.0,MEDIUM,2.0,,,4,False,2025 Australian Grand Prix
+BOR,36.0,0 days 00:02:37.140000,5.0,MEDIUM,3.0,,,4,False,2025 Australian Grand Prix
+BOR,37.0,0 days 00:02:20.921000,5.0,MEDIUM,4.0,,,4,False,2025 Australian Grand Prix
+BOR,38.0,0 days 00:02:13.374000,5.0,MEDIUM,5.0,,,4,False,2025 Australian Grand Prix
+BOR,39.0,0 days 00:01:48.623000,5.0,MEDIUM,6.0,,,4,False,2025 Australian Grand Prix
+BOR,40.0,0 days 00:01:32.438000,5.0,MEDIUM,7.0,,,4,False,2025 Australian Grand Prix
+BOR,41.0,0 days 00:01:28.125000,5.0,MEDIUM,8.0,,,41,False,2025 Australian Grand Prix
+BOR,42.0,0 days 00:01:24.770000,5.0,MEDIUM,9.0,,,1,True,2025 Australian Grand Prix
+BOR,43.0,0 days 00:01:24.192000,5.0,MEDIUM,10.0,,,1,True,2025 Australian Grand Prix
+BOR,44.0,0 days 00:01:52.582000,5.0,MEDIUM,11.0,0 days 02:29:55.899000,,12,False,2025 Australian Grand Prix
+BOR,45.0,0 days 00:01:36.255000,6.0,INTERMEDIATE,1.0,,0 days 02:30:21.968000,21,False,2025 Australian Grand Prix
+BOR,46.0,,6.0,INTERMEDIATE,2.0,,,124,False,2025 Australian Grand Prix
+SAI,1.0,,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+HAD,1.0,,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+RUS,1.0,0 days 00:02:04.644000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+RUS,2.0,0 days 00:02:48.126000,1.0,INTERMEDIATE,2.0,0 days 01:15:41.818000,,4,False,2025 Australian Grand Prix
+RUS,3.0,0 days 00:02:42.437000,2.0,INTERMEDIATE,3.0,0 days 01:18:23.749000,0 days 01:15:55.644000,4,False,2025 Australian Grand Prix
+RUS,4.0,0 days 00:02:36.507000,3.0,INTERMEDIATE,4.0,0 days 01:21:00.668000,0 days 01:18:37.950000,4,False,2025 Australian Grand Prix
+RUS,5.0,0 days 00:02:21.712000,4.0,INTERMEDIATE,5.0,,0 days 01:21:14.431000,4,False,2025 Australian Grand Prix
+RUS,6.0,0 days 00:02:19.485000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+RUS,7.0,0 days 00:02:14.684000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+RUS,8.0,0 days 00:01:37.824000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+RUS,9.0,0 days 00:01:34.873000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+RUS,10.0,0 days 00:01:33.587000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+RUS,11.0,0 days 00:01:33.347000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+RUS,12.0,0 days 00:01:32.803000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+RUS,13.0,0 days 00:01:32.364000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+RUS,14.0,0 days 00:01:31.856000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+RUS,15.0,0 days 00:01:31.885000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+RUS,16.0,0 days 00:01:31.739000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+RUS,17.0,0 days 00:01:31.597000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+RUS,18.0,0 days 00:01:31.740000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+RUS,19.0,0 days 00:01:32.189000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+RUS,20.0,0 days 00:01:31.315000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+RUS,21.0,0 days 00:01:31.127000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+RUS,22.0,0 days 00:01:31.029000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+RUS,23.0,0 days 00:01:30.975000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+RUS,24.0,0 days 00:01:30.673000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+RUS,25.0,0 days 00:01:30.488000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+RUS,26.0,0 days 00:01:30.111000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+RUS,27.0,0 days 00:01:29.863000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+RUS,28.0,0 days 00:01:29.696000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+RUS,29.0,0 days 00:01:29.488000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+RUS,30.0,0 days 00:01:29.789000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+RUS,31.0,0 days 00:01:29.041000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+RUS,32.0,0 days 00:01:29.361000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+RUS,33.0,0 days 00:01:30.553000,4.0,INTERMEDIATE,33.0,,,124,False,2025 Australian Grand Prix
+RUS,34.0,0 days 00:02:15.518000,4.0,INTERMEDIATE,34.0,0 days 02:09:45.950000,,4,False,2025 Australian Grand Prix
+RUS,35.0,0 days 00:02:05.981000,5.0,HARD,1.0,,0 days 02:10:05.197000,4,False,2025 Australian Grand Prix
+RUS,36.0,0 days 00:01:44.906000,5.0,HARD,2.0,,,4,False,2025 Australian Grand Prix
+RUS,37.0,0 days 00:02:32.339000,5.0,HARD,3.0,,,4,False,2025 Australian Grand Prix
+RUS,38.0,0 days 00:02:18.272000,5.0,HARD,4.0,,,4,False,2025 Australian Grand Prix
+RUS,39.0,0 days 00:02:12.784000,5.0,HARD,5.0,,,4,False,2025 Australian Grand Prix
+RUS,40.0,0 days 00:02:11.368000,5.0,HARD,6.0,,,4,False,2025 Australian Grand Prix
+RUS,41.0,0 days 00:02:11.214000,5.0,HARD,7.0,,,41,False,2025 Australian Grand Prix
+RUS,42.0,0 days 00:01:26.239000,5.0,HARD,8.0,,,1,True,2025 Australian Grand Prix
+RUS,43.0,0 days 00:01:25.065000,5.0,HARD,9.0,,,1,True,2025 Australian Grand Prix
+RUS,44.0,0 days 00:01:46.238000,5.0,HARD,10.0,0 days 02:29:40.154000,,12,False,2025 Australian Grand Prix
+RUS,45.0,0 days 00:01:36.330000,6.0,INTERMEDIATE,1.0,,0 days 02:29:59.594000,21,False,2025 Australian Grand Prix
+RUS,46.0,0 days 00:01:31.870000,6.0,INTERMEDIATE,2.0,,,1,True,2025 Australian Grand Prix
+RUS,47.0,0 days 00:02:02.439000,6.0,INTERMEDIATE,3.0,,,124,False,2025 Australian Grand Prix
+RUS,48.0,0 days 00:02:03.129000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+RUS,49.0,0 days 00:02:24.163000,6.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+RUS,50.0,0 days 00:02:22.305000,6.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+RUS,51.0,0 days 00:02:13.149000,6.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+RUS,52.0,0 days 00:01:34.334000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+RUS,53.0,0 days 00:01:31.177000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+RUS,54.0,0 days 00:01:30.410000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+RUS,55.0,0 days 00:01:30.076000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+RUS,56.0,0 days 00:01:29.454000,6.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+RUS,57.0,0 days 00:01:29.117000,6.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+DOO,1.0,,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+PIA,1.0,0 days 00:02:00.807000,1.0,INTERMEDIATE,1.0,,,124,False,2025 Australian Grand Prix
+PIA,2.0,0 days 00:02:49.543000,1.0,INTERMEDIATE,2.0,0 days 01:15:40.060000,,4,False,2025 Australian Grand Prix
+PIA,3.0,0 days 00:02:42.307000,2.0,INTERMEDIATE,3.0,0 days 01:18:21.675000,0 days 01:15:53.106000,4,False,2025 Australian Grand Prix
+PIA,4.0,0 days 00:02:35.725000,3.0,INTERMEDIATE,4.0,0 days 01:20:58.263000,0 days 01:18:35.632000,4,False,2025 Australian Grand Prix
+PIA,5.0,0 days 00:02:23.155000,4.0,INTERMEDIATE,5.0,,0 days 01:21:11.064000,4,False,2025 Australian Grand Prix
+PIA,6.0,0 days 00:02:19.873000,4.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+PIA,7.0,0 days 00:02:15.569000,4.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+PIA,8.0,0 days 00:01:37.251000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+PIA,9.0,0 days 00:01:34.578000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+PIA,10.0,0 days 00:01:32.672000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+PIA,11.0,0 days 00:01:31.959000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+PIA,12.0,0 days 00:01:31.290000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+PIA,13.0,0 days 00:01:31.377000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+PIA,14.0,0 days 00:01:30.555000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+PIA,15.0,0 days 00:01:30.343000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+PIA,16.0,0 days 00:01:30.722000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+PIA,17.0,0 days 00:01:30.696000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+PIA,18.0,0 days 00:01:30.143000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+PIA,19.0,0 days 00:01:30.816000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+PIA,20.0,0 days 00:01:30.159000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+PIA,21.0,0 days 00:01:29.727000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+PIA,22.0,0 days 00:01:30.214000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+PIA,23.0,0 days 00:01:29.739000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+PIA,24.0,0 days 00:01:29.626000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+PIA,25.0,0 days 00:01:29.295000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+PIA,26.0,0 days 00:01:29.133000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+PIA,27.0,0 days 00:01:29.037000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+PIA,28.0,0 days 00:01:28.629000,4.0,INTERMEDIATE,28.0,,,1,True,2025 Australian Grand Prix
+PIA,29.0,0 days 00:01:28.188000,4.0,INTERMEDIATE,29.0,,,1,True,2025 Australian Grand Prix
+PIA,30.0,0 days 00:01:28.331000,4.0,INTERMEDIATE,30.0,,,1,True,2025 Australian Grand Prix
+PIA,31.0,0 days 00:01:27.916000,4.0,INTERMEDIATE,31.0,,,1,True,2025 Australian Grand Prix
+PIA,32.0,0 days 00:01:29.379000,4.0,INTERMEDIATE,32.0,,,1,True,2025 Australian Grand Prix
+PIA,33.0,0 days 00:01:28.226000,4.0,INTERMEDIATE,33.0,,,1,True,2025 Australian Grand Prix
+PIA,34.0,0 days 00:02:07.025000,4.0,INTERMEDIATE,34.0,0 days 02:09:07.101000,,124,False,2025 Australian Grand Prix
+PIA,35.0,0 days 00:02:03.781000,5.0,HARD,2.0,,0 days 02:09:26.718000,4,False,2025 Australian Grand Prix
+PIA,36.0,0 days 00:02:11.212000,5.0,HARD,3.0,,,4,False,2025 Australian Grand Prix
+PIA,37.0,0 days 00:02:39.703000,5.0,HARD,4.0,,,4,False,2025 Australian Grand Prix
+PIA,38.0,0 days 00:02:18.892000,5.0,HARD,5.0,,,4,False,2025 Australian Grand Prix
+PIA,39.0,0 days 00:02:13.780000,5.0,HARD,6.0,,,4,False,2025 Australian Grand Prix
+PIA,40.0,0 days 00:02:13.016000,5.0,HARD,7.0,,,4,False,2025 Australian Grand Prix
+PIA,41.0,0 days 00:02:13.553000,5.0,HARD,8.0,,,41,False,2025 Australian Grand Prix
+PIA,42.0,0 days 00:01:24.583000,5.0,HARD,9.0,,,1,True,2025 Australian Grand Prix
+PIA,43.0,0 days 00:01:23.242000,5.0,HARD,10.0,,,1,True,2025 Australian Grand Prix
+PIA,44.0,0 days 00:03:11.082000,5.0,HARD,11.0,0 days 02:30:59.848000,,12,False,2025 Australian Grand Prix
+PIA,45.0,0 days 00:01:38.184000,6.0,INTERMEDIATE,1.0,,0 days 02:31:19.599000,1,False,2025 Australian Grand Prix
+PIA,46.0,0 days 00:01:51.022000,6.0,INTERMEDIATE,2.0,,,124,False,2025 Australian Grand Prix
+PIA,47.0,0 days 00:02:00.170000,6.0,INTERMEDIATE,3.0,,,4,False,2025 Australian Grand Prix
+PIA,48.0,0 days 00:01:42.413000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+PIA,49.0,0 days 00:01:40.440000,6.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+PIA,50.0,0 days 00:02:03.732000,6.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+PIA,51.0,0 days 00:02:04.275000,6.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+PIA,52.0,0 days 00:01:37.224000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+PIA,53.0,0 days 00:01:31.809000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+PIA,54.0,0 days 00:01:32.507000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+PIA,55.0,0 days 00:01:30.051000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+PIA,56.0,0 days 00:01:28.559000,6.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+PIA,57.0,0 days 00:01:29.517000,6.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+BEA,1.0,0 days 00:02:29.413000,1.0,INTERMEDIATE,1.0,,0 days 01:11:12.042000,124,False,2025 Australian Grand Prix
+BEA,2.0,0 days 00:02:49.798000,1.0,INTERMEDIATE,2.0,0 days 01:16:08.478000,,4,False,2025 Australian Grand Prix
+BEA,3.0,0 days 00:02:45.379000,2.0,INTERMEDIATE,3.0,0 days 01:18:51.042000,0 days 01:16:23.180000,4,False,2025 Australian Grand Prix
+BEA,4.0,0 days 00:02:45.744000,3.0,INTERMEDIATE,4.0,0 days 01:21:30.664000,0 days 01:19:07.407000,4,False,2025 Australian Grand Prix
+BEA,5.0,0 days 00:02:05.412000,4.0,INTERMEDIATE,1.0,,0 days 01:21:52.962000,4,False,2025 Australian Grand Prix
+BEA,6.0,0 days 00:02:22.075000,4.0,INTERMEDIATE,2.0,,,4,False,2025 Australian Grand Prix
+BEA,7.0,0 days 00:02:02.192000,4.0,INTERMEDIATE,3.0,,,41,False,2025 Australian Grand Prix
+BEA,8.0,0 days 00:01:42.054000,4.0,INTERMEDIATE,4.0,,,1,True,2025 Australian Grand Prix
+BEA,9.0,0 days 00:01:38.564000,4.0,INTERMEDIATE,5.0,,,1,True,2025 Australian Grand Prix
+BEA,10.0,0 days 00:01:36.411000,4.0,INTERMEDIATE,6.0,,,1,True,2025 Australian Grand Prix
+BEA,11.0,0 days 00:01:35.416000,4.0,INTERMEDIATE,7.0,,,1,True,2025 Australian Grand Prix
+BEA,12.0,0 days 00:01:35.002000,4.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+BEA,13.0,0 days 00:01:34.250000,4.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+BEA,14.0,0 days 00:01:33.732000,4.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+BEA,15.0,0 days 00:01:33.885000,4.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+BEA,16.0,0 days 00:01:33.395000,4.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+BEA,17.0,0 days 00:01:34.527000,4.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
+BEA,18.0,0 days 00:01:34.527000,4.0,INTERMEDIATE,14.0,,,1,True,2025 Australian Grand Prix
+BEA,19.0,0 days 00:01:34.065000,4.0,INTERMEDIATE,15.0,,,1,True,2025 Australian Grand Prix
+BEA,20.0,0 days 00:01:34.094000,4.0,INTERMEDIATE,16.0,,,1,True,2025 Australian Grand Prix
+BEA,21.0,0 days 00:01:33.818000,4.0,INTERMEDIATE,17.0,,,1,True,2025 Australian Grand Prix
+BEA,22.0,0 days 00:01:33.590000,4.0,INTERMEDIATE,18.0,,,1,True,2025 Australian Grand Prix
+BEA,23.0,0 days 00:01:33.342000,4.0,INTERMEDIATE,19.0,,,1,True,2025 Australian Grand Prix
+BEA,24.0,0 days 00:01:33.042000,4.0,INTERMEDIATE,20.0,,,1,True,2025 Australian Grand Prix
+BEA,25.0,0 days 00:01:32.613000,4.0,INTERMEDIATE,21.0,,,1,True,2025 Australian Grand Prix
+BEA,26.0,0 days 00:01:32.577000,4.0,INTERMEDIATE,22.0,,,1,True,2025 Australian Grand Prix
+BEA,27.0,0 days 00:01:32.507000,4.0,INTERMEDIATE,23.0,,,1,True,2025 Australian Grand Prix
+BEA,28.0,0 days 00:01:34.505000,4.0,INTERMEDIATE,24.0,,,1,True,2025 Australian Grand Prix
+BEA,29.0,0 days 00:01:31.267000,4.0,INTERMEDIATE,25.0,,,1,True,2025 Australian Grand Prix
+BEA,30.0,0 days 00:01:31.377000,4.0,INTERMEDIATE,26.0,,,1,True,2025 Australian Grand Prix
+BEA,31.0,0 days 00:01:31.257000,4.0,INTERMEDIATE,27.0,,,1,True,2025 Australian Grand Prix
+BEA,32.0,0 days 00:01:31.300000,4.0,INTERMEDIATE,28.0,,,12,True,2025 Australian Grand Prix
+BEA,33.0,0 days 00:01:57.148000,4.0,INTERMEDIATE,29.0,,,24,False,2025 Australian Grand Prix
+BEA,34.0,0 days 00:02:00.646000,4.0,INTERMEDIATE,30.0,,,4,False,2025 Australian Grand Prix
+BEA,35.0,0 days 00:02:11.067000,4.0,INTERMEDIATE,31.0,,,4,False,2025 Australian Grand Prix
+BEA,36.0,0 days 00:02:40.620000,4.0,INTERMEDIATE,32.0,,,4,False,2025 Australian Grand Prix
+BEA,37.0,0 days 00:02:18.672000,4.0,INTERMEDIATE,33.0,,,4,False,2025 Australian Grand Prix
+BEA,38.0,0 days 00:02:12.858000,4.0,INTERMEDIATE,34.0,,,4,False,2025 Australian Grand Prix
+BEA,39.0,0 days 00:02:10.476000,4.0,INTERMEDIATE,35.0,0 days 02:22:42.794000,,4,False,2025 Australian Grand Prix
+BEA,40.0,0 days 00:01:53.822000,5.0,MEDIUM,,,0 days 02:23:05.453000,4,False,2025 Australian Grand Prix
+BEA,41.0,0 days 00:01:29.149000,5.0,MEDIUM,,,,41,False,2025 Australian Grand Prix
+BEA,42.0,0 days 00:01:27.603000,5.0,MEDIUM,,,,1,True,2025 Australian Grand Prix
+BEA,43.0,0 days 00:01:31.057000,5.0,MEDIUM,,,,1,True,2025 Australian Grand Prix
+BEA,44.0,0 days 00:02:02.961000,5.0,MEDIUM,,0 days 02:31:10.506000,,12,False,2025 Australian Grand Prix
+BEA,45.0,0 days 00:01:41.777000,6.0,INTERMEDIATE,1.0,,0 days 02:31:29.994000,1,False,2025 Australian Grand Prix
+BEA,46.0,0 days 00:02:05.498000,6.0,INTERMEDIATE,2.0,,,124,False,2025 Australian Grand Prix
+BEA,47.0,0 days 00:01:58.594000,6.0,INTERMEDIATE,3.0,,,4,False,2025 Australian Grand Prix
+BEA,48.0,0 days 00:02:24.788000,6.0,INTERMEDIATE,4.0,,,4,False,2025 Australian Grand Prix
+BEA,49.0,0 days 00:01:50.488000,6.0,INTERMEDIATE,5.0,,,4,False,2025 Australian Grand Prix
+BEA,50.0,0 days 00:01:36.187000,6.0,INTERMEDIATE,6.0,,,4,False,2025 Australian Grand Prix
+BEA,51.0,0 days 00:01:34.937000,6.0,INTERMEDIATE,7.0,,,41,False,2025 Australian Grand Prix
+BEA,52.0,0 days 00:01:33.258000,6.0,INTERMEDIATE,8.0,,,1,True,2025 Australian Grand Prix
+BEA,53.0,0 days 00:01:31.366000,6.0,INTERMEDIATE,9.0,,,1,True,2025 Australian Grand Prix
+BEA,54.0,0 days 00:01:30.490000,6.0,INTERMEDIATE,10.0,,,1,True,2025 Australian Grand Prix
+BEA,55.0,0 days 00:01:31.284000,6.0,INTERMEDIATE,11.0,,,1,True,2025 Australian Grand Prix
+BEA,56.0,0 days 00:01:30.226000,6.0,INTERMEDIATE,12.0,,,1,True,2025 Australian Grand Prix
+BEA,57.0,0 days 00:01:30.553000,6.0,INTERMEDIATE,13.0,,,1,True,2025 Australian Grand Prix
