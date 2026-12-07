@@ -44,17 +44,20 @@ from .strategy import best_pit_gain, pit_gain
 
 IN_SAMPLE_NOTE = (
     "IN-SAMPLE: the linear model was trained on this race, so the "
-    "baseline, wear slope and compound offsets were fitted on these "
-    "laps. The decisions at each lap use only the state at that lap, "
+    "baseline and wear slope were fitted on these laps, and the "
+    "compound offsets were measured on all 69 races including this "
+    "one. The decisions at each lap use only the state at that lap, "
     "but the parameters know the race. This is a sanity check, not a "
     "clean prediction."
 )
 LEAVE_ONE_OUT_NOTE = (
     "LEAVE-ONE-OUT: the linear model was refit WITHOUT this race. The "
-    "wear slope and compound offsets come from other races; the "
-    "baseline comes from this race's own clean laps (practice-like); "
-    "pit loss comes from other years at this circuit. The decisions at "
-    "each lap use only the state at that lap."
+    "wear slope comes from other races; the compound offsets are the "
+    "measured global ones (measured on all races, including this "
+    "one); the baseline comes from this race's own clean laps "
+    "(practice-like); pit loss comes from other years at this "
+    "circuit. The decisions at each lap use only the state at that "
+    "lap."
 )
 
 
@@ -94,6 +97,7 @@ class SkeletonLapDriver:
     reason: str
     chosen_total_s: float | None = None
     strategy_alternatives: list = field(default_factory=list)
+    undercut_text: str = ""
 
 
 @dataclass
@@ -123,6 +127,7 @@ class Skeleton:
     lap_blocks: list  # SkeletonLapBlock, one per lap (1..total_laps - 1)
     n_pit_calls: int
     condition_notes: dict = field(default_factory=dict)  # lap -> condition note
+    traffic_note: str = ""  # lap-1 loss and traffic cost per driver, from the joint sim
 
 
 def _nearest_alternatives(search, chosen):
@@ -230,7 +235,7 @@ def _reason_pit_call(d):
                    f"enough to make now.")
     alt_text = ""
     if d.strategy_alternatives:
-        parts = [f"{label} costs {total:.1f} s (+{delta:.1f} s)"
+        parts = [f"{label} costs {total:.1f} s ({delta:+.1f} s)"
                  for label, total, delta in d.strategy_alternatives]
         alt_text = " Next best: " + "; ".join(parts) + "."
     total_text = (f"Total race time {d.chosen_total_s:.1f} s. "
@@ -266,6 +271,7 @@ def _reason_pit_call(d):
         f"{d.pit_compound} (fresh) costs {d.best_pit_s:.3f} s including "
         f"{d.pit_loss_s:.2f} s pit loss, so the pit loses "
         f"{abs(d.net_gain_next_lap_s):.3f} s on that lap. {payoff}{sc_text}{alt_text}"
+        f"{d.undercut_text}"
     )
 
 
@@ -289,6 +295,48 @@ def _reason_rain_switch(d, rain_start_lap, rain_level, wet_delta_s, slicks_penal
            f"{d.pit_loss_s:.2f} s, not {d.pit_loss_green_s:.2f} s under "
            f"green." if d.is_sc_pit else "")
     )
+
+
+def _undercut_text(ev):
+    """Plain-words track-position consequence of a pit call, from the joint sim.
+
+    Names the cars the pit undercuts and the gap to the car that was
+    ahead at the pit lap, or says the pit costs positions. Empty when
+    the pit changes nothing about track position.
+    """
+    if ev.cars_undercut:
+        names = ", ".join(ev.cars_undercut)
+        if ev.gap_to_ahead_after_s is not None and ev.gap_to_ahead_after_s < 0:
+            after = (f"{abs(ev.gap_to_ahead_after_s):.1f} s ahead of "
+                     f"{ev.ahead_driver}")
+        elif ev.gap_to_ahead_after_s is not None:
+            after = (f"{ev.gap_to_ahead_after_s:.1f} s behind "
+                     f"{ev.ahead_driver}")
+        else:
+            after = ""
+        return (
+            f" Track position: this pit undercuts {names} "
+            f"(P{ev.position_before} to P{ev.position_after} over the "
+            f"next 10 laps). At the pit you were "
+            f"{ev.gap_to_ahead_at_pit_s:.1f} s behind {ev.ahead_driver} "
+            f"on {ev.ahead_tyre_age}-lap-old {ev.ahead_compound}"
+            + (f"; 10 laps later you are {after}." if after else ".")
+        )
+    if ev.position_after > ev.position_before:
+        return (
+            f" Track position: this pit costs "
+            f"{ev.position_after - ev.position_before} positions "
+            f"(P{ev.position_before} to P{ev.position_after} 10 laps "
+            f"later); no car undercut."
+        )
+    if ev.position_after < ev.position_before:
+        return (
+            f" Track position: you gain "
+            f"{ev.position_before - ev.position_after} positions "
+            f"(P{ev.position_before} to P{ev.position_after} 10 laps "
+            f"later) as cars ahead pit; no car undercut."
+        )
+    return ""
 
 
 def _driver_decision(prediction_driver, params, lap):
@@ -332,6 +380,12 @@ def _driver_decision(prediction_driver, params, lap):
         and cond.rain_start_lap is not None and lap + 1 == cond.rain_start_lap
         and pit_compound == cond.wet_compound
     )
+    undercut_text = ""
+    if is_pit_call:
+        for ev in getattr(p, "undercut_events", []):
+            if ev.pit_lap == lap + 1:
+                undercut_text = _undercut_text(ev)
+                break
     d = SkeletonLapDriver(
         driver=p.driver,
         lap=lap,
@@ -356,8 +410,9 @@ def _driver_decision(prediction_driver, params, lap):
         pit_compound=pit_compound,
         decision=(f"pit to {pit_compound}" if is_pit_call else "stay out"),
         reason="",
-        chosen_total_s=p.search.best_total_time_s if is_pit_call else None,
+        chosen_total_s=p.predicted_total_s if is_pit_call else None,
         strategy_alternatives=[],
+        undercut_text=undercut_text,
     )
     if is_pit_call:
         d.strategy_alternatives = _nearest_alternatives(p.search, strategy)
@@ -367,6 +422,19 @@ def _driver_decision(prediction_driver, params, lap):
                 cond.wet_delta_s, cond.slicks_penalty_s)
         else:
             d.reason = _reason_pit_call(d)
+        # The re-rank can move a call off the analytic best: tyre
+        # arithmetic alone preferred a different pit lap, and track
+        # position overruled it. Say so, with the amount given up.
+        if p.search.alternatives:
+            analytic_best, analytic_total = p.search.alternatives[0]
+            if analytic_best is not strategy:
+                given_up = p.search.best_total_time_s - analytic_total
+                d.reason += (
+                    f" Track position moved this call: on tyre "
+                    f"arithmetic alone {analytic_best.describe()} was "
+                    f"{given_up:.1f} s cheaper, but the joint race sim "
+                    f"prices this call cheaper once traffic is counted."
+                )
     else:
         d.reason = _reason_stay_out(d)
     return d
@@ -444,7 +512,7 @@ def build_skeleton(prediction, params, offset_source, pit_loss_source,
             label = "SAFETY CAR" if kind == "SC" else "VIRTUAL SAFETY CAR"
             condition_notes[start] = (
                 f"{label} laps {start}-{end}: pit loss "
-                f"{cond.sc_pit_loss_s:.2f} s, not "
+                f"{cond.pit_loss_for_kind(kind):.2f} s, not "
                 f"{params.pit_loss_s:.2f} s under green; laps run "
                 f"{cond.sc_pace_delta_s:.2f} s slower."
             )
@@ -457,6 +525,11 @@ def build_skeleton(prediction, params, offset_source, pit_loss_source,
                 f"+{cond.slicks_penalty_s:.2f} s/lap "
                 f"({cond.slicks_penalty_source})."
             )
+            if cond.dry_lap is not None:
+                condition_notes[cond.dry_lap] = (
+                    f"DRYING: track dry enough for slicks from lap "
+                    f"{cond.dry_lap} (rain ended lap {cond.rain_end_lap})."
+                )
     lap_blocks = []
     n_pit_calls = 0
     for lap in range(1, total_laps):
@@ -473,6 +546,22 @@ def build_skeleton(prediction, params, offset_source, pit_loss_source,
         else:
             compact = _compact_line(lap, all_decisions)
         lap_blocks.append(SkeletonLapBlock(lap=lap, drivers=shown, compact=compact))
+    # Lap-1 loss and traffic cost per driver, from the joint race sim
+    # that produced the finishing order (see strategy.simulate_race).
+    # Empty when the prediction was built without a joint sim (tests).
+    traffic_note = ""
+    if getattr(prediction, "race_simulation", None) is not None:
+        lap1s = [p.lap1_loss_s for p in prediction.drivers]
+        trafs = [p.traffic_cost_total_s for p in prediction.drivers]
+        traffic_note = (
+            f"Track position (joint race sim): lap-1 start loss "
+            f"{min(lap1s):.1f}-{max(lap1s):.1f} s by grid "
+            f"(P1 {min(lap1s):.1f} s, last {max(lap1s):.1f} s); traffic "
+            f"cost {min(trafs):.1f}-{max(trafs):.1f} s per driver "
+            f"({sum(trafs):.1f} s total, 0.5 s/lap within 1.0 s of a "
+            f"slower car). The finishing order above is ranked by the "
+            f"joint totals, not the independent search totals."
+        )
     return Skeleton(
         race=prediction.race,
         total_laps=total_laps,
@@ -492,6 +581,7 @@ def build_skeleton(prediction, params, offset_source, pit_loss_source,
         lap_blocks=lap_blocks,
         n_pit_calls=n_pit_calls,
         condition_notes=condition_notes,
+        traffic_note=traffic_note,
     )
 
 
@@ -515,11 +605,13 @@ def _header_lines(skeleton):
                  f"{skeleton.wear_slope_used:+.4f} s/lap"
                  + (" (CLIPPED from negative)" if skeleton.wear_clipped else ""))
     lines.append(f"  Compound offsets: {skeleton.compound_offset_s} "
-                 "(HARD fastest when new is a fit artefact, see README)")
+                 "(measured from fresh-tyre laps, see README)")
     lines.append(f"  Pit loss: {skeleton.pit_loss_s:.2f} s "
                  f"({skeleton.pit_loss_source})")
     lines.append(f"  Linear MAE for this race: {skeleton.linear_mae_s:.3f} s")
     lines.append(f"  Driver pace offsets from: {skeleton.offset_source}")
+    if skeleton.traffic_note:
+        lines.append(f"  {skeleton.traffic_note}")
     if skeleton.wet_note:
         lines.append(f"  WARNING: {skeleton.wet_note}")
     lines.append("  How to read this: at each lap, the model knows only the "

@@ -77,12 +77,43 @@ from .features import COMPOUNDS, FUEL_SECONDS_PER_LAP
 # A dry race must use at least two different compounds. The search only
 # considers rule-legal strategies.
 MIN_STINT_LAPS = 5
+# Wet stints can be shorter: a wet stop is often reactive (safety car,
+# rain intensifying) rather than planned. At 2023 Dutch the second wet
+# stops followed a 3-lap wet stint (inters from lap 61, fresh inters
+# at lap 64), so the wet-phase minimum is 3 laps.
+WET_MIN_STINT_LAPS = 3
 # Wear is never allowed to be negative in the simulator: a negative slope
 # is fit noise, and using it would reward infinitely long stints.
 WEAR_FLOOR_S_PER_LAP = 0.0
 # Races whose linear MAE is this bad are flagged low-confidence even if the
 # lap data looks dry (drying-track races keep a bad fit on their dry laps).
 LOW_CONFIDENCE_MAE_S = 1.5
+# Lap-1 start loss and traffic (measured from the race CSVs, see the
+# "Track position" section below and the README). A standing start costs
+# every driver time on lap 1, more so further back on the grid.
+LAP1_LOSS_INTERCEPT_S = 2.65
+LAP1_LOSS_PER_GRID_S = 0.40
+LAP1_LOSS_NO_GRID_S = 6.9
+# A driver within this gap of the car ahead is following in dirty air.
+TRAFFIC_GAP_S = 1.0
+# Lap-time cost of following a slower car within TRAFFIC_GAP_S.
+TRAFFIC_COST_S_PER_LAP = 0.5
+# Pass rule (estimate, not measured): a driver at least this much faster
+# per lap than the car ahead passes it after this many laps behind the
+# same car; from that lap the traffic cost is waived and the gap closes
+# at the pace advantage.
+TRAFFIC_PASS_LAPS = 3
+TRAFFIC_PASS_PACE_GAP_S = 0.2
+# How far ahead of a pit the undercut is judged. Ten laps: a rival
+# who pits a few laps after you rejoins behind you on your fresh
+# tyres, which is the undercut working, so the window has to cover
+# their stop too, not just the laps before it.
+UNDERCUT_WINDOW_LAPS = 10
+# Traffic-aware re-rank: only the analytic-best this many candidates
+# per driver are re-priced against the field. The traffic delta is a
+# few seconds, so the traffic-aware best is inside the analytic top 30
+# whenever it differs at all.
+TRAFFIC_RERANK_TOP_N = 30
 
 
 @dataclass
@@ -920,7 +951,7 @@ def _stint_corrected_sum(params, compound, length, driver_offset_s, start_lap=1)
     return length * pace + params.wear_slope_used * length * (length + 1) / 2
 
 
-def strategy_total_time_corrected(params, strategy, driver_offset_s):
+def strategy_total_time_corrected(params, strategy, driver_offset_s, lap1_loss_s=0.0):
     """Total fuel-corrected time + pit losses for a strategy (analytic).
 
     The fuel-inversion term summed over a whole race is a constant
@@ -929,13 +960,17 @@ def strategy_total_time_corrected(params, strategy, driver_offset_s):
     loss for that stop's lap (safety-car pit loss under a safety car,
     green otherwise). Laps run under a safety car or VSC add the
     safety-car pace delta; it is the same for every strategy, so it
-    never changes which strategy wins.
+    never changes which strategy wins. The lap-1 start loss is the
+    same for every strategy of a driver, so it never changes which
+    strategy wins either; it is included so totals compare against
+    actual race times and across drivers.
     """
     total = sum(
         _stint_corrected_sum(params, s.compound, s.length, driver_offset_s, s.start_lap)
         for s in strategy.stints
     )
     total += sum(params.pit_loss_at(s.start_lap) for s in strategy.stints[1:])
+    total += lap1_loss_s
     if params.conditions is not None:
         n_sc_laps = sum(
             1 for lap in range(1, params.total_laps + 1)
@@ -945,19 +980,52 @@ def strategy_total_time_corrected(params, strategy, driver_offset_s):
     return total
 
 
-def simulate(params, driver, strategy, driver_offset_s=0.0):
-    """Lap-by-lap simulation of one driver on one strategy.
+def _lap_rows(params, strategy, driver_offset_s=0.0, lap1_loss_s=0.0):
+    """Per-lap times for one driver on one strategy, no traffic.
 
-    Returns a SimulationResult with per-lap times and, for every lap,
-    the stay-out vs pit-to-each-compound decision data plus the stint's
-    crossover lap. Total time is raw (fuel inversion applied per lap).
+    One source of truth for clean lap times: simulate() and the
+    traffic model (simulate_race, traffic_cost_against_field) both use
+    these rows. raw_s is the raw lap time including the pit loss on a
+    pit lap, the lap-1 start loss on lap 1, and the safety-car pace
+    delta on safety-car laps. Returns (rows, total_s): the total is
+    the sum of the unrounded lap times, so it matches the analytic
+    total; the rows carry the rounded values for display.
     """
     if params.pit_loss_s is None:
         raise ValueError(f"pit loss not set for {params.race}; measure it first")
     if params.total_laps <= 0:
         raise ValueError(f"total laps not set for {params.race}")
-    laps, decisions = [], []
+    rows = []
     total = 0.0
+    for stint in strategy.stints:
+        for lap in range(stint.start_lap, stint.end_lap + 1):
+            age = lap - stint.start_lap + 1
+            corrected = params.corrected_lap_time(stint.compound, age, driver_offset_s)
+            raw = params.raw_lap_time(stint.compound, age, lap, driver_offset_s)
+            raw += params.sc_pace_delta_at(lap)
+            if lap == 1:
+                raw += lap1_loss_s
+            is_pit = lap == stint.start_lap and stint is not strategy.stints[0]
+            loss = params.pit_loss_at(lap) if is_pit else 0.0
+            raw_with_loss = raw + loss
+            total += raw_with_loss
+            rows.append(LapSim(lap, stint.compound, age, round(corrected, 3),
+                               round(raw_with_loss, 3), is_pit, round(loss, 2)))
+    return rows, total
+
+
+def simulate(params, driver, strategy, driver_offset_s=0.0, lap1_loss_s=0.0):
+    """Lap-by-lap simulation of one driver on one strategy.
+
+    Returns a SimulationResult with per-lap times and, for every lap,
+    the stay-out vs pit-to-each-compound decision data plus the stint's
+    crossover lap. Total time is raw (fuel inversion applied per lap).
+    Lap 1 carries the start loss (lap1_loss_s, 0 by default); traffic
+    is not modelled here, it needs the other drivers, so it lives in
+    simulate_race instead.
+    """
+    laps, total = _lap_rows(params, strategy, driver_offset_s, lap1_loss_s)
+    decisions = []
     for stint in strategy.stints:
         # Crossover for this stint: horizon is the stint's planned end.
         horizon_end = stint.end_lap
@@ -965,20 +1033,12 @@ def simulate(params, driver, strategy, driver_offset_s=0.0):
             params, stint, horizon_end, driver_offset_s
         )
         for lap in range(stint.start_lap, stint.end_lap + 1):
-            age = lap - stint.start_lap + 1
-            corrected = params.corrected_lap_time(stint.compound, age, driver_offset_s)
-            raw = params.raw_lap_time(stint.compound, age, lap, driver_offset_s)
-            raw += params.sc_pace_delta_at(lap)
-            is_pit = lap == stint.start_lap and stint is not strategy.stints[0]
-            loss = params.pit_loss_at(lap) if is_pit else 0.0
-            raw_with_loss = raw + loss
-            total += raw_with_loss
-            laps.append(LapSim(lap, stint.compound, age, round(corrected, 3),
-                               round(raw_with_loss, 3), is_pit, round(loss, 2)))
             # Decision data for the NEXT lap, from the state at this lap.
             # The last lap has no next lap, so it gets no decision row.
             if lap >= params.total_laps:
                 continue
+            row = laps[lap - 1]
+            age = row.tyre_age
             next_age = age + 1
             stay_out = params.raw_lap_time(stint.compound, next_age, lap + 1, driver_offset_s)
             stay_out += params.sc_pace_delta_at(lap + 1)
@@ -1061,6 +1121,359 @@ def _crossover_for_stint(params, stint, horizon_end, driver_offset_s):
 
 
 # ---------------------------------------------------------------------------
+# Track position: lap-1 start loss, traffic, undercut, running order
+# ---------------------------------------------------------------------------
+
+def lap1_loss_s(grid_position):
+    """Lap-1 start loss in seconds for a grid slot.
+
+    Measured from the race CSVs: lap-1 fuel-corrected time minus the
+    driver's median corrected clean lap, by grid position, over the
+    four races with a cached grid (2023/2024/2025 Monza, 2023
+    Singapore; 76 driver-races). The linear fit is loss = 2.65 +
+    0.40 * grid (R2 0.68, residual std 1.6 s): pole loses about 3.1 s,
+    P10 about 6.7 s, P20 about 10.7 s. The level agrees with the
+    per-race medians across all 61 dry races (median of medians 7.6 s),
+    but 13 races have a lap-1 incident or safety car with a median
+    loss over 15 s, up to 37 s: the model does not capture those, it
+    prices a clean start only. No grid (a driver missing from the
+    qualifying cache) gets the mean-grid loss, 6.9 s.
+    """
+    if grid_position is None:
+        return LAP1_LOSS_NO_GRID_S
+    return round(LAP1_LOSS_INTERCEPT_S + LAP1_LOSS_PER_GRID_S * grid_position, 2)
+
+
+def _traffic_cost_for_lap(gap_s, my_clean_s, ahead_clean_s, laps_behind_including_this):
+    """Traffic cost for one lap spent behind the car ahead.
+
+    Measured: laps run within 1.0 s of a car ahead that is slower than
+    the follower's median pace run a median +0.51 s/lap against the
+    follower's own median clean lap, while clean-air laps run -0.12
+    s/lap (61 dry races, 8,532 following laps, 25,001 clean-air
+    laps), so the excess is about 0.6 s/lap and the model charges
+    0.5 s/lap, the median following delta itself. The cost applies
+    only when the car ahead is slower than me this lap: when the car
+    ahead is faster I am not held up, I fall back. No cost on lap 1
+    (the start loss covers it), on safety-car laps (no overtaking
+    under the safety car), or on a lap where I pit or the car ahead
+    pits. Pass rule (estimate, not measured): after
+    TRAFFIC_PASS_LAPS laps behind the same car, when I am at least
+    TRAFFIC_PASS_PACE_GAP_S faster per lap, the cost is waived and the
+    gap closes at the pace advantage, so the pass happens instead of
+    the follower being stuck forever behind a car 0.1 s/lap slower.
+    """
+    if gap_s is None or not 0.0 < gap_s <= TRAFFIC_GAP_S:
+        return 0.0
+    if ahead_clean_s <= my_clean_s:
+        return 0.0
+    if (laps_behind_including_this >= TRAFFIC_PASS_LAPS
+            and ahead_clean_s - my_clean_s >= TRAFFIC_PASS_PACE_GAP_S):
+        return 0.0
+    return TRAFFIC_COST_S_PER_LAP
+
+
+@dataclass
+class RaceSimLap:
+    lap: int
+    raw_s: float  # lap time including traffic cost, pit loss, lap-1 loss
+    traffic_cost_s: float
+    gap_to_ahead_s: float | None  # gap to the car ahead at lap start
+    position: int  # position at lap start
+
+
+@dataclass
+class UndercutEvent:
+    """What one pit did to a driver's track position, from the joint sim.
+
+    position_before is the position at the start of the pit lap,
+    position_after 10 laps later. cars_undercut are the cars that were
+    ahead at the pit lap and are behind 10 laps later: the undercut,
+    whether the driver passed them on track on fresh tyres or they
+    pitted a few laps later and rejoined behind. A rival pitting after
+    you is the undercut working, not a reason to exclude them.
+    gap_to_ahead_after_s is the gap to the car that was immediately
+    ahead at the pit lap, 10 laps later (negative means the driver is
+    now ahead of that car). A pit that loses positions has an empty
+    cars_undercut and a worse position_after.
+    """
+
+    driver: str
+    pit_lap: int
+    pit_compound: str
+    position_before: int
+    position_after: int
+    cars_undercut: list
+    ahead_driver: str | None
+    ahead_compound: str | None
+    ahead_tyre_age: int | None
+    gap_to_ahead_at_pit_s: float | None
+    gap_to_ahead_after_s: float | None
+
+
+@dataclass
+class RaceSimulation:
+    """Joint race simulation: every driver, one running order.
+
+    totals_s includes lap-1 loss, pit losses, and traffic cost, so it
+    is the total the finishing order is ranked by. laps are per driver
+    per lap with the traffic cost and the gap to the car ahead.
+    field_cum_s maps lap -> {driver: cumulative time at that lap's
+    start} and field_clean_s maps driver -> [clean lap per lap]; they
+    are the fixed field a single driver is re-priced against in
+    traffic_cost_against_field.
+    """
+
+    drivers: list
+    totals_s: dict
+    traffic_cost_s: dict
+    lap1_loss_s: dict
+    positions: dict
+    laps: dict
+    undercuts: dict
+    field_cum_s: dict
+    field_clean_s: dict
+    field_pit_laps: dict
+
+
+def _undercut_events(strategy_of, pos_at_start, final_positions,
+                     cum_at_start, final_cum):
+    """Undercut events for every pit in the joint sim (see UndercutEvent)."""
+    total_laps = max(cum_at_start) if cum_at_start else 0
+    out = {}
+    for driver, strategy in strategy_of.items():
+        events = []
+        for pit_lap in strategy.pit_laps:
+            after_lap = min(pit_lap + UNDERCUT_WINDOW_LAPS, total_laps)
+            pos_before = pos_at_start[pit_lap][driver]
+            if after_lap < total_laps:
+                pos_after_map = pos_at_start[after_lap + 1]
+                cum_after = cum_at_start[after_lap + 1]
+            else:
+                pos_after_map = final_positions
+                cum_after = final_cum
+            pos_after = pos_after_map[driver]
+            ahead_at_pit = [d for d, p in pos_at_start[pit_lap].items()
+                            if p < pos_before]
+            undercut = [d for d in ahead_at_pit
+                        if pos_after_map[d] > pos_after]
+            ahead_driver = None
+            ahead_compound = None
+            ahead_age = None
+            gap_pit = None
+            gap_after = None
+            if pos_before > 1:
+                ahead_driver = next(
+                    d for d, p in pos_at_start[pit_lap].items()
+                    if p == pos_before - 1)
+                gap_pit = (cum_at_start[pit_lap][driver]
+                           - cum_at_start[pit_lap][ahead_driver])
+                ahead_stint = next(
+                    s for s in strategy_of[ahead_driver].stints
+                    if s.start_lap <= pit_lap <= s.end_lap)
+                ahead_compound = ahead_stint.compound
+                ahead_age = pit_lap - ahead_stint.start_lap + 1
+                gap_after = cum_after[driver] - cum_after[ahead_driver]
+            pit_compound = next(
+                s.compound for s in strategy.stints if s.start_lap == pit_lap)
+            events.append(UndercutEvent(
+                driver=driver,
+                pit_lap=pit_lap,
+                pit_compound=pit_compound,
+                position_before=pos_before,
+                position_after=pos_after,
+                cars_undercut=sorted(undercut),
+                ahead_driver=ahead_driver,
+                ahead_compound=ahead_compound,
+                ahead_tyre_age=ahead_age,
+                gap_to_ahead_at_pit_s=round(gap_pit, 2) if gap_pit is not None else None,
+                gap_to_ahead_after_s=round(gap_after, 2) if gap_after is not None else None,
+            ))
+        out[driver] = events
+    return out
+
+
+def simulate_race(params, plans):
+    """Joint lap-by-lap simulation of all drivers with a running order.
+
+    plans is [(driver, strategy, driver_offset_s, grid_position,
+    lap1_loss_s)]. Each driver's clean laps come from _lap_rows (the
+    same rows simulate() uses), then the race is run lap by lap in
+    running order: the order at each lap start is by cumulative time
+    (lap 1 by grid), and a driver within 1.0 s of a slower car ahead
+    pays the traffic cost for that lap (see _traffic_cost_for_lap).
+    Positions come from cumulative time including traffic, so a driver
+    who pits early on fresh tyres closes on the cars ahead on old
+    tyres and passes them: that is the undercut, priced in the totals
+    and recorded per pit in undercuts.
+
+    Limits, stated plainly: the running order is by cumulative time,
+    not by on-track position with blue flags or lapped traffic; a
+    driver who is passed loses no time for it, only the follower pays
+    while behind; the pass rule (3 laps, 0.2 s/lap) is an estimate,
+    not measured; safety-car laps charge no traffic (the field is
+    bunched, no overtaking). The strategies simulated here are the
+    ones predict_race passes in: the joint sim prices track position,
+    it does not choose strategies, except through the re-rank in
+    predict_race.
+    """
+    sims = {}
+    for driver, strategy, offset, _, loss in plans:
+        sims[driver] = simulate(params, driver, strategy, offset, lap1_loss_s=loss)
+    drivers = [p[0] for p in plans]
+    grid_of = {p[0]: (p[3] if p[3] is not None else 99) for p in plans}
+    strategy_of = {p[0]: p[1] for p in plans}
+    total_laps = params.total_laps
+    clean_of = {d: [r.raw_s - r.pit_loss_s for r in sims[d].laps] for d in drivers}
+    pit_laps_of = {d: set(sims[d].strategy.pit_laps) for d in drivers}
+    cum = {d: 0.0 for d in drivers}
+    traffic = {d: 0.0 for d in drivers}
+    behind = {d: (None, 0) for d in drivers}  # (car ahead, consecutive laps)
+    laps_out = {d: [] for d in drivers}
+    cum_at_start = {}
+    order = sorted(drivers, key=lambda d: grid_of[d])
+    for lap in range(1, total_laps + 1):
+        if lap > 1:
+            order = sorted(drivers, key=lambda d: (cum[d], grid_of[d]))
+        cum_at_start[lap] = dict(cum)
+        is_sc = params.conditions is not None and params.conditions.is_sc_lap(lap)
+        for i, d in enumerate(order):
+            row = sims[d].laps[lap - 1]
+            my_clean = clean_of[d][lap - 1]
+            cost = 0.0
+            gap = None
+            if lap > 1 and not is_sc and i > 0 and lap not in pit_laps_of[d]:
+                ahead = order[i - 1]
+                gap = cum_at_start[lap][d] - cum_at_start[lap][ahead]
+                if lap not in pit_laps_of[ahead]:
+                    ahead_clean = clean_of[ahead][lap - 1]
+                    prev_ahead, prev_n = behind[d]
+                    n = prev_n + 1 if prev_ahead == ahead else 1
+                    behind[d] = (ahead, n)
+                    cost = _traffic_cost_for_lap(gap, my_clean, ahead_clean, n)
+                else:
+                    behind[d] = (None, 0)
+            else:
+                behind[d] = (None, 0)
+            traffic[d] += cost
+            cum[d] += row.raw_s + cost
+            laps_out[d].append(RaceSimLap(
+                lap=lap,
+                raw_s=round(row.raw_s + cost, 3),
+                traffic_cost_s=round(cost, 2),
+                gap_to_ahead_s=round(gap, 2) if gap is not None else None,
+                position=i + 1,
+            ))
+    final_order = sorted(drivers, key=lambda d: (cum[d], grid_of[d]))
+    positions = {d: i + 1 for i, d in enumerate(final_order)}
+    pos_at_start = {}
+    for lap in range(1, total_laps + 1):
+        if lap == 1:
+            lap_order = sorted(drivers, key=lambda d: grid_of[d])
+        else:
+            lap_order = sorted(drivers, key=lambda d: (cum_at_start[lap][d], grid_of[d]))
+        pos_at_start[lap] = {d: i + 1 for i, d in enumerate(lap_order)}
+    undercuts = _undercut_events(
+        strategy_of, pos_at_start, positions, cum_at_start, dict(cum))
+    return RaceSimulation(
+        drivers=drivers,
+        totals_s={d: round(cum[d], 2) for d in drivers},
+        traffic_cost_s={d: round(traffic[d], 2) for d in drivers},
+        lap1_loss_s={p[0]: p[4] for p in plans},
+        positions=positions,
+        laps=laps_out,
+        undercuts=undercuts,
+        field_cum_s=cum_at_start,
+        field_clean_s=clean_of,
+        field_pit_laps=pit_laps_of,
+    )
+
+
+def traffic_cost_against_field(params, strategy, driver_offset_s, lap1_loss_s,
+                               field, driver):
+    """Traffic cost of one driver on one strategy against fixed field trajectories.
+
+    `field` is a RaceSimulation from an earlier joint sim; every other
+    driver's lap times are fixed at their pass-1 values, so this is a
+    one-step best response, not an equilibrium: it prices the traffic
+    a strategy would meet, it does not re-solve the whole race. The
+    driver being priced is excluded from the field. The same traffic
+    rule as simulate_race applies (gap, slower car ahead, pass waiver,
+    no cost on lap 1, safety-car laps, or pit laps).
+    """
+    rows, _ = _lap_rows(params, strategy, driver_offset_s, lap1_loss_s)
+    clean = [r.raw_s - r.pit_loss_s for r in rows]
+    pit_laps = set(strategy.pit_laps)
+    total_laps = params.total_laps
+    others = [d for d in field.drivers if d != driver]
+    cum = 0.0
+    cost_total = 0.0
+    behind = (None, 0)
+    for lap in range(1, total_laps + 1):
+        start = field.field_cum_s[lap]
+        ahead = None
+        gap = None
+        for d in others:
+            g = cum - start[d]
+            if g > 0 and (gap is None or g < gap):
+                gap = g
+                ahead = d
+        cost = 0.0
+        is_sc = params.conditions is not None and params.conditions.is_sc_lap(lap)
+        if (lap > 1 and not is_sc and ahead is not None
+                and lap not in pit_laps
+                and lap not in field.field_pit_laps[ahead]):
+            ahead_clean = field.field_clean_s[ahead][lap - 1]
+            prev_ahead, prev_n = behind
+            n = prev_n + 1 if prev_ahead == ahead else 1
+            behind = (ahead, n)
+            cost = _traffic_cost_for_lap(gap, clean[lap - 1], ahead_clean, n)
+        else:
+            behind = (None, 0)
+        cost_total += cost
+        cum += rows[lap - 1].raw_s + cost
+    return round(cost_total, 2)
+
+
+def _rerank_against_field(params, preds, field):
+    """Re-price each driver's top analytic candidates against the fixed field.
+
+    For each driver, the top TRAFFIC_RERANK_TOP_N candidates by analytic
+    total are re-scored as analytic total + traffic cost against the
+    field from the first joint sim, and the best of those replaces the
+    search best when it wins. A traffic cost that is the same for every
+    candidate cannot change a choice, so only candidates whose traffic
+    differs can move the call: typically a pit lap that rejoins the
+    driver into a train versus one that rejoins them into clean air.
+    The search best's analytic total (best_total_time_s) is kept as
+    the analytic number; the joint total is what ranks drivers.
+    """
+    fuel_const = FUEL_SECONDS_PER_LAP * sum(
+        params.total_laps - lap for lap in range(1, params.total_laps + 1))
+    for p in preds:
+        best_traffic_total = None
+        best_choice = None
+        for strat, raw_total in p.search.alternatives[:TRAFFIC_RERANK_TOP_N]:
+            analytic = raw_total - fuel_const
+            cost = traffic_cost_against_field(
+                params, strat, p.offset_s, p.lap1_loss_s, field, p.driver)
+            total = analytic + cost
+            if best_traffic_total is None or total < best_traffic_total:
+                best_traffic_total = total
+                best_choice = (strat, analytic)
+        if best_choice is None:
+            continue
+        strat, analytic = best_choice
+        if strat is p.search.best:
+            continue
+        p.search.best = strat
+        p.search.n_stops = strat.n_stops
+        p.search.best_total_time_s = round(analytic + fuel_const, 2)
+        p.search.best_simulation = simulate(
+            params, p.driver, strat, p.offset_s, lap1_loss_s=p.lap1_loss_s)
+
+
+# ---------------------------------------------------------------------------
 # Strategy search
 # ---------------------------------------------------------------------------
 
@@ -1134,7 +1547,7 @@ def search_strategy_with_rain(params, driver, start_compound, driver_offset_s=0.
 
 
 def search_strategy(params, driver, start_compound, driver_offset_s=0.0,
-                    max_stops=2, min_stint=MIN_STINT_LAPS):
+                    max_stops=2, min_stint=MIN_STINT_LAPS, lap1_loss_s=0.0):
     """Grid search over 1-stop and 2-stop strategies, lowest total wins.
 
     The grid is every legal pit lap (step 1) and every compound choice,
@@ -1143,14 +1556,29 @@ def search_strategy(params, driver, start_compound, driver_offset_s=0.0,
     exactly like the lap-by-lap simulator (checked by test). The best
     strategy is then run through the full lap-by-lap simulator so the
     returned result carries the per-lap decision data. Every alternative
-    considered is returned, so the choice can be checked.
+    considered is returned, so the choice can be checked. The lap-1
+    start loss is strategy-independent, so it never changes which
+    strategy wins; it is included so the reported total compares
+    against actual race times.
 
     When race conditions include rain, the rain-aware search is used
     instead: the wet switch at the rain lap is mandatory and the dry
     part before it is searched over 0 or 1 stops.
     """
     if params.conditions is not None and params.conditions.rain_start_lap is not None:
-        return search_strategy_with_rain(params, driver, start_compound, driver_offset_s, min_stint)
+        result = search_strategy_with_rain(params, driver, start_compound, driver_offset_s, min_stint)
+        # Lap-1 loss is strategy-independent, so it cannot change the
+        # rain search's choice; it is added to the reported totals
+        # only. search_strategy_with_rain itself is not changed.
+        if lap1_loss_s:
+            result.best_total_time_s = round(result.best_total_time_s + lap1_loss_s, 2)
+            result.alternatives = [(s, round(t + lap1_loss_s, 2))
+                                   for s, t in result.alternatives]
+            first = result.best_simulation.laps[0]
+            first.raw_s = round(first.raw_s + lap1_loss_s, 3)
+            result.best_simulation.total_time_s = round(
+                result.best_simulation.total_time_s + lap1_loss_s, 2)
+        return result
     total_laps = params.total_laps
     if params.pit_loss_s is None:
         raise ValueError(f"pit loss not set for {params.race}")
@@ -1161,7 +1589,7 @@ def search_strategy(params, driver, start_compound, driver_offset_s=0.0,
             return
         if any(s.length < min_stint for s in strategy.stints):
             return
-        candidates.append((strategy_total_time_corrected(params, strategy, driver_offset_s), strategy))
+        candidates.append((strategy_total_time_corrected(params, strategy, driver_offset_s, lap1_loss_s), strategy))
 
     # 1-stop: one pit lap, second compound different from the start.
     for pit_lap in range(1 + min_stint, total_laps - min_stint + 2):
@@ -1187,7 +1615,7 @@ def search_strategy(params, driver, start_compound, driver_offset_s=0.0,
     # Raw total for reporting: corrected total + fuel constant + pit losses
     # are already in the corrected total; convert by adding the fuel sum.
     fuel_const = FUEL_SECONDS_PER_LAP * sum(total_laps - lap for lap in range(1, total_laps + 1))
-    best_sim = simulate(params, driver, best, driver_offset_s)
+    best_sim = simulate(params, driver, best, driver_offset_s, lap1_loss_s)
     alternatives = [(s, round(t + fuel_const, 2)) for t, s in candidates]
     return SearchResult(
         driver=driver,
@@ -1221,10 +1649,16 @@ class DriverPrediction:
     offset_s: float
     search: SearchResult
     predicted_position: int | None = None
+    joint_total_s: float | None = None
+    traffic_cost_total_s: float = 0.0
+    lap1_loss_s: float = 0.0
+    undercut_events: list = field(default_factory=list)
 
     @property
     def predicted_total_s(self):
-        return self.search.best_total_time_s
+        # The joint race total when predict_race ran the joint sim;
+        # before that, the independent search total.
+        return self.joint_total_s if self.joint_total_s is not None else self.search.best_total_time_s
 
 
 @dataclass
@@ -1234,23 +1668,48 @@ class RacePrediction:
     drivers: list  # DriverPrediction, in predicted finishing order
     wet_check: dict
     in_training: bool
+    race_simulation: RaceSimulation | None = None
 
 
 def predict_race(params, entries, wet_check=None):
     """Predict every driver's optimal strategy and rank by total time.
 
-    Winner = lowest simulated total race time. Grid position does not
-    enter the time model (no traffic or overtaking modelled); it is
-    carried for display only.
+    Three passes. First, each driver's best strategy is searched
+    independently (tyre arithmetic only). Second, the race is simulated
+    jointly with a running order (simulate_race) and each driver's
+    strategy is re-ranked against that fixed field: the top 30 analytic
+    candidates are re-priced with the traffic they would meet, so a pit
+    call can move because of track position, not just tyre arithmetic.
+    Third, the race is simulated jointly again on the re-ranked
+    strategies, and the finishing order comes from those joint totals,
+    which include lap-1 start loss and traffic cost. The re-rank is
+    one best-response step against the first pass, not an equilibrium,
+    and the joint sim prices track position: it does not choose
+    strategies except through the re-rank.
     """
     preds = []
     for e in entries:
-        search = search_strategy(params, e.driver, e.start_compound, e.offset_s)
-        preds.append(DriverPrediction(e.driver, e.grid_position, e.start_compound, e.offset_s, search))
+        loss = lap1_loss_s(e.grid_position)
+        search = search_strategy(params, e.driver, e.start_compound, e.offset_s,
+                                 lap1_loss_s=loss)
+        preds.append(DriverPrediction(e.driver, e.grid_position, e.start_compound,
+                                      e.offset_s, search, lap1_loss_s=loss))
+    plans = [(p.driver, p.search.best, p.offset_s, p.grid_position, p.lap1_loss_s)
+             for p in preds]
+    sim = simulate_race(params, plans)
+    _rerank_against_field(params, preds, sim)
+    plans = [(p.driver, p.search.best, p.offset_s, p.grid_position, p.lap1_loss_s)
+             for p in preds]
+    sim = simulate_race(params, plans)
+    for p in preds:
+        p.joint_total_s = sim.totals_s[p.driver]
+        p.traffic_cost_total_s = sim.traffic_cost_s[p.driver]
+        p.undercut_events = sim.undercuts.get(p.driver, [])
     preds.sort(key=lambda p: p.predicted_total_s)
     for i, p in enumerate(preds):
         p.predicted_position = i + 1
-    return RacePrediction(params.race, params, preds, wet_check or {}, params.in_training)
+    return RacePrediction(params.race, params, preds, wet_check or {},
+                          params.in_training, sim)
 
 
 # ---------------------------------------------------------------------------
