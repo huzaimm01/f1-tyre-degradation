@@ -15,21 +15,21 @@
     "wear_slope_used": 0.0615,
     "wear_clipped": false,
     "compound_offset_s": {
-      "SOFT": 0.0662,
+      "SOFT": -0.2012,
       "MEDIUM": 0.0561,
-      "HARD": -0.1222
+      "HARD": 0.0561
     },
     "linear_mae_s": 0.467,
     "pit_loss_s": 24.9,
     "total_laps": 51
   },
-  "predicted_winner": "SAI",
+  "predicted_winner": "VER",
   "actual_winner": "VER",
-  "winner_correct": false,
+  "winner_correct": true,
   "predicted_top3": [
-    "SAI",
     "VER",
-    "LEC"
+    "LEC",
+    "PER"
   ],
   "actual_top3": [
     "VER",
@@ -37,60 +37,29 @@
     "SAI"
   ],
   "top3_correct": 2,
+  "conditions_check": {},
   "rows": [
-    {
-      "driver": "SAI",
-      "grid": 1,
-      "offset_s": -1.157,
-      "predicted_position": 1,
-      "actual_position": 3,
-      "predicted_total_s": 4398.47,
-      "actual_total_s": 4432.34,
-      "total_time_error_s": -33.87,
-      "predicted_pit_laps": [
-        25
-      ],
-      "actual_pit_laps": [
-        20
-      ],
-      "pit_lap_errors": [
-        5
-      ],
-      "predicted_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "actual_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "predicted_stops": 1,
-      "actual_stops": 1,
-      "start_compound": "MEDIUM",
-      "full_distance": true,
-      "status": "Finished"
-    },
     {
       "driver": "VER",
       "grid": 2,
-      "offset_s": -1.144,
-      "predicted_position": 2,
+      "offset_s": -1.372,
+      "predicted_position": 1,
       "actual_position": 1,
-      "predicted_total_s": 4399.13,
+      "predicted_total_s": 4388.81,
       "actual_total_s": 4421.14,
-      "total_time_error_s": -22.01,
+      "total_time_error_s": -32.33,
       "predicted_pit_laps": [
-        25
+        24
       ],
       "actual_pit_laps": [
         21
       ],
       "pit_lap_errors": [
-        4
+        3
       ],
       "predicted_compounds": [
         "MEDIUM",
-        "HARD"
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM",
@@ -105,56 +74,24 @@
     {
       "driver": "LEC",
       "grid": 3,
-      "offset_s": -1.09,
-      "predicted_position": 3,
+      "offset_s": -1.077,
+      "predicted_position": 2,
       "actual_position": 4,
-      "predicted_total_s": 4401.89,
+      "predicted_total_s": 4404.26,
       "actual_total_s": 4432.52,
-      "total_time_error_s": -30.63,
+      "total_time_error_s": -28.26,
       "predicted_pit_laps": [
-        25
+        24
       ],
       "actual_pit_laps": [
         21
       ],
       "pit_lap_errors": [
-        4
+        3
       ],
       "predicted_compounds": [
         "MEDIUM",
-        "HARD"
-      ],
-      "actual_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "predicted_stops": 1,
-      "actual_stops": 1,
-      "start_compound": "MEDIUM",
-      "full_distance": true,
-      "status": "Finished"
-    },
-    {
-      "driver": "RUS",
-      "grid": 4,
-      "offset_s": -0.78,
-      "predicted_position": 4,
-      "actual_position": 5,
-      "predicted_total_s": 4417.7,
-      "actual_total_s": 4439.17,
-      "total_time_error_s": -21.47,
-      "predicted_pit_laps": [
-        25
-      ],
-      "actual_pit_laps": [
-        20
-      ],
-      "pit_lap_errors": [
-        5
-      ],
-      "predicted_compounds": [
-        "MEDIUM",
-        "HARD"
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM",
@@ -169,24 +106,24 @@
     {
       "driver": "PER",
       "grid": 5,
-      "offset_s": -0.763,
-      "predicted_position": 5,
+      "offset_s": -0.984,
+      "predicted_position": 3,
       "actual_position": 2,
-      "predicted_total_s": 4418.56,
+      "predicted_total_s": 4410.8,
       "actual_total_s": 4427.21,
-      "total_time_error_s": -8.65,
+      "total_time_error_s": -16.41,
       "predicted_pit_laps": [
-        25
+        24
       ],
       "actual_pit_laps": [
         22
       ],
       "pit_lap_errors": [
-        3
+        2
       ],
       "predicted_compounds": [
         "MEDIUM",
-        "HARD"
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM",
@@ -199,59 +136,59 @@
       "status": "Finished"
     },
     {
-      "driver": "ALB",
-      "grid": 6,
-      "offset_s": -0.691,
-      "predicted_position": 6,
-      "actual_position": 7,
-      "predicted_total_s": 4422.24,
-      "actual_total_s": 4466.25,
-      "total_time_error_s": -44.01,
+      "driver": "HAM",
+      "grid": 8,
+      "offset_s": -0.745,
+      "predicted_position": 4,
+      "actual_position": 6,
+      "predicted_total_s": 4427.04,
+      "actual_total_s": 4458.82,
+      "total_time_error_s": -31.78,
       "predicted_pit_laps": [
-        25
+        22
       ],
       "actual_pit_laps": [
-        16
+        28
       ],
       "pit_lap_errors": [
-        9
+        -6
       ],
       "predicted_compounds": [
-        "MEDIUM",
-        "HARD"
+        "HARD",
+        "SOFT"
       ],
       "actual_compounds": [
-        "MEDIUM",
-        "HARD"
+        "HARD",
+        "MEDIUM"
       ],
       "predicted_stops": 1,
       "actual_stops": 1,
-      "start_compound": "MEDIUM",
+      "start_compound": "HARD",
       "full_distance": true,
       "status": "Finished"
     },
     {
       "driver": "PIA",
       "grid": 7,
-      "offset_s": -0.666,
-      "predicted_position": 7,
+      "offset_s": -0.665,
+      "predicted_position": 5,
       "actual_position": 12,
-      "predicted_total_s": 4423.51,
+      "predicted_total_s": 4427.98,
       "actual_total_s": 4489.22,
-      "total_time_error_s": -65.71,
+      "total_time_error_s": -61.24,
       "predicted_pit_laps": [
-        25
+        23
       ],
       "actual_pit_laps": [
         24,
         42
       ],
       "pit_lap_errors": [
-        1
+        -1
       ],
       "predicted_compounds": [
         "MEDIUM",
-        "HARD"
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM",
@@ -265,58 +202,26 @@
       "status": "Finished"
     },
     {
-      "driver": "HAM",
-      "grid": 8,
-      "offset_s": -0.631,
-      "predicted_position": 8,
-      "actual_position": 6,
-      "predicted_total_s": 4425.3,
-      "actual_total_s": 4458.82,
-      "total_time_error_s": -33.52,
+      "driver": "RUS",
+      "grid": 4,
+      "offset_s": -0.611,
+      "predicted_position": 6,
+      "actual_position": 5,
+      "predicted_total_s": 4429.42,
+      "actual_total_s": 4439.17,
+      "total_time_error_s": -9.75,
       "predicted_pit_laps": [
-        28
+        24
       ],
       "actual_pit_laps": [
-        28
+        20
       ],
       "pit_lap_errors": [
-        0
-      ],
-      "predicted_compounds": [
-        "HARD",
-        "MEDIUM"
-      ],
-      "actual_compounds": [
-        "HARD",
-        "MEDIUM"
-      ],
-      "predicted_stops": 1,
-      "actual_stops": 1,
-      "start_compound": "HARD",
-      "full_distance": true,
-      "status": "Finished"
-    },
-    {
-      "driver": "NOR",
-      "grid": 9,
-      "offset_s": -0.472,
-      "predicted_position": 9,
-      "actual_position": 8,
-      "predicted_total_s": 4433.41,
-      "actual_total_s": 4466.59,
-      "total_time_error_s": -33.18,
-      "predicted_pit_laps": [
-        25
-      ],
-      "actual_pit_laps": [
-        23
-      ],
-      "pit_lap_errors": [
-        2
+        4
       ],
       "predicted_compounds": [
         "MEDIUM",
-        "HARD"
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM",
@@ -331,24 +236,88 @@
     {
       "driver": "ALO",
       "grid": 10,
-      "offset_s": -0.034,
-      "predicted_position": 10,
+      "offset_s": -0.36,
+      "predicted_position": 7,
       "actual_position": 9,
-      "predicted_total_s": 4455.74,
+      "predicted_total_s": 4448.47,
       "actual_total_s": 4467.44,
-      "total_time_error_s": -11.7,
+      "total_time_error_s": -18.97,
       "predicted_pit_laps": [
-        25
+        22
       ],
       "actual_pit_laps": [
         22
       ],
       "pit_lap_errors": [
-        3
+        0
       ],
       "predicted_compounds": [
         "MEDIUM",
+        "SOFT"
+      ],
+      "actual_compounds": [
+        "MEDIUM",
         "HARD"
+      ],
+      "predicted_stops": 1,
+      "actual_stops": 1,
+      "start_compound": "MEDIUM",
+      "full_distance": true,
+      "status": "Finished"
+    },
+    {
+      "driver": "ALB",
+      "grid": 6,
+      "offset_s": -0.174,
+      "predicted_position": 8,
+      "actual_position": 7,
+      "predicted_total_s": 4451.51,
+      "actual_total_s": 4466.25,
+      "total_time_error_s": -14.74,
+      "predicted_pit_laps": [
+        24
+      ],
+      "actual_pit_laps": [
+        16
+      ],
+      "pit_lap_errors": [
+        8
+      ],
+      "predicted_compounds": [
+        "MEDIUM",
+        "SOFT"
+      ],
+      "actual_compounds": [
+        "MEDIUM",
+        "HARD"
+      ],
+      "predicted_stops": 1,
+      "actual_stops": 1,
+      "start_compound": "MEDIUM",
+      "full_distance": true,
+      "status": "Finished"
+    },
+    {
+      "driver": "NOR",
+      "grid": 9,
+      "offset_s": -0.32,
+      "predicted_position": 9,
+      "actual_position": 8,
+      "predicted_total_s": 4452.88,
+      "actual_total_s": 4466.59,
+      "total_time_error_s": -13.71,
+      "predicted_pit_laps": [
+        23
+      ],
+      "actual_pit_laps": [
+        23
+      ],
+      "pit_lap_errors": [
+        0
+      ],
+      "predicted_compounds": [
+        "MEDIUM",
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM",
@@ -363,20 +332,20 @@
     {
       "driver": "TSU",
       "grid": 11,
-      "offset_s": 0.143,
-      "predicted_position": 11,
+      "offset_s": 0.009,
+      "predicted_position": 10,
       "actual_position": 20,
-      "predicted_total_s": 4464.77,
+      "predicted_total_s": 4463.84,
       "actual_total_s": null,
       "total_time_error_s": null,
       "predicted_pit_laps": [
-        25
+        24
       ],
       "actual_pit_laps": [],
       "pit_lap_errors": [],
       "predicted_compounds": [
         "MEDIUM",
-        "HARD"
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM"
@@ -388,126 +357,26 @@
       "status": "Did not start"
     },
     {
-      "driver": "LAW",
-      "grid": 12,
-      "offset_s": 0.307,
-      "predicted_position": 12,
-      "actual_position": 11,
-      "predicted_total_s": 4473.13,
-      "actual_total_s": 4491.78,
-      "total_time_error_s": -18.65,
-      "predicted_pit_laps": [
-        25
-      ],
-      "actual_pit_laps": [
-        14,
-        34
-      ],
-      "pit_lap_errors": [
-        11
-      ],
-      "predicted_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "actual_compounds": [
-        "MEDIUM",
-        "HARD",
-        "MEDIUM"
-      ],
-      "predicted_stops": 1,
-      "actual_stops": 2,
-      "start_compound": "MEDIUM",
-      "full_distance": true,
-      "status": "Finished"
-    },
-    {
-      "driver": "HUL",
-      "grid": 13,
-      "offset_s": 0.325,
-      "predicted_position": 13,
-      "actual_position": 17,
-      "predicted_total_s": 4474.05,
-      "actual_total_s": null,
-      "total_time_error_s": null,
-      "predicted_pit_laps": [
-        25
-      ],
-      "actual_pit_laps": [
-        15,
-        40
-      ],
-      "pit_lap_errors": [
-        10
-      ],
-      "predicted_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "actual_compounds": [
-        "MEDIUM",
-        "HARD",
-        "MEDIUM"
-      ],
-      "predicted_stops": 1,
-      "actual_stops": 2,
-      "start_compound": "MEDIUM",
-      "full_distance": true,
-      "status": "Lapped"
-    },
-    {
-      "driver": "SAR",
-      "grid": 15,
-      "offset_s": 0.479,
-      "predicted_position": 14,
-      "actual_position": 13,
-      "predicted_total_s": 4481.91,
-      "actual_total_s": 4494.7,
-      "total_time_error_s": -12.79,
-      "predicted_pit_laps": [
-        25
-      ],
-      "actual_pit_laps": [
-        15
-      ],
-      "pit_lap_errors": [
-        10
-      ],
-      "predicted_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "actual_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "predicted_stops": 1,
-      "actual_stops": 1,
-      "start_compound": "MEDIUM",
-      "full_distance": true,
-      "status": "Finished"
-    },
-    {
       "driver": "BOT",
       "grid": 14,
-      "offset_s": 0.489,
-      "predicted_position": 15,
+      "offset_s": 0.251,
+      "predicted_position": 11,
       "actual_position": 10,
-      "predicted_total_s": 4482.42,
+      "predicted_total_s": 4479.5,
       "actual_total_s": 4485.2,
-      "total_time_error_s": -2.78,
+      "total_time_error_s": -5.7,
       "predicted_pit_laps": [
-        28
+        23
       ],
       "actual_pit_laps": [
         26
       ],
       "pit_lap_errors": [
-        2
+        -3
       ],
       "predicted_compounds": [
         "HARD",
-        "MEDIUM"
+        "SOFT"
       ],
       "actual_compounds": [
         "HARD",
@@ -520,61 +389,27 @@
       "status": "Finished"
     },
     {
-      "driver": "ZHO",
-      "grid": 16,
-      "offset_s": 0.939,
-      "predicted_position": 16,
-      "actual_position": 14,
-      "predicted_total_s": 4505.37,
-      "actual_total_s": 4501.31,
-      "total_time_error_s": 4.06,
+      "driver": "LAW",
+      "grid": 12,
+      "offset_s": 0.308,
+      "predicted_position": 12,
+      "actual_position": 11,
+      "predicted_total_s": 4480.99,
+      "actual_total_s": 4491.78,
+      "total_time_error_s": -10.79,
       "predicted_pit_laps": [
-        25
+        24
       ],
       "actual_pit_laps": [
-        12,
+        14,
         34
       ],
       "pit_lap_errors": [
-        13
+        10
       ],
       "predicted_compounds": [
         "MEDIUM",
-        "HARD"
-      ],
-      "actual_compounds": [
-        "MEDIUM",
-        "HARD",
-        "MEDIUM"
-      ],
-      "predicted_stops": 1,
-      "actual_stops": 2,
-      "start_compound": "MEDIUM",
-      "full_distance": true,
-      "status": "Finished"
-    },
-    {
-      "driver": "GAS",
-      "grid": 17,
-      "offset_s": 1.094,
-      "predicted_position": 17,
-      "actual_position": 15,
-      "predicted_total_s": 4513.27,
-      "actual_total_s": 4503.65,
-      "total_time_error_s": 9.62,
-      "predicted_pit_laps": [
-        25
-      ],
-      "actual_pit_laps": [
-        11,
-        32
-      ],
-      "pit_lap_errors": [
-        14
-      ],
-      "predicted_compounds": [
-        "MEDIUM",
-        "HARD"
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM",
@@ -590,25 +425,25 @@
     {
       "driver": "OCO",
       "grid": 18,
-      "offset_s": 1.097,
-      "predicted_position": 18,
+      "offset_s": 0.343,
+      "predicted_position": 13,
       "actual_position": 19,
-      "predicted_total_s": 4513.42,
+      "predicted_total_s": 4488.88,
       "actual_total_s": 3474.98,
       "total_time_error_s": null,
       "predicted_pit_laps": [
-        25
+        21
       ],
       "actual_pit_laps": [
         25,
         40
       ],
       "pit_lap_errors": [
-        0
+        -4
       ],
       "predicted_compounds": [
         "MEDIUM",
-        "HARD"
+        "SOFT"
       ],
       "actual_compounds": [
         "MEDIUM",
@@ -621,27 +456,225 @@
       "status": "Retired"
     },
     {
-      "driver": "MAG",
-      "grid": 19,
-      "offset_s": 1.141,
-      "predicted_position": 19,
-      "actual_position": 18,
-      "predicted_total_s": 4515.67,
+      "driver": "SAR",
+      "grid": 15,
+      "offset_s": 0.505,
+      "predicted_position": 14,
+      "actual_position": 13,
+      "predicted_total_s": 4493.09,
+      "actual_total_s": 4494.7,
+      "total_time_error_s": -1.61,
+      "predicted_pit_laps": [
+        22
+      ],
+      "actual_pit_laps": [
+        15
+      ],
+      "pit_lap_errors": [
+        7
+      ],
+      "predicted_compounds": [
+        "MEDIUM",
+        "SOFT"
+      ],
+      "actual_compounds": [
+        "MEDIUM",
+        "HARD"
+      ],
+      "predicted_stops": 1,
+      "actual_stops": 1,
+      "start_compound": "MEDIUM",
+      "full_distance": true,
+      "status": "Finished"
+    },
+    {
+      "driver": "HUL",
+      "grid": 13,
+      "offset_s": 0.632,
+      "predicted_position": 15,
+      "actual_position": 17,
+      "predicted_total_s": 4496.03,
       "actual_total_s": null,
       "total_time_error_s": null,
       "predicted_pit_laps": [
-        28
+        23
+      ],
+      "actual_pit_laps": [
+        15,
+        40
+      ],
+      "pit_lap_errors": [
+        8
+      ],
+      "predicted_compounds": [
+        "MEDIUM",
+        "SOFT"
+      ],
+      "actual_compounds": [
+        "MEDIUM",
+        "HARD",
+        "MEDIUM"
+      ],
+      "predicted_stops": 1,
+      "actual_stops": 2,
+      "start_compound": "MEDIUM",
+      "full_distance": true,
+      "status": "Lapped"
+    },
+    {
+      "driver": "ZHO",
+      "grid": 16,
+      "offset_s": 0.668,
+      "predicted_position": 16,
+      "actual_position": 14,
+      "predicted_total_s": 4498.8,
+      "actual_total_s": 4501.31,
+      "total_time_error_s": -2.51,
+      "predicted_pit_laps": [
+        22
+      ],
+      "actual_pit_laps": [
+        12,
+        34
+      ],
+      "pit_lap_errors": [
+        10
+      ],
+      "predicted_compounds": [
+        "MEDIUM",
+        "SOFT"
+      ],
+      "actual_compounds": [
+        "MEDIUM",
+        "HARD",
+        "MEDIUM"
+      ],
+      "predicted_stops": 1,
+      "actual_stops": 2,
+      "start_compound": "MEDIUM",
+      "full_distance": true,
+      "status": "Finished"
+    },
+    {
+      "driver": "GAS",
+      "grid": 17,
+      "offset_s": 0.683,
+      "predicted_position": 17,
+      "actual_position": 15,
+      "predicted_total_s": 4499.97,
+      "actual_total_s": 4503.65,
+      "total_time_error_s": -3.68,
+      "predicted_pit_laps": [
+        22
+      ],
+      "actual_pit_laps": [
+        11,
+        32
+      ],
+      "pit_lap_errors": [
+        11
+      ],
+      "predicted_compounds": [
+        "MEDIUM",
+        "SOFT"
+      ],
+      "actual_compounds": [
+        "MEDIUM",
+        "HARD",
+        "MEDIUM"
+      ],
+      "predicted_stops": 1,
+      "actual_stops": 2,
+      "start_compound": "MEDIUM",
+      "full_distance": true,
+      "status": "Finished"
+    },
+    {
+      "driver": "SAI",
+      "grid": 1,
+      "offset_s": 0.829,
+      "predicted_position": 18,
+      "actual_position": 3,
+      "predicted_total_s": 4500.67,
+      "actual_total_s": 4432.34,
+      "total_time_error_s": 68.33,
+      "predicted_pit_laps": [
+        24
+      ],
+      "actual_pit_laps": [
+        20
+      ],
+      "pit_lap_errors": [
+        4
+      ],
+      "predicted_compounds": [
+        "MEDIUM",
+        "SOFT"
+      ],
+      "actual_compounds": [
+        "MEDIUM",
+        "HARD"
+      ],
+      "predicted_stops": 1,
+      "actual_stops": 1,
+      "start_compound": "MEDIUM",
+      "full_distance": true,
+      "status": "Finished"
+    },
+    {
+      "driver": "STR",
+      "grid": 20,
+      "offset_s": 0.816,
+      "predicted_position": 19,
+      "actual_position": 16,
+      "predicted_total_s": 4511.21,
+      "actual_total_s": 4508.41,
+      "total_time_error_s": 2.8,
+      "predicted_pit_laps": [
+        23
+      ],
+      "actual_pit_laps": [
+        21
+      ],
+      "pit_lap_errors": [
+        2
+      ],
+      "predicted_compounds": [
+        "MEDIUM",
+        "SOFT"
+      ],
+      "actual_compounds": [
+        "MEDIUM",
+        "HARD"
+      ],
+      "predicted_stops": 1,
+      "actual_stops": 1,
+      "start_compound": "MEDIUM",
+      "full_distance": true,
+      "status": "Finished"
+    },
+    {
+      "driver": "MAG",
+      "grid": 19,
+      "offset_s": 0.952,
+      "predicted_position": 20,
+      "actual_position": 18,
+      "predicted_total_s": 4514.14,
+      "actual_total_s": null,
+      "total_time_error_s": null,
+      "predicted_pit_laps": [
+        24
       ],
       "actual_pit_laps": [
         13,
         34
       ],
       "pit_lap_errors": [
-        15
+        11
       ],
       "predicted_compounds": [
         "HARD",
-        "MEDIUM"
+        "SOFT"
       ],
       "actual_compounds": [
         "HARD",
@@ -653,38 +686,6 @@
       "start_compound": "HARD",
       "full_distance": true,
       "status": "Lapped"
-    },
-    {
-      "driver": "STR",
-      "grid": 20,
-      "offset_s": 1.409,
-      "predicted_position": 20,
-      "actual_position": 16,
-      "predicted_total_s": 4529.34,
-      "actual_total_s": 4508.41,
-      "total_time_error_s": 20.93,
-      "predicted_pit_laps": [
-        25
-      ],
-      "actual_pit_laps": [
-        21
-      ],
-      "pit_lap_errors": [
-        4
-      ],
-      "predicted_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "actual_compounds": [
-        "MEDIUM",
-        "HARD"
-      ],
-      "predicted_stops": 1,
-      "actual_stops": 1,
-      "start_compound": "MEDIUM",
-      "full_distance": true,
-      "status": "Finished"
     }
   ]
 }
