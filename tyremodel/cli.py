@@ -271,6 +271,11 @@ def _print_backtest(result):
         print(f"  Rain from lap {r['rain_start_lap']} ({r['rain_level']}, "
               f"{r['wet_compound']}): predicted {r['n_predicted_switched']} drivers "
               f"switched, actual {r['n_actual_switched']}; {err}")
+        print(f"  Second wet stops: predicted "
+              f"{r['n_predicted_second_wet_stops']} drivers, actual "
+              f"{r['n_actual_second_wet_stops']}"
+              + (f"; track dry enough for slicks from lap {r['dry_lap']}"
+                 if r.get("dry_lap") is not None else ""))
 
 
 def _parse_sc_periods(spec):
@@ -341,7 +346,17 @@ def _build_conditions(args, laps, params):
         detected.rain_start_lap = rain_lap
         detected.rain_level = level
         detected.wet_compound = cond.wet_compound_for_level(level)
+        # A manual scenario replaces the detected rain: wet to the end,
+        # no drying phase carried over from detection.
+        detected.rain_end_lap = None
+        detected.dry_lap = None
+        detected.drying_rate_s_per_lap = None
+        detected.drying_rate_source = ""
         deltas = cond.measure_wet_pace_deltas(laps)
+        detected.wet_delta_by_compound = {
+            c: (deltas[c]["median_s"] if c in deltas else cond.FALLBACK_WET_DELTA_S[c])
+            for c in cond.WET_COMPOUNDS
+        }
         if detected.wet_compound in deltas:
             detected.wet_delta_s = deltas[detected.wet_compound]["median_s"]
             detected.wet_delta_source = (
@@ -359,7 +374,8 @@ def _build_conditions(args, laps, params):
             f"this race ({n_slicks} dry-tyre laps on wet laps)"
             if slicks is not None else "global median fallback"
         )
-        notes = [n for n in notes if not n.startswith("rain from lap")]
+        notes = [n for n in notes if not n.startswith("rain from lap")
+                 and not n.startswith("drying:") and not n.startswith("no drying:")]
         notes.append(
             f"rain from lap {rain_lap} ({level}, --rain): "
             f"{detected.wet_compound} at +{detected.wet_delta_s:.2f} s/lap "
@@ -499,7 +515,7 @@ def predict_race_cmd(args):
             for start, end, kind in conditions.sc_periods:
                 label = "Safety car" if kind == "SC" else "VSC"
                 print(f"    {label} laps {start}-{end}: pit loss "
-                      f"{conditions.sc_pit_loss_s:.2f} s (green "
+                      f"{conditions.pit_loss_for_kind(kind):.2f} s (green "
                       f"{pit['median_s']:.2f} s), laps run "
                       f"{conditions.sc_pace_delta_s:.2f} s slower")
         if conditions.rain_start_lap is not None:
@@ -509,6 +525,14 @@ def predict_race_cmd(args):
                   f"({conditions.wet_delta_source}); dry tyres in the rain "
                   f"+{conditions.slicks_penalty_s:.2f} s/lap "
                   f"({conditions.slicks_penalty_source})")
+            if conditions.dry_lap is not None:
+                print(f"    Drying: track dry enough for slicks from lap "
+                      f"{conditions.dry_lap} (rain ended lap "
+                      f"{conditions.rain_end_lap})")
+            if conditions.wet_wear_slope_s is not None:
+                print(f"    Wet wear slope "
+                      f"{conditions.wet_wear_slope_s:.4f} s/lap "
+                      f"({conditions.wet_wear_slope_source})")
         if not conditions.sc_periods and conditions.rain_start_lap is None:
             print("    None detected: dry and green all race.")
         for note in cond_notes:

@@ -919,13 +919,21 @@ def _stint_corrected_sum(params, compound, length, driver_offset_s, start_lap=1)
     """Sum of fuel-corrected lap times for a stint (analytic).
 
     Ages run 1..length, so sum(ages) = length*(length+1)/2. A wet
-    compound uses the measured wet pace penalty instead of a fitted
-    compound offset (see RaceParams.corrected_lap_time). A dry stint
-    that runs past the rain start splits: dry laps before the rain use
-    the dry offset, laps at or after the rain start use the measured
-    slicks-in-the-rain penalty. The rain-aware search never builds a
-    dry stint past the rain start, so the split is a safety net for
-    the plain dry search under rain conditions.
+    compound uses the measured wet pace penalty for that compound
+    instead of a fitted compound offset (see
+    RaceConditions.wet_delta_for), and the wear slope measured from
+    wet laps when one was measured (see RaceConditions.wet_wear_slope_s),
+    not the dry slope: wet tyres do not wear like dry ones. When no wet
+    wear slope was measured the dry slope is used and the conditions
+    say so. NOTE: the lap-by-lap simulator prices wet laps through
+    RaceParams.corrected_lap_time, which still uses the dry slope for
+    wet compounds; the analytic totals used to rank strategies use the
+    wet slope, so the two can differ by the slope gap over a wet stint.
+    A dry stint that runs past the rain start splits: dry laps before
+    the rain use the dry offset, laps at or after the rain start use
+    the measured slicks-in-the-rain penalty. The rain-aware search
+    never builds a dry stint past the rain start, so the split is a
+    safety net for the plain dry search under rain conditions.
     """
     cond = params.conditions
     if compound in WET_COMPOUNDS:
@@ -934,8 +942,13 @@ def _stint_corrected_sum(params, compound, length, driver_offset_s, start_lap=1)
                 f"no wet pace for {compound}: set conditions with a "
                 "measured wet delta first"
             )
-        pace = params.baseline_corrected_s + cond.wet_delta_s + driver_offset_s
-        return length * pace + params.wear_slope_used * length * (length + 1) / 2
+        pace = params.baseline_corrected_s + cond.wet_delta_for(compound) + driver_offset_s
+        slope = (
+            cond.wet_wear_slope_s
+            if cond.wet_wear_slope_s is not None
+            else params.wear_slope_used
+        )
+        return length * pace + slope * length * (length + 1) / 2
     if cond is not None and cond.rain_start_lap is not None:
         end_lap = start_lap + length - 1
         if start_lap < cond.rain_start_lap <= end_lap:
@@ -1493,39 +1506,100 @@ def search_strategy_with_rain(params, driver, start_compound, driver_offset_s=0.
                               min_stint=MIN_STINT_LAPS):
     """Search strategies for a race where rain starts at a known lap.
 
-    From the rain lap to the end of the race the track is wet (no
-    drying phase in this version), so the driver must be on the wet
-    compound from the rain lap on. The wet switch is a pit at the rain
-    lap (first lap on the wet compound); a pre-emptive stop before the
-    rain is not modelled. The dry part before the rain is searched
-    over 0 or 1 dry stops, and the wet part is a single stint to the
-    end (no further stops after the switch). The two-compound rule is
-    satisfied by the wet tyre: in the real rules, using a wet tyre
-    meets the compound requirement. A dry stint that runs past the
-    rain lap is never considered: staying out on slicks in the rain
-    costs the measured slicks penalty per lap, so it always loses.
+    The wet switch is a pit at the rain lap (first lap on the wet
+    compound); a pre-emptive stop before the rain is not modelled.
+    The dry part before the rain is searched over 0 or 1 dry stops.
+    The wet part is searched over three shapes, not just one wet stint
+    to the end: a single wet stint; a second wet stop (fresh wet tyres,
+    same compound or the other wet compound, e.g. intermediates then
+    wets); and, when the track dries, a switch back to slicks at or
+    after the drying lap. The two-compound rule is satisfied by the
+    wet tyre: in the real rules, using a wet tyre meets the compound
+    requirement. A dry stint that runs past the rain lap is never
+    considered: staying out on slicks in the rain costs the measured
+    slicks penalty per lap, so it always loses. At most one stop is
+    allowed after the rain switch (the switch plus one more); a
+    second wet stop followed by a switch back to slicks is not
+    searched. Wet stints use a shorter minimum (WET_MIN_STINT_LAPS):
+    wet stops are often reactive, and at 2023 Dutch the second wet
+    stops followed a 3-lap wet stint. A race whose rain starts on lap
+    1 starts on the wet compound (no dry part); a forced opening
+    stint shorter than the minimum is allowed when the rain starts
+    before the minimum stint length.
     """
     cond = params.conditions
     rain_lap = cond.rain_start_lap
     wet = cond.wet_compound
+    dry_lap = cond.dry_lap
     total_laps = params.total_laps
     candidates = []
 
-    def consider(strategy):
-        if any(s.length < min_stint for s in strategy.stints):
-            return
+    def consider(stints):
+        for i, s in enumerate(stints):
+            if s.length <= 0:
+                return
+            minimum = WET_MIN_STINT_LAPS if s.compound in WET_COMPOUNDS else min_stint
+            if i == 0 and rain_lap <= min_stint:
+                # Forced short opening stint: the rain starts before a
+                # full stint is possible.
+                minimum = 1
+            if (s.compound in WET_COMPOUNDS
+                    and total_laps - wet_start + 1 < WET_MIN_STINT_LAPS):
+                # Forced short wet phase: the rain starts too late for
+                # a full wet stint.
+                minimum = 1
+            if s.length < minimum:
+                return
+        strategy = Strategy(stints)
         candidates.append((strategy_total_time_corrected(params, strategy, driver_offset_s), strategy))
 
-    # Dry part: 0 or 1 stop before the rain lap, then the wet switch.
-    # No dry stop: start compound laps 1..rain_lap-1, wet from rain_lap.
-    consider(strategy_from_stops(start_compound, [(rain_lap, wet)], total_laps))
-    # One dry stop at pit lap p, then wet from the rain lap.
-    for p in range(1 + min_stint, rain_lap - min_stint + 1):
-        for second in COMPOUNDS:
-            if second == start_compound:
-                continue
-            consider(strategy_from_stops(
-                start_compound, [(p, second), (rain_lap, wet)], total_laps))
+    # Dry part: stints covering laps 1..rain_lap-1. None when the race
+    # starts wet (rain at lap 1, or the start compound is already wet).
+    starts_wet = rain_lap <= 1 or start_compound in WET_COMPOUNDS
+    if starts_wet:
+        dry_plans = [[]]
+    else:
+        dry_plans = [[StintPlan(start_compound, 1, rain_lap - 1)]]
+        for p in range(1 + min_stint, rain_lap - min_stint + 1):
+            for second in COMPOUNDS:
+                if second == start_compound:
+                    continue
+                dry_plans.append([
+                    StintPlan(start_compound, 1, p - 1),
+                    StintPlan(second, p, rain_lap - 1),
+                ])
+
+    # Wet part: stints covering wet_start..total_laps. When the race
+    # starts wet the wet phase starts on lap 1 on the start compound;
+    # otherwise it starts at the rain lap on the wet compound.
+    wet_start = 1 if starts_wet else rain_lap
+    if rain_lap <= 1:
+        wet_first = wet
+    elif start_compound in WET_COMPOUNDS:
+        wet_first = start_compound
+    else:
+        wet_first = wet
+    wet_plans = [[StintPlan(wet_first, wet_start, total_laps)]]
+    # Second wet stop: fresh wet tyres at lap q.
+    for q in range(wet_start + WET_MIN_STINT_LAPS,
+                   total_laps - WET_MIN_STINT_LAPS + 2):
+        for wet2 in WET_COMPOUNDS:
+            wet_plans.append([
+                StintPlan(wet_first, wet_start, q - 1),
+                StintPlan(wet2, q, total_laps),
+            ])
+    # Switch back to slicks once the track has dried.
+    if dry_lap is not None:
+        for q in range(max(dry_lap, wet_start + WET_MIN_STINT_LAPS),
+                       total_laps - min_stint + 2):
+            for dry in COMPOUNDS:
+                wet_plans.append([
+                    StintPlan(wet_first, wet_start, q - 1),
+                    StintPlan(dry, q, total_laps),
+                ])
+    for dry_stints in dry_plans:
+        for wet_stints in wet_plans:
+            consider(dry_stints + wet_stints)
     if not candidates:
         raise ValueError(f"no legal rain strategy for {driver} at {params.race}")
     candidates.sort(key=lambda t: t[0])
@@ -1919,8 +1993,38 @@ def _conditions_check(params, prediction, actuals):
                     act_switch[driver] = s["start_lap"]
                     break
         errs = [pred_switch[d] - act_switch[d] for d in pred_switch if d in act_switch]
+        # Second wet stops: a further stop after the rain switch (fresh
+        # wet tyres, or a switch back to slicks once the track dries).
+        # Predicted: a stint starting after the first wet stint in the
+        # predicted strategy. Actual: a second wet stint starting at or
+        # after the rain start, or a dry stint starting at or after the
+        # drying lap.
+        pred_second = {}
+        for p in prediction.drivers:
+            wet_stints = [s for s in p.search.best.stints
+                          if s.compound in WET_COMPOUNDS
+                          and s.start_lap >= cond.rain_start_lap]
+            after = [s for s in p.search.best.stints
+                     if s.start_lap > (wet_stints[0].start_lap if wet_stints else -1)]
+            if wet_stints and after:
+                pred_second[p.driver] = after[0].start_lap
+        act_second = {}
+        for driver, a in actuals.items():
+            wet_starts = [s["start_lap"] for s in a.get("stints", [])
+                          if s["compound"] in WET_COMPOUNDS
+                          and s["start_lap"] >= cond.rain_start_lap]
+            dry_after = [s["start_lap"] for s in a.get("stints", [])
+                         if s["compound"] not in WET_COMPOUNDS
+                         and cond.dry_lap is not None
+                         and s["start_lap"] >= cond.dry_lap]
+            second = ([s for s in wet_starts[1:]] if len(wet_starts) > 1 else [])
+            second = second + dry_after
+            if second:
+                act_second[driver] = min(second)
         out["rain"] = {
             "rain_start_lap": cond.rain_start_lap,
+            "rain_end_lap": cond.rain_end_lap,
+            "dry_lap": cond.dry_lap,
             "rain_level": cond.rain_level,
             "wet_compound": cond.wet_compound,
             "predicted_switch_lap": pred_switch,
@@ -1930,6 +2034,10 @@ def _conditions_check(params, prediction, actuals):
             "mean_abs_switch_lap_error": (
                 round(sum(abs(e) for e in errs) / len(errs), 2) if errs else None
             ),
+            "predicted_second_wet_stop_lap": pred_second,
+            "actual_second_wet_stop_lap": act_second,
+            "n_predicted_second_wet_stops": len(pred_second),
+            "n_actual_second_wet_stops": len(act_second),
         }
     return out
 
@@ -1940,7 +2048,11 @@ def _conditions_check(params, prediction, actuals):
 
 def race_slug(race):
     """Race name to CSV file stem: '2025 Abu Dhabi Grand Prix' -> '2025-abu-dhabi-grand-prix'."""
-    return race.lower().replace(" ", "-")
+    import unicodedata
+
+    # File stems use plain ASCII: 'São Paulo' is stored as 'sao-paulo'.
+    ascii_name = unicodedata.normalize("NFKD", race).encode("ascii", "ignore").decode("ascii")
+    return ascii_name.lower().replace(" ", "-")
 
 
 def circuit_of(race):
