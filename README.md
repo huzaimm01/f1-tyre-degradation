@@ -190,12 +190,16 @@ the simulator's convention (first lap on the new compound = actual in-lap +
   similar errors. The misses come from the pace offsets and the strategy
   logic, not from overfitting the baseline.
 
-**Limits.** No safety car, VSC, traffic, overtaking, weather, or lap-1 start
-loss. Driver pace offsets are qualifying pace, not race pace. Compound
-offsets are not credible as pace differences (HARD fastest when new). Wet and
-mixed races are flagged low-confidence and should not be presented like dry
-races. The model is trained on 2022-regulation cars: 2027 predictions need a
-recalibration on 2026 season data first.
+**Limits.** Safety car / VSC and rain are now modelled (see "Race
+conditions" above), but with limits: one wet phase to the end, no
+drying, no second wet stop, VSC pit loss uses the safety-car number,
+and field bunching is only the cheap pit stop (no track position).
+Traffic, overtaking, and lap-1 start loss are still not modelled.
+Driver pace offsets are qualifying pace, not race pace. Compound
+offsets are not credible as pace differences (HARD fastest when new).
+Wet and mixed races are flagged low-confidence and should not be
+presented like dry races. The model is trained on 2022-regulation
+cars: 2027 predictions need a recalibration on 2026 season data first.
 
 **Skeleton mode: lap-by-lap replay.** A prediction can look good just
 because the model trained on the race and already knows how it played out.
@@ -249,6 +253,117 @@ two-compound rule requires a stop, with lap 6 the cheapest legal lap to get
 onto the faster HARD. At 2023 Monza (wear 0.0615 s/lap) the pit at lap 25
 pays for itself (fresh HARD gains 44.7 s, pit loss 24.9 s, net +19.8 s).
 Same command, opposite reasons, both visible in the numbers.
+
+## Race conditions: safety car / VSC and rain
+
+`tyremodel/conditions.py` makes the prediction react when race
+conditions change mid-race. A safety car bunches the field and makes a
+pit stop much cheaper, so a stop that loses time under green can win
+time under the safety car. Rain forces a switch to intermediate or wet
+tyres and changes the pace. All numbers are measured from the data,
+not invented; where a number cannot be measured it is labelled as a
+fallback.
+
+```bash
+python -m tyremodel predict-race --race "2023 Singapore Grand Prix" --backtest --conditions-from-csv
+python -m tyremodel predict-race --race "2023 Dutch Grand Prix" --backtest --conditions-from-csv
+python -m tyremodel predict-race --race "2025 Monza" --sc "20-22" --rain "40:light"
+```
+
+`--conditions-from-csv` detects safety-car / VSC periods and rain from
+the race CSV. `--sc "20-22"` and `--rain "61:light"` set a scenario by
+hand instead (a safety car on laps 20-22, rain from lap 61, light
+meaning intermediates, heavy meaning wets).
+
+**Detection.** Safety car: laps where more than half the drivers carry
+the SC flag (4) or the VSC flag (5) in TrackStatus. Rain: laps where
+more than 30% of the field is on INTERMEDIATE or WET tyres. When a
+race has several wet phases with drying in between, the modelled onset
+is the rain period that runs to the end of the race (2023 Dutch rained
+on laps 2-10 and again from lap 61; the model uses lap 61). The early
+phase is not modelled: the model assumes rain from the onset to the
+end, with no drying.
+
+**Safety car.** The pit loss is lap-dependent: a stop whose pit lap
+falls inside a safety-car or VSC period costs the safety-car pit
+loss, not the green one. Measured across 2023-2025: median 11.75 s
+over 203 safety-car stops, against ~25 s green. A race's own number
+is used only when at least 8 safety-car stops were measured there
+(2023 Singapore: 14 stops, 14.90 s); otherwise the global median is
+used and labelled as a fallback (2023 Dutch: 5 stops, so 11.75 s).
+VSC uses the safety-car pit loss: only 20 clean VSC stops exist and
+their median is 0.0 s, which is not credible. Laps under a safety car
+run slower (median safety-car lap is 28-42 s slower than a green lap,
+measured per race) and that delta is added to predicted lap times, so
+totals stay comparable; it is the same for every driver, so it never
+changes which strategy wins. The field bunching itself is not
+modelled (the model has no track position); the cheap pit stop is
+how the bunching shows up in the numbers.
+
+**Rain.** From the rain lap to the end of the race the running
+compound is the wet compound (INTERMEDIATE for light rain, WET for
+heavy) at a measured pace penalty: the median fuel-corrected wet lap
+minus the driver's median dry lap (2023 Dutch INTERMEDIATE +7.63 s,
+2025 British +11.42 s, 2024 Canadian +8.72 s; WET +14.53 s at 2024
+Canada, +20.22 s at 2023 Monaco). A race with no wet laps of that
+compound uses the global median (INTERMEDIATE 8.7 s, WET 17.4 s),
+labelled as a fallback. Staying out on dry tyres in the rain costs
+the measured slicks penalty (2023 Dutch +17.81 s/lap over 51 laps,
+2025 British +8.58 s, 2024 Canadian +5.61 s; fallback 8.6 s), which
+is why the switch is forced: the search only considers strategies
+that pit to the wet compound at the rain lap. The dry part before the
+rain is searched over 0 or 1 stops, and the wet part is a single
+stint to the end (no second wet stop in this version). The
+two-compound rule is satisfied by the wet tyre, as in the real
+rules. Wet predictions are low-confidence: the degradation model is
+unreliable on wet/mixed races, and the wet wear slope is the dry
+one (wet tyre wear is not measured separately).
+
+**Backtest with conditions (in-sample, conditions detected from the
+race CSV).** Results are in
+`results/strategy_backtest_<race>.json`.
+
+| Race | Winner (pred / actual) | Top 3 | SC pits (pred / actual) | Rain switch (pred / actual) | Mean abs total-time error |
+|---|---|---|---|---|---|
+| 2023 Singapore, SC laps 20-22 | SAI / SAI | 1/3 | 19 / 15 | - | 88.3 s |
+| 2023 Dutch, rain lap 61, SC 16-21 | VER / VER | 1/3 | 0 / 6 | 20 / 18, 0.7 laps | 337.9 s |
+
+What the backtest showed:
+
+- Singapore: the safety car works. The model pits 19 drivers at lap
+  22, right under the safety car, against 15 actually; the winner is
+  right (SAI). The skeleton names the reason at lap 21: the pit loss
+  is 14.90 s under the safety car, not 28.68 s green, and the fresh
+  HARD gains 29.3 s over the new stint, net +0.6 s, so the stop
+  barely pays for itself. Without the safety car it would not.
+- Dutch: the rain switch works. The model switches all 20 drivers to
+  INTERMEDIATE at lap 61, against 18 actually, with a 0.7-lap mean
+  switch error. The skeleton names the reason: staying out on SOFT
+  in the rain costs +17.81 s/lap, the fresh INTERMEDIATE costs
+  +7.63 s/lap, so the switch is forced. The winner is right (VER).
+- Dutch also shows the limits. The model pits nobody under the first
+  safety car (laps 16-21) against 6 actually: the Dutch wear slope
+  is negative (clipped to zero), so there is no wear signal, and the
+  stop decision falls back on the HARD-faster fit artefact, which
+  flips with the pit-loss number. It also misses the second wet stops
+  (17 drivers pitted again under the VSC on laps 63-64 and the safety
+  car on laps 65-66): the rain search allows only one wet stint.
+  And the early rain (laps 2-10) is not modelled, so the stint ages
+  going into the first safety car are wrong. Total times run 338 s
+  fast at Dutch, mostly the early rain plus traffic and no lap-1
+  start loss.
+- A red-flag suspension is not racing time: the 2023 Dutch GP has a
+  2625 s lap (the red flag on lap 65). Laps over 300 s are excluded
+  from actual total times in the backtest and counted separately;
+  before that fix the Dutch total-time error was 2399 s.
+
+**Limits.** One wet phase to the end of the race, no drying, no
+second wet stop. The early rain phase of a multi-phase wet race is
+not modelled. VSC pit loss uses the safety-car number. No track
+position, so field bunching is only the cheap pit stop, not gaps.
+Wet wear uses the dry slope. The model is trained on
+2022-regulation cars: 2027 predictions need a recalibration on 2026
+season data first.
 
 ## Predict
 
@@ -362,12 +477,14 @@ What is still missing:
   run 10-25 s fast, worse further back, and predicted pit laps run late.
   Without track position, the model cannot explain why teams pit when they
   do, and it cannot call a race like 2024 Monza, where strategy beat pace.
-- Safety car / VSC and weather scenarios. Wet races are flagged, not modelled.
+- Safety car / VSC and weather are now modelled for one wet phase to the
+  end of the race (see "Race conditions"), but not drying, not a second
+  wet stop, and not an early rain phase in a multi-phase wet race.
 - 2026 season data to recalibrate under the new regulations. Nothing here
   is validated for 2027 until that recalibration happens.
 
-Data still needed beyond the lap-time CSVs: 2026 season data, safety car /
-VSC history for scenario modelling, and per-driver recent race pace.
+Data still needed beyond the lap-time CSVs: 2026 season data and
+per-driver recent race pace.
 
 Honest assessment, updated: the first version exists and runs end to end,
 and the backtest is blunt about where it stands. Winner 1 of 3 at Monza,
@@ -397,6 +514,8 @@ tyremodel/
   persist.py    save/load trained models for prediction
   strategy.py   race predictions: pace offsets, pit loss, stint simulator,
                 strategy search, backtest, leave-one-out refit
+  conditions.py race conditions: safety-car / VSC and rain detection,
+                measured pit loss and pace effects, rain-aware search
   skeleton.py   lap-by-lap replay of a race prediction: the model's
                 thinking at each lap, with the numbers, and no lookahead
   cli.py        training, prediction, predict-race, and skeleton commands
